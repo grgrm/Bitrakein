@@ -1,0 +1,91 @@
+{{- if lt hugo.Version "0.112.4" }}
+{{- errorf "=> hugo v0.112.4 or greater is required for hugo-PaperMod to build " }}
+{{- end -}}
+
+<!DOCTYPE html>
+<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}">
+
+<head>
+    {{- partial "head.html" . }}
+</head>
+
+<body class="
+{{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) -}}
+{{- print "list" -}}
+{{- end -}}
+{{- if eq site.Params.defaultTheme `dark` -}}
+{{- print " dark" }}
+{{- end -}}
+" id="top">
+    {{- partialCached "header.html" . .Page -}}
+
+    <div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+            {{- partial "toc_menu.html" . -}}
+        </aside>
+
+        <main class="main">
+            {{- block "main" . }}{{ end }}
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
+    {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+
+    <script defer src="{{ "script.js" | relURL }}"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
+</body>
+
+</html>

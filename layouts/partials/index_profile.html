@@ -25,59 +25,7 @@
   </div>
 </div>
 
-<!-- Элементы для цен -->
-<div class="price-container price-left" data-currency="USD">
-  <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
-</div>
-<div class="price-container price-right" data-currency="USD">
-  <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
-</div>
-
 <style>
-.price-container {
-  position: absolute;
-  bottom: -50px;
-  font-size: 14px;
-  z-index: 1000;
-}
-
-/* Цвет текста в зависимости от темы */
-.theme-light .price-container {
-  color: black; /* Чёрный текст в светлой теме */
-}
-
-.theme-dark .price-container {
-  color: white; /* Белый текст в тёмной теме */
-}
-
-.price-left {
-  left: -315px;
-  cursor: pointer; /* Показываем, что элемент кликабелен */
-}
-
-.price-right {
-  right: -325px;
-  cursor: pointer; /* Показываем, что элемент кликабелен */
-}
-
-/* Адаптация для мобильных устройств */
-@media (max-width: 768px) {
-  .price-container {
-    position: static;
-    bottom: 0;
-    margin-top: 20px;
-    text-align: center;
-  }
-
-  .price-left {
-    margin-bottom: 10px;
-  }
-
-  .price-right {
-    margin-top: 10px;
-  }
-}
-
 .profile_inner {
   position: relative;
   display: flex;
@@ -87,5 +35,3 @@
   max-width: none;
 }
 </style>
-
-<script defer src="{{ "script.js" | relURL }}"></script>

@@ -10,7 +10,7 @@
 <meta name="description" content="Субсидии для бизнеса на уровне штатов и муниципалитетов обходятся дорого и продолжают расти. Их полная ликвидация была бы идеальной, но постепенные реформы также могут снизить их политическую привлекательность и частоту применения.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/reforma-subsidy/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/economy/">Экономика</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles-econ/">Статьи</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Реформа субсидий для развития экономики штатов и муниципалитетов
     </h1>
@@ -155,72 +284,73 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/articles-econ/reforma-subsidy/0re.png" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/articles-econ/reforma-subsidy/0re.png" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-%d0%b1%d0%b8%d0%b7%d0%bd%d0%b5%d1%81-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b8" aria-label="Что такое бизнес-субсидии">Что такое бизнес-субсидии</a></li>
-                <li>
-                    <a href="#%d0%bd%d0%b5%d0%b4%d0%b0%d0%b2%d0%bd%d0%b8%d0%b9-%d1%80%d0%be%d1%81%d1%82-%d0%b3%d0%be%d1%81%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b9-%d0%bd%d0%b0-%d1%8d%d0%bb%d0%b5%d0%ba%d1%82%d1%80%d0%be%d0%bc%d0%be%d0%b1%d0%b8%d0%bb%d0%b8-%d0%b8-%d0%bf%d0%be%d0%bb%d1%83%d0%bf%d1%80%d0%be%d0%b2%d0%be%d0%b4%d0%bd%d0%b8%d0%ba%d0%b8" aria-label="Недавний рост госсубсидий на электромобили и полупроводники">Недавний рост госсубсидий на электромобили и полупроводники</a></li>
-                <li>
-                    <a href="#%d0%bf%d1%80%d0%b5%d0%b4%d0%bf%d0%be%d0%bb%d0%b0%d0%b3%d0%b0%d0%b5%d0%bc%d1%8b%d0%b5-%d0%b2%d1%8b%d0%b3%d0%be%d0%b4%d1%8b-%d0%be%d1%82-%d0%b3%d0%be%d1%81%d1%83%d0%b4%d0%b0%d1%80%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d1%85-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b9" aria-label="Предполагаемые выгоды от государственных субсидий">Предполагаемые выгоды от государственных субсидий</a></li>
-                <li>
-                    <a href="#%d0%ba%d0%be%d0%bb%d0%b8%d1%87%d0%b5%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d0%b9-%d0%b0%d0%bd%d0%b0%d0%bb%d0%b8%d0%b7-%d0%bf%d1%80%d0%b5%d0%b4%d0%bf%d0%be%d0%bb%d0%b0%d0%b3%d0%b0%d0%b5%d0%bc%d1%8b%d1%85-%d0%b2%d1%8b%d0%b3%d0%be%d0%b4-%d0%be%d1%82-%d1%81%d1%82%d0%b8%d0%bc%d1%83%d0%bb%d0%b8%d1%80%d1%83%d1%8e%d1%89%d0%b8%d1%85-%d0%bc%d0%b5%d1%80" aria-label="Количественный анализ предполагаемых выгод от стимулирующих мер">Количественный анализ предполагаемых выгод от стимулирующих мер</a></li>
-                <li>
-                    <a href="#%d1%8d%d0%ba%d0%be%d0%bd%d0%be%d0%bc%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b5-%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8-%d0%b3%d0%be%d1%81%d1%83%d0%b4%d0%b0%d1%80%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d1%85-%d0%b8-%d0%bc%d1%83%d0%bd%d0%b8%d1%86%d0%b8%d0%bf%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d1%85-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b9-%d0%b4%d0%bb%d1%8f-%d0%b1%d0%b8%d0%b7%d0%bd%d0%b5%d1%81%d0%b0" aria-label="Экономические издержки государственных и муниципальных субсидий для бизнеса">Экономические издержки государственных и муниципальных субсидий для бизнеса</a><ul>
-                        
-                <li>
-                    <a href="#%d1%84%d0%b8%d1%81%d0%ba%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8" aria-label="Фискальные издержки">Фискальные издержки</a></li>
-                <li>
-                    <a href="#%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8-%d0%b4%d0%bb%d1%8f-%d0%ba%d0%be%d0%bd%d0%ba%d1%83%d1%80%d0%b5%d0%bd%d1%82%d0%be%d0%b2" aria-label="Издержки для конкурентов">Издержки для конкурентов</a></li>
-                <li>
-                    <a href="#%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8-%d0%bc%d0%b5%d1%80%d1%82%d0%b2%d0%be%d0%b3%d0%be-%d0%b3%d1%80%d1%83%d0%b7%d0%b0" aria-label="Издержки мертвого груза">Издержки мертвого груза</a></li>
-                <li>
-                    <a href="#%d0%b4%d0%be%d1%80%d0%be%d0%b3%d0%b8%d0%b5-%d0%bd%d0%b5%d1%83%d0%b4%d0%b0%d1%87%d0%b8" aria-label="Дорогие неудачи">Дорогие неудачи</a></li>
-                <li>
-                    <a href="#%d0%b7%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bf%d1%80%d0%b0%d0%b2%d0%be%d0%bc-%d0%bd%d0%b0-%d0%bf%d1%80%d0%b8%d0%bd%d1%83%d0%b4%d0%b8%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%b2%d1%8b%d0%ba%d1%83%d0%bf-%d0%b7%d0%b5%d0%bc%d0%b5%d0%bb%d1%8c" aria-label="Злоупотребление правом на принудительный выкуп земель">Злоупотребление правом на принудительный выкуп земель</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%be%d1%82%d1%81%d1%83%d1%82%d1%81%d1%82%d0%b2%d0%b8%d0%b5-%d0%bf%d1%80%d0%be%d0%b7%d1%80%d0%b0%d1%87%d0%bd%d0%be%d1%81%d1%82%d0%b8-%d0%b2-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d1%8f%d1%85" aria-label="Отсутствие прозрачности в субсидиях">Отсутствие прозрачности в субсидиях</a></li>
-                <li>
-                    <a href="#%d0%bf%d0%be%d1%87%d0%b5%d0%bc%d1%83-%d0%b6%d0%b5-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b8-%d0%bf%d1%80%d0%be%d0%b4%d0%be%d0%bb%d0%b6%d0%b0%d1%8e%d1%82-%d1%81%d1%83%d1%89%d0%b5%d1%81%d1%82%d0%b2%d0%be%d0%b2%d0%b0%d1%82%d1%8c" aria-label="Почему же субсидии продолжают существовать?">Почему же субсидии продолжают существовать?</a><ul>
-                        
-                <li>
-                    <a href="#%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b0%d1%8f-%d0%bf%d1%80%d0%b8%d0%b2%d0%bb%d0%b5%d0%ba%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8-%d0%ba%d0%be%d0%bd%d0%ba%d1%83%d1%80%d0%b5%d0%bd%d1%86%d0%b8%d1%8f-%d0%b7%d0%b0-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b8" aria-label="Политическая привлекательность и конкуренция за субсидии">Политическая привлекательность и конкуренция за субсидии</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%b4%d0%be%d0%ba%d1%82%d1%80%d0%b8%d0%bd%d0%b0-%d0%be%d0%b1%d1%89%d0%b5%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d0%be%d0%b9-%d0%bf%d0%be%d0%bb%d1%8c%d0%b7%d1%8b-%d0%b8-%d0%ba%d0%be%d1%80%d0%bf%d0%be%d1%80%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d1%82%d0%b8%d0%bc%d1%83%d0%bb%d1%8b" aria-label="Доктрина общественной пользы и корпоративные стимулы">Доктрина общественной пользы и корпоративные стимулы</a></li>
-                <li>
-                    <a href="#%d1%80%d0%b5%d0%ba%d0%be%d0%bc%d0%b5%d0%bd%d0%b4%d0%b0%d1%86%d0%b8%d0%b8-%d0%bf%d0%be-%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d0%ba%d0%b5" aria-label="Рекомендации по политике">Рекомендации по политике</a><ul>
-                        
-                <li>
-                    <a href="#%d0%b3%d0%be%d1%81%d1%83%d0%b4%d0%b0%d1%80%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d0%b5-%d0%b4%d0%be%d0%b3%d0%be%d0%b2%d0%be%d1%80%d1%8b-compact" aria-label="Государственные договоры (Compact)">Государственные договоры (Compact)</a></li>
-                <li>
-                    <a href="#%d1%83%d0%bb%d1%83%d1%87%d1%88%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bf%d1%80%d0%be%d0%b7%d1%80%d0%b0%d1%87%d0%bd%d0%be%d1%81%d1%82%d0%b8" aria-label="Улучшение прозрачности">Улучшение прозрачности</a></li>
-                <li>
-                    <a href="#%d0%b4%d1%80%d1%83%d0%b3%d0%b8%d0%b5-%d1%80%d0%b5%d1%84%d0%be%d1%80%d0%bc%d1%8b" aria-label="Другие реформы">Другие реформы</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Заключение">Заключение</a></li>
-                <li>
-                    <a href="#%d0%b4%d0%be%d0%bf%d0%be%d0%bb%d0%bd%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Дополнение">Дополнение</a></li>
-                <li>
-                    <a href="#%d1%86%d0%b8%d1%82%d0%b8%d1%80%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5" aria-label="Цитирование">Цитирование</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-%d0%b1%d0%b8%d0%b7%d0%bd%d0%b5%d1%81-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b8" aria-label="Что такое бизнес-субсидии">Что такое бизнес-субсидии</a></li>
+            <li>
+                <a href="#%d0%bd%d0%b5%d0%b4%d0%b0%d0%b2%d0%bd%d0%b8%d0%b9-%d1%80%d0%be%d1%81%d1%82-%d0%b3%d0%be%d1%81%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b9-%d0%bd%d0%b0-%d1%8d%d0%bb%d0%b5%d0%ba%d1%82%d1%80%d0%be%d0%bc%d0%be%d0%b1%d0%b8%d0%bb%d0%b8-%d0%b8-%d0%bf%d0%be%d0%bb%d1%83%d0%bf%d1%80%d0%be%d0%b2%d0%be%d0%b4%d0%bd%d0%b8%d0%ba%d0%b8" aria-label="Недавний рост госсубсидий на электромобили и полупроводники">Недавний рост госсубсидий на электромобили и полупроводники</a></li>
+            <li>
+                <a href="#%d0%bf%d1%80%d0%b5%d0%b4%d0%bf%d0%be%d0%bb%d0%b0%d0%b3%d0%b0%d0%b5%d0%bc%d1%8b%d0%b5-%d0%b2%d1%8b%d0%b3%d0%be%d0%b4%d1%8b-%d0%be%d1%82-%d0%b3%d0%be%d1%81%d1%83%d0%b4%d0%b0%d1%80%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d1%85-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b9" aria-label="Предполагаемые выгоды от государственных субсидий">Предполагаемые выгоды от государственных субсидий</a></li>
+            <li>
+                <a href="#%d0%ba%d0%be%d0%bb%d0%b8%d1%87%d0%b5%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d0%b9-%d0%b0%d0%bd%d0%b0%d0%bb%d0%b8%d0%b7-%d0%bf%d1%80%d0%b5%d0%b4%d0%bf%d0%be%d0%bb%d0%b0%d0%b3%d0%b0%d0%b5%d0%bc%d1%8b%d1%85-%d0%b2%d1%8b%d0%b3%d0%be%d0%b4-%d0%be%d1%82-%d1%81%d1%82%d0%b8%d0%bc%d1%83%d0%bb%d0%b8%d1%80%d1%83%d1%8e%d1%89%d0%b8%d1%85-%d0%bc%d0%b5%d1%80" aria-label="Количественный анализ предполагаемых выгод от стимулирующих мер">Количественный анализ предполагаемых выгод от стимулирующих мер</a></li>
+            <li>
+                <a href="#%d1%8d%d0%ba%d0%be%d0%bd%d0%be%d0%bc%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b8%d0%b5-%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8-%d0%b3%d0%be%d1%81%d1%83%d0%b4%d0%b0%d1%80%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d1%85-%d0%b8-%d0%bc%d1%83%d0%bd%d0%b8%d1%86%d0%b8%d0%bf%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d1%85-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b9-%d0%b4%d0%bb%d1%8f-%d0%b1%d0%b8%d0%b7%d0%bd%d0%b5%d1%81%d0%b0" aria-label="Экономические издержки государственных и муниципальных субсидий для бизнеса">Экономические издержки государственных и муниципальных субсидий для бизнеса</a><ul>
+                    
+            <li>
+                <a href="#%d1%84%d0%b8%d1%81%d0%ba%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8" aria-label="Фискальные издержки">Фискальные издержки</a></li>
+            <li>
+                <a href="#%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8-%d0%b4%d0%bb%d1%8f-%d0%ba%d0%be%d0%bd%d0%ba%d1%83%d1%80%d0%b5%d0%bd%d1%82%d0%be%d0%b2" aria-label="Издержки для конкурентов">Издержки для конкурентов</a></li>
+            <li>
+                <a href="#%d0%b8%d0%b7%d0%b4%d0%b5%d1%80%d0%b6%d0%ba%d0%b8-%d0%bc%d0%b5%d1%80%d1%82%d0%b2%d0%be%d0%b3%d0%be-%d0%b3%d1%80%d1%83%d0%b7%d0%b0" aria-label="Издержки мертвого груза">Издержки мертвого груза</a></li>
+            <li>
+                <a href="#%d0%b4%d0%be%d1%80%d0%be%d0%b3%d0%b8%d0%b5-%d0%bd%d0%b5%d1%83%d0%b4%d0%b0%d1%87%d0%b8" aria-label="Дорогие неудачи">Дорогие неудачи</a></li>
+            <li>
+                <a href="#%d0%b7%d0%bb%d0%be%d1%83%d0%bf%d0%be%d1%82%d1%80%d0%b5%d0%b1%d0%bb%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bf%d1%80%d0%b0%d0%b2%d0%be%d0%bc-%d0%bd%d0%b0-%d0%bf%d1%80%d0%b8%d0%bd%d1%83%d0%b4%d0%b8%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%b2%d1%8b%d0%ba%d1%83%d0%bf-%d0%b7%d0%b5%d0%bc%d0%b5%d0%bb%d1%8c" aria-label="Злоупотребление правом на принудительный выкуп земель">Злоупотребление правом на принудительный выкуп земель</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%be%d1%82%d1%81%d1%83%d1%82%d1%81%d1%82%d0%b2%d0%b8%d0%b5-%d0%bf%d1%80%d0%be%d0%b7%d1%80%d0%b0%d1%87%d0%bd%d0%be%d1%81%d1%82%d0%b8-%d0%b2-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d1%8f%d1%85" aria-label="Отсутствие прозрачности в субсидиях">Отсутствие прозрачности в субсидиях</a></li>
+            <li>
+                <a href="#%d0%bf%d0%be%d1%87%d0%b5%d0%bc%d1%83-%d0%b6%d0%b5-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b8-%d0%bf%d1%80%d0%be%d0%b4%d0%be%d0%bb%d0%b6%d0%b0%d1%8e%d1%82-%d1%81%d1%83%d1%89%d0%b5%d1%81%d1%82%d0%b2%d0%be%d0%b2%d0%b0%d1%82%d1%8c" aria-label="Почему же субсидии продолжают существовать?">Почему же субсидии продолжают существовать?</a><ul>
+                    
+            <li>
+                <a href="#%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d1%87%d0%b5%d1%81%d0%ba%d0%b0%d1%8f-%d0%bf%d1%80%d0%b8%d0%b2%d0%bb%d0%b5%d0%ba%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8-%d0%ba%d0%be%d0%bd%d0%ba%d1%83%d1%80%d0%b5%d0%bd%d1%86%d0%b8%d1%8f-%d0%b7%d0%b0-%d1%81%d1%83%d0%b1%d1%81%d0%b8%d0%b4%d0%b8%d0%b8" aria-label="Политическая привлекательность и конкуренция за субсидии">Политическая привлекательность и конкуренция за субсидии</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%b4%d0%be%d0%ba%d1%82%d1%80%d0%b8%d0%bd%d0%b0-%d0%be%d0%b1%d1%89%d0%b5%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d0%be%d0%b9-%d0%bf%d0%be%d0%bb%d1%8c%d0%b7%d1%8b-%d0%b8-%d0%ba%d0%be%d1%80%d0%bf%d0%be%d1%80%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d1%82%d0%b8%d0%bc%d1%83%d0%bb%d1%8b" aria-label="Доктрина общественной пользы и корпоративные стимулы">Доктрина общественной пользы и корпоративные стимулы</a></li>
+            <li>
+                <a href="#%d1%80%d0%b5%d0%ba%d0%be%d0%bc%d0%b5%d0%bd%d0%b4%d0%b0%d1%86%d0%b8%d0%b8-%d0%bf%d0%be-%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d0%ba%d0%b5" aria-label="Рекомендации по политике">Рекомендации по политике</a><ul>
+                    
+            <li>
+                <a href="#%d0%b3%d0%be%d1%81%d1%83%d0%b4%d0%b0%d1%80%d1%81%d1%82%d0%b2%d0%b5%d0%bd%d0%bd%d1%8b%d0%b5-%d0%b4%d0%be%d0%b3%d0%be%d0%b2%d0%be%d1%80%d1%8b-compact" aria-label="Государственные договоры (Compact)">Государственные договоры (Compact)</a></li>
+            <li>
+                <a href="#%d1%83%d0%bb%d1%83%d1%87%d1%88%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bf%d1%80%d0%be%d0%b7%d1%80%d0%b0%d1%87%d0%bd%d0%be%d1%81%d1%82%d0%b8" aria-label="Улучшение прозрачности">Улучшение прозрачности</a></li>
+            <li>
+                <a href="#%d0%b4%d1%80%d1%83%d0%b3%d0%b8%d0%b5-%d1%80%d0%b5%d1%84%d0%be%d1%80%d0%bc%d1%8b" aria-label="Другие реформы">Другие реформы</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Заключение">Заключение</a></li>
+            <li>
+                <a href="#%d0%b4%d0%be%d0%bf%d0%be%d0%bb%d0%bd%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Дополнение">Дополнение</a></li>
+            <li>
+                <a href="#%d1%86%d0%b8%d1%82%d0%b8%d1%80%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5" aria-label="Цитирование">Цитирование</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><p><em>19 сентября 2024 года • Аналитический доклад №980</em></p>
+  <div class="post-content md-content"><p><em>19 сентября 2024 года • Аналитический доклад №980</em></p>
 <hr>
 <p><em>Доклад Скотта Линсикома, Марка Джоффe и Крита Чанвонг Коуэна из <a href="https://www.cato.org/policy-analysis/reforming-state-local-economic-development-subsidies">Института Катона</a> переведена <a href="https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></em></p>
 <p><a href="/img/articles-econ/reforma-subsidy/Policy-Analysis-980.pdf"><strong>Ознакомиться с оригиналом в PDF</strong></a></p>
@@ -231,27 +361,26 @@
 <h2 id="что-такое-бизнес-субсидии"><!-- raw HTML omitted -->Что такое бизнес-субсидии<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#что-такое-бизнес-субсидии">#</a></h2>
 <p>Бизнес-субсидии — это меры поддержки, которые предлагают государственные и муниципальные власти, чтобы побудить компании переехать, расширить свое присутствие или остаться в определённой юрисдикции. Экономист Тимоти Бартик определяет их как «программы помощи бизнесу, предоставляющие компаниям такие выгоды, как налоговые льготы, денежные гранты, бесплатные земельные участки и бесплатное обучение сотрудников». К другим видам субсидий относятся низкопроцентные займы, государственные гарантии по кредитам, возможность выпускать облигации с налоговыми льготами, бесплатная (оплачиваемая налогоплательщиками) инфраструктура, снижение тарифов на коммунальные услуги, ускоренное получение разрешений или снижение требований к их выдаче. Как поясняет Совет по исследованиям в области экономики и развития, такие меры «разработаны для того, чтобы влиять на инвестиционное поведение компаний с целью экономического развития» в конкретной местности.</p>
 <p>Бизнес-субсидии не приносят пользы всему бизнесу или населению в целом. Эти субсидии узко направлены на одну или несколько компаний, рассматривающих возможность ведения бизнеса в определённой юрисдикции. Часто такие субсидии привязаны к конкретным показателям, например, инвестированию определённой суммы или созданию определённого количества местных рабочих мест. В случае невыполнения обещаний компания может лишиться льгот (механизм «возврата» субсидий). Хотя полная отмена всех субсидий была бы идеальным решением, данное исследование предлагает два постепенных подхода к их ограничению: повышение прозрачности и межштатные соглашения. Введение этих мер финансовой дисциплины сократит использование субсидий и позволит обществу лучше понимать их стоимость.</p>
-<p><img loading="lazy" src="/img/news/reforma-subsidy/1re.png" alt=""  />
-
+<p><img loading="lazy" src="/img/news/reforma-subsidy/1re.png">
 <em><strong>Рисунок 1:</strong> Совокупная стоимость субсидий имеет тенденцию к росту с 2000 года.</em></p>
 <p><em><strong>Источник:</strong> Анализ данных Good Jobs First, выполненный с учётом индекса потребительских цен для всех городских жителей.</em></p>
 <p>Лучшим источником более актуальных данных о субсидиях является база данных, поддерживаемая Good Jobs First — ресурсным центром, продвигающим прозрачность и подотчётность в экономическом развитии. Хотя недостаток прозрачности со стороны правительств ограничивает полноту этой базы, аналитики Good Jobs First дополняют анализ финансовых отчётов поиском материалов в СМИ о субсидиях.</p>
 <p>Кроме того, инструмент Subsidy Tracker включает детали каждой обнаруженной сделки по бизнес-субсидиям, включая стоимость предоставленных льгот. Поскольку субсидии могут предоставляться в форме займов, которые могут быть возвращены или нет, оценка стоимости субсидий от Good Jobs First не равна бюджетным затратам штатов или муниципалитетов. На рисунке 1 показана общая стоимость субсидий, зафиксированных в Subsidy Tracker, по календарным годам, исключая федеральные субсидии.</p>
 <blockquote>
 <blockquote>
-<p>В 2021–2022 годах наблюдался резкий рост субсидий, когда правительства штатов и муниципалитетов, вероятно, были вдохновлены промышленной политикой на федеральном уровне.</p></blockquote></blockquote>
+<p>В 2021–2022 годах наблюдался резкий рост субсидий, когда правительства штатов и муниципалитетов, вероятно, были вдохновлены промышленной политикой на федеральном уровне.</p>
+</blockquote>
+</blockquote>
 <p>После достижения пика в период после Великой рецессии, когда конкуренция между штатами и муниципалитетами за редкие рабочие места была особенно острой, совокупная стоимость субсидий снизилась в последние годы 2010-х годов. Однако в 2021–2022 годах произошёл резкий скачок, когда правительства штатов и муниципалитетов располагали средствами из Американского плана спасения и, похоже, активизировались в привлечении корпоративных работодателей под влиянием промышленной политики на федеральном уровне.</p>
 <p>Следующий раздел рассматривает две отрасли, поддерживаемые администрацией Байдена, которые привлекли значительное внимание штатов и муниципалитетов в контексте субсидий: электротранспорт и полупроводники.</p>
 <hr>
 <h2 id="недавний-рост-госсубсидий-на-электромобили-и-полупроводники"><!-- raw HTML omitted -->Недавний рост госсубсидий на электромобили и полупроводники<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#недавний-рост-госсубсидий-на-электромобили-и-полупроводники">#</a></h2>
 <p>В последние годы штаты активно конкурируют за размещение заводов по производству электромобилей, аккумуляторов для них или того и другого вместе. В таблице 1 показаны крупные сделки, связанные с субсидиями на электромобили, зарегистрированные Good Jobs First в 2022 и 2023 годах. Совокупная стоимость этих субсидий превысила 15 миллиардов долларов.</p>
-<p><img loading="lazy" src="/img/news/reforma-subsidy/2re.png" alt=""  />
-
+<p><img loading="lazy" src="/img/news/reforma-subsidy/2re.png">
 <em><strong>Таблица 1:</strong> Штаты выделили 17 миллиардов долларов на субсидии для электротранспорта в период с 2021 по 2023 годы.</em></p>
 <p><em><strong>Источник:</strong> Анализ данных Good Jobs First.</em></p>
 <p>Компании, производящие микропроцессорные чипы, также получили значительные льготы, привязанные к конкретным локациям. В таблице 2 приведены данные о субсидиях на производство полупроводников общей стоимостью почти 11 миллиардов долларов, предоставленных штатами в 2022 и 2023 годах.</p>
-<p><img loading="lazy" src="/img/news/reforma-subsidy/3re.png" alt=""  />
-
+<p><img loading="lazy" src="/img/news/reforma-subsidy/3re.png">
 <em><strong>Таблица 2:</strong> Штаты выделили 13 миллиардов долларов на субсидии, связанные с производством чипов, в период с 2021 по 2023 годы.</em></p>
 <p><em><strong>Источник:</strong> Анализ данных Good Jobs First.</em></p>
 <p>Количество и масштаб этих субсидий указывают на согласованность политики штатов с федеральной промышленной политикой, сформировавшейся в первые годы администрации президента Байдена. Закон об инвестициях в инфраструктуру и рабочие места 2021 года и Закон о снижении инфляции 2022 года включали положения, направленные на стимулирование отечественного производства и спрос на электромобили. С тех пор чиновники различных уровней (президент Байден, члены Конгресса, губернаторы, мэры, министры торговли и др.) неоднократно проводили совместные публичные мероприятия или выпускали пресс-релизы, демонстрирующие взаимную поддержку субсидируемых проектов. Например, в случае с вьетнамским производителем электромобилей VinFast офис губернатора Северной Каролины Роя Купера по просьбе компании напрямую обратился к администрации Байдена с запросом о возможной федеральной поддержке.</p>
@@ -261,11 +390,14 @@
 <p>Остаётся неясным, смогут ли эти субсидии для полупроводников на федеральном, штатовском и местном уровнях достичь заявленных целей. Речь идёт о создании крупных современных заводов по производству чипов, которые смогут успешно конкурировать на жестоком глобальном рынке без дополнительной государственной поддержки, а также о значительном увеличении доли США в производстве передовых полупроводников. Однако уже появились тревожные сигналы: проекты сталкиваются с серьёзным перерасходом средств и задержками. Например, строительство завода Intel в Нью-Олбани, Огайо, теперь планируется завершить только к 2027 году, на два года позже первоначального срока. Первый завод Тайваньской корпорации по производству полупроводников (TSMC) в Аризоне начнёт коммерческое производство в 2025 году, а не в 2024-м, как изначально обещали. Завод Samsung в Тейлоре, Техас, также, вероятно, сталкивается с теми же проблемами.</p>
 <p>Кроме того, существуют опасения, что эти американские заводы по производству полупроводников не будут соответствовать передовым стандартам отрасли. Об этом говорил Скотт Линсиком в июне 2024 года на слушаниях в Совместном экономическом комитете Конгресса:</p>
 <blockquote>
-<p><em>&ldquo;Первый завод TSMC в Аризоне будет выпускать 4-нанометровые чипы в относительно небольших объёмах (20 000 единиц в месяц), когда начнёт коммерческое производство в середине 2025 года. Но уже сейчас компания производит 3-нанометровые чипы на Тайване в гораздо больших объёмах (100 000 единиц в месяц в текущем году) и намерена начать массовое производство 2-нанометровых чипов там же в следующем году. Samsung, как сообщается, также начнёт производство 4-нанометровых чипов в Техасе в 2025 году, тогда как в Корее к этому моменту компания перейдёт на 2-нанометровое производство. Оба производителя также сообщили о значительных перерасходах на своих предприятиях в США — затратах, которые, возможно, будут переложены на американских потребителей&hellip; Кроме того, руководители компаний неоднократно утверждали, что будут сохранять “самые передовые технологии производства чипов” в своих странах. Тем временем национальный чемпион Intel с 2018 года испытывает трудности в производстве таких чипов, и сегодня многие аналитики сомневаются в способности компании догнать лидеров отрасли, таких как TSMC и Samsung&rdquo;.</em></p></blockquote>
+<p><em>&ldquo;Первый завод TSMC в Аризоне будет выпускать 4-нанометровые чипы в относительно небольших объёмах (20 000 единиц в месяц), когда начнёт коммерческое производство в середине 2025 года. Но уже сейчас компания производит 3-нанометровые чипы на Тайване в гораздо больших объёмах (100 000 единиц в месяц в текущем году) и намерена начать массовое производство 2-нанометровых чипов там же в следующем году. Samsung, как сообщается, также начнёт производство 4-нанометровых чипов в Техасе в 2025 году, тогда как в Корее к этому моменту компания перейдёт на 2-нанометровое производство. Оба производителя также сообщили о значительных перерасходах на своих предприятиях в США — затратах, которые, возможно, будут переложены на американских потребителей&hellip; Кроме того, руководители компаний неоднократно утверждали, что будут сохранять “самые передовые технологии производства чипов” в своих странах. Тем временем национальный чемпион Intel с 2018 года испытывает трудности в производстве таких чипов, и сегодня многие аналитики сомневаются в способности компании догнать лидеров отрасли, таких как TSMC и Samsung&rdquo;.</em></p>
+</blockquote>
 <p>Конечно, субсидии штатов и местных властей предоставлялись не только для экологически чистой отрасли и полупроводников. Другие отрасли, которые получили значительные стимулы, включают сталь, нефтегазовую промышленность, недвижимость, интернет-розничную торговлю, потребительскую электронику и интернет-услуги, такие как дата-центры. Amazon, связанный и с интернет-торговлей и с интернет-услугами, получил четыре пакета субсидий, каждый из которых превышал $100 миллионов, в 2022 и 2023 годах. Meta и Google также получили несколько субсидий на уровне штатов и местных властей, хотя их суммы были меньше.</p>
 <blockquote>
 <blockquote>
-<p>Исследования показывают, что лишь небольшая часть таких бизнес-субсидий действительно влияет на принятие компаниями решений об инвестициях.</p></blockquote></blockquote>
+<p>Исследования показывают, что лишь небольшая часть таких бизнес-субсидий действительно влияет на принятие компаниями решений об инвестициях.</p>
+</blockquote>
+</blockquote>
 <p>Крупнейшая из недавних сделок Amazon в $1 миллиард на 15 лет была предложена властями округа Морроу, Орегон, малонаселённого региона к востоку от Портленда. Пакет налоговых льгот был предназначен для того, чтобы стимулировать Amazon построить пять дополнительных дата-центров в этом округе. Трое комиссаров (то есть членов комиссии), которые утвердили эти стимулы для корпорации, владеют компанией по предоставлению услуг оптоволоконной связи, обслуживающей Amazon и они сделали это, чтобы увеличить свои доходы, если компания расширит своё присутствие в округе.</p>
 <hr>
 <h2 id="предполагаемые-выгоды-от-государственных-субсидий"><!-- raw HTML omitted -->Предполагаемые выгоды от государственных субсидий<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#предполагаемые-выгоды-от-государственных-субсидий">#</a></h2>
@@ -276,7 +408,9 @@
 <p>Другие новостные сообщения также приводят аналогичные примеры. Однако, учитывая заинтересованность компаний и вопросы конфиденциальности, они вряд ли будут открыто признавать, что льготы не повлияли на их решения, поэтому подобных нераскрытых случаев, вероятно, гораздо больше.</p>
 <blockquote>
 <blockquote>
-<p>Еще раз: правительства, которые дают эти субсидии, часто утверждают, что это благодаря им компании начинали совершать инвестиции. Однако действия компаний и исследования этой области часто говорят об обратном, что государственные льготы не влияют на решения компаний.</p></blockquote></blockquote>
+<p>Еще раз: правительства, которые дают эти субсидии, часто утверждают, что это благодаря им компании начинали совершать инвестиции. Однако действия компаний и исследования этой области часто говорят об обратном, что государственные льготы не влияют на решения компаний.</p>
+</blockquote>
+</blockquote>
 <p>Сторонники бизнес-субсидий также утверждают, что такие меры не просто перераспределяют инвестиции и ресурсы между регионами или переводят деньги налогоплательщиков в пользу бизнеса, но и создают дополнительные экономические эффекты для местных граждан, которые значительно превышают затраты бюджета, то есть субсидии помогают привлекать компании, которые создают рабочие места в регионе. На практике действия самих компаний часто показывают, что льготы мало влияют на их решения. Этот эффект называют «мультипликатором», потому что одна инвестиция запускает цепочку других. Но подобные эффекты редко подтверждаются строгим экономическим анализом.</p>
 <p>Исследователь Дэвид Ноймарк и его коллеги изучили, как работает программа налоговых льгот California Competes Tax Credit (CCTC), которая была создана, чтобы привлечь бизнес в Калифорнию или помочь компаниям расшириться. Они выяснили, что каждая новая рабочая позиция, созданная благодаря программе, приводила к появлению почти двух дополнительных рабочих мест в том же районе. Это создавало эффект «цепной реакции»: больше рабочих мест — больше людей тратят деньги, а местная экономика развивается. Исследователи также подсчитали, что на каждый доллар, потраченный на налоговые льготы, общий эффект для экономики составил $5,66.</p>
 <p>Однако они заметили, что программа почти не влияла на перераспределение занятости или зарплат между разными предприятиями одной компании по стране. Это означает, что крупные фирмы, скорее всего, продолжали бы развивать свой бизнес в Калифорнии или в других местах без этих льгот.</p>
@@ -288,15 +422,13 @@
 <h2 id="количественный-анализ-предполагаемых-выгод-от-стимулирующих-мер"><!-- raw HTML omitted -->Количественный анализ предполагаемых выгод от стимулирующих мер<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#количественный-анализ-предполагаемых-выгод-от-стимулирующих-мер">#</a></h2>
 <p>Наш анализ данных о государственных субсидиях и валового внутреннего продукта (ВВП) штатов не подтверждает часто выдвигаемое утверждение, что увеличение расходов на стимулирующие меры приводит к улучшению экономических показателей.</p>
 <p>В рамках этого исследования мы рассмотрели общие расходы на субсидии с 2010 года, времени окончания Великой рецессии, по 2022 год. На рисунке 2 показана связь между объемом субсидий, предоставленных за этот период (в процентах от ВВП 2022 года), и ВВП на душу населения. Все значения представлены в долларах 2023 года.</p>
-<p><img loading="lazy" src="/img/news/reforma-subsidy/4re.png" alt=""  />
-
+<p><img loading="lazy" src="/img/news/reforma-subsidy/4re.png">
 <em><strong>Рисунок 2:</strong> Нет очевидной связи между государственными субсидиями и богатством на душу населения. Валовой внутренний продукт (ВВП) на душу населения за 2022 год, в долларах 2023 года.</em></p>
 <p><em>Общая реальная стоимость субсидий, предоставленных с 2010 по 2022 год, в процентах от ВВП 2022 года.</em></p>
 <p><em><strong>Источники:</strong> Анализ на основе данных Good Jobs First; «Региональные данные о ВВП», Бюро экономического анализа; и «POP», Экономические данные Федеральной резервной системы, Федеральный резервный банк Сент-Луиса.</em></p>
 <p>Как показано на <strong>Рисунке 2</strong>, существует слабая отрицательная корреляция (-0,2) между ВВП на душу населения и объемом предоставленных субсидий. Иными словами, штаты, предоставляющие более высокие субсидии, обычно несколько менее состоятельны, чем те, которые предлагают менее щедрые субсидии. Например, Оклахома предоставила субсидии на сумму 3,8% от своего ВВП за 2022 год, при этом ВВП на душу населения составил $45,616. В сравнении с Нью-Гэмпширом, где ВВП на душу населения равен $60,745, а субсидии составляют менее 0,1% от ВВП.</p>
 <p>Данные также не подтверждают мнение о том, что больший уровень субсидий помогает штатам догонять более богатых соседей. <strong>Рисунок 3</strong> показывает, сколько субсидий было предоставлено с 2010 по 2022 год в процентах от ВВП 2022 года и как это связано с годовым темпом роста ВВП каждого штата за тот же период. Коэффициент корреляции для каждой переменной равен -0,15, что означает, что больший объем субсидий совпадает с более медленным ростом. Например, Западная Виргиния предоставила субсидии на сумму 4,32% от своего ВВП, однако её среднегодовой темп роста составил всего 0,46%.</p>
-<p><img loading="lazy" src="/img/news/reforma-subsidy/5re.png" alt=""  />
-
+<p><img loading="lazy" src="/img/news/reforma-subsidy/5re.png">
 <em><strong>Рисунок 3:</strong> Нет очевидной зависимости между государственными субсидиями и экономическим ростом.</em></p>
 <p><em>Составной среднегодовой темп роста реального валового внутреннего продукта (ВВП) по штатам с 2010 по 2022 год, в процентах.</em></p>
 <p><em>Общий реальный объем субсидий, предоставленных с 2010 по 2022 год, как процент от ВВП 2022 года.</em></p>
@@ -328,7 +460,9 @@
 <p>Заявление GASB 77, вступившее в силу в 2017 году, повысило прозрачность налоговых инцентивов, но само заявление и его реализация имеют несколько ограничений. Во-первых, оно не требует от властей отчетности о потере доходов на протяжении всей жизни льготы, а только о сумме потерь за тот финансовый год, который покрывает соответствующий финансовый отчет. Во-вторых, местные власти в ряде штатов не обязаны внедрять стандарты отчетности GASB и, как правило, этого не делают.</p>
 <blockquote>
 <blockquote>
-<p>Еще раз: явные преимущества корпоративных субсидий видны и ощутимы, но их издержки менее очевидны. Тем не менее, они значительны и широко распространены.</p></blockquote></blockquote>
+<p>Еще раз: явные преимущества корпоративных субсидий видны и ощутимы, но их издержки менее очевидны. Тем не менее, они значительны и широко распространены.</p>
+</blockquote>
+</blockquote>
 <p>Наконец, даже среди организаций, соблюдающих стандарты GASB, отчетность по налоговым льготам не была последовательной с момента вступления в силу Заявления 77. Анализ, проведенный Good Jobs First, показывает неравномерность отчетности местных властей по налоговым льготам в разных штатах, при этом многие не сообщают о «пассивных» потерях доходов, которые происходят, когда налоговая льгота, реализованная в одной юрисдикции, влияет на пересекающиеся органы (например, округа, муниципалитеты, школьные округа и специальные районы, которые все облагают налогами на одну и ту же территорию).</p>
 <p>Еще одним перспективным источником данных являются отчеты по налоговым инцентивам, публикуемые большинством штатов и некоторых местных властей. Анализ Volcker Alliance показал, что 42 штата выпустили такие отчеты за 2019 финансовый год. Институт налогообложения и экономической политики предоставляет ссылки на более актуальные отчеты по налоговым расходам, подготовленные большинством штатов.</p>
 <p>Однако отчеты по налоговым расходам сильно различаются в разных штатах и имеют важные ограничения. Рассмотрим штат Огайо, который был упомянут Volcker Alliance как пример с особенно подробной отчетностью. Несмотря на этот уровень прозрачности, сбор данных о налоговых инцентивах в Огайо вызывает сложности.</p>
@@ -343,12 +477,13 @@
 <p>Большинство политиков и избирателей поддерживают субсидии — особенно когда появляется возможность привлечь крупную компанию в местное сообщество. Например, когда Amazon устроила конкурс среди государственных и местных властей на выбор места для своего второго головного офиса, опрос MSN показал, что 68% республиканцев и 55% демократов поддержат «государственные субсидии для привлечения крупной компании». В исследовании 2014 года политолог Нэйтан Дженсен и его коллеги опросили 1 974 респондента о том, что произойдёт, если их губернатор поддержит корпоративные субсидии. Они выяснили, что избиратели будут на 2,4% более склонны проголосовать за губернатора, поддерживающего субсидии. Интересно, что, как отмечают авторы, «политики получают больше голосов, если предлагают субсидии, которые превышают предложения конкурентов, даже если их штат в конечном итоге не выигрывает проект (около 5,2% среди всех респондентов и 10,7% среди независимых)». Однако «политики получают ещё больше поддержки, если они предлагают субсидии, даже если в итоге проект всё равно не удастся, что делает такой подход выгодным в некоторых экономических условиях». Политики могут получить больше голосов от избирателей, даже если их усилия по привлечению бизнеса (через предоставление субсидий) не увенчаются успехом и проект всё равно не реализуется. Причина в том, что избиратели часто оценивают не результат, а сам факт того, что политик пытался сделать что-то значимое для привлечения инвестиций или создания рабочих мест. В некоторых экономических условиях это может восприниматься как активное руководство и забота о развитии региона. Когда проект наоборот реализуется, корпоративные субсидии предлагаются и инвестиции привлекаются, избиратели вознаграждают действующего губернатора менее щедро.</p>
 <blockquote>
 <blockquote>
-<p>Игра с государственными субсидиями создаёт гонку за субсидии между штатами и муниципальными властями - гонку, которую трудно остановить без достижения согласия среди законодателей.</p></blockquote></blockquote>
+<p>Игра с государственными субсидиями создаёт гонку за субсидии между штатами и муниципальными властями - гонку, которую трудно остановить без достижения согласия среди законодателей.</p>
+</blockquote>
+</blockquote>
 <p>Избиратели предпочитают то, что видно, а не то, что скрыто, особенно в экономике. Политики, которые пытаются поддерживать видимые достижения, вроде строительства заводов или создания рабочих мест, получают больше одобрения. Это объясняется тем, что, как писал французский экономист Фредерик Бастиа почти 200 лет назад, люди замечают только очевидные выгоды действий правительства, но не задумываются о скрытых издержках, например, о том, что можно было бы сделать вместо этого. Поэтому избиратели чаще поддерживают тех, кто показывает заметные результаты, даже если такие проекты имеют скрытые и значительные расходы.</p>
 <p>Действия политиков по предоставлению корпоративных льгот напоминают классическую проблему «коллективного действия». Штаты и города конкурируют за ограниченные ресурсы, такие как заводы, рабочие места и инвестиции. Экономисты часто объясняют это через «дилемму заключённого» из теории игр. Суть в том, что два подозреваемых могли бы избежать наказания, если бы оба молчали. Но, поскольку никто из них не уверен, что другой поступит так же, они выбирают признание, чтобы уменьшить свой срок.</p>
 <p>То же происходит с политиками: им выгодно не предлагать субсидии корпорациям, но если один этого не сделает, а другой предложит, то второй выиграет политически. Поэтому оба в итоге предлагают субсидии, даже если это невыгодно в долгосрочной перспективе.</p>
-<p><img loading="lazy" src="/img/news/reforma-subsidy/6re.png" alt=""  />
-
+<p><img loading="lazy" src="/img/news/reforma-subsidy/6re.png">
 <em><strong>Рисунок 4:</strong> Дилемма заключённого в контексте субсидий.</em></p>
 <p><em><strong>Источник:</strong> Майкл Д. Фаррен и Мэтью Д. Митчелл, «Межштатное соглашение для прекращения гонки вооружений экономического развития», Центр Меркатуса при Университете Джорджа Мейсона, 23 июля 2020 года.</em></p>
 <p>Игра с корпоративными стимулами создает гонку субсидий между штатами и местными органами власти — гонку, которую если не невозможно, то очень трудно остановить без соглашения между законодателями о полном отказе от субсидий.</p>
@@ -370,13 +505,17 @@
 <p>NCIC перечисляет 192 межгосударственных соглашений, которые охватывают различные вопросы. Некоторые из наиболее известных соглашений включают: Межгосударственную комиссию по надзору за преступниками, Межгосударственное соглашение о размещении детей и Межгосударственное соглашение о взаимном признании водительских удостоверений между штатами.</p>
 <blockquote>
 <blockquote>
-<p>Межгосударственное соглашение (или серия региональных соглашений), которое запрещает или строго ограничивает корпоративные льготы, — это разумный способ уменьшить конкуренцию между штатами за привлечение бизнесов.</p></blockquote></blockquote>
+<p>Межгосударственное соглашение (или серия региональных соглашений), которое запрещает или строго ограничивает корпоративные льготы, — это разумный способ уменьшить конкуренцию между штатами за привлечение бизнесов.</p>
+</blockquote>
+</blockquote>
 <p>Уже существует прецедент для таких соглашений. Поскольку агломерация Канзас-Сити разделена между штатами Миссури и Канзас, компании пытались получить налоговые льготы, просто переезжая через границу в соседний штат, сохраняя в основном тот же самый персонал. Это привело к так называемой &ldquo;пограничной войне&rdquo; за субсидии, и в 2019 году оба штата предприняли шаги, чтобы смягчить конфликт. Сначала законодательное собрание Миссури приняло законопроект SB 182, который запрещал выдачу новых налоговых кредитов или субсидий компаниям, переезжающим из приграничных округов Канзаса в приграничные округа Миссури. Этот закон вступал в силу только после того, как Канзас предпримет аналогичные шаги. Губернатор Канзаса Лора Келли издала исполнительный указ 19–09, который содержал положения, схожие с законодательством Миссури.</p>
 <p>На начало 2024 года перемирие между штатами сохранялось, хотя с некоторыми неудачами. Соглашения о налоговых льготах, которые были на стадии рассмотрения в момент перемирия, продолжили действовать. Законодательное собрание Канзаса не приняло законопроект, который должен был включить исполнительный указ губернатора Келли в законодательство штата. Кроме того, перемирие не мешает межгосударственной конкуренции за профессиональные бейсбольные и футбольные команды Канзас-Сити (Royal и Chiefs соответственно). В 2022 году мэр Канзас-Сити, штат Миссури, Квинтон Лукас в Твиттере заявил, что потеря команды Chiefs в пользу Канзаса &ldquo;поставит под угрозу всё перемирие&rdquo;. Однако в июне 2024 года законодательное собрание Канзаса приняло план по привлечению этих команд, предложив выпустить облигации для строительства стадионов на сумму, потенциально достигающую миллиардов долларов.</p>
 <p>Коалиция за прекращение корпоративных налоговых льгот, двупартийная группа законодательных органов штатов, сделала более амбициозную попытку остановить корпоративные льготы через межгосударственное соглашение. В 2019-2021 годах члены коалиции в 15 штатах предложили законы, которые должны были помешать использованию налоговых средств для того, чтобы стимулировать компании переезжать из других штатов, присоединившихся к соглашению. Однако на момент написания этого текста ни один штат не принял это соглашение и коалиция прекратила свою работу.</p>
 <blockquote>
 <blockquote>
-<p>Со временем государственные и муниципальные власти должны принять единые стандарты для отчётности по субсидиям. Эти правила могут быть разработаны и поддерживаться признанным органом по стандартизации.</p></blockquote></blockquote>
+<p>Со временем государственные и муниципальные власти должны принять единые стандарты для отчётности по субсидиям. Эти правила могут быть разработаны и поддерживаться признанным органом по стандартизации.</p>
+</blockquote>
+</blockquote>
 <p>Тем не менее, политическим лидерам, стремящимся ограничить субсидии, стоит изучить соглашение, предложенное коалицией по отмене корпоративных налоговых льгот. В версии этого соглашения, предложенной Аризоной в 2021 году, были положения о создании Национального совета по лучшим практикам в экономическом развитии. Также в предложении предусматривалось запретить попытки переманить компании из одного штата в другой, а также улучшить отчётность и прозрачность в отношении предоставляемых корпоративных субсидий. Поскольку такие предложения, похоже, утратили свою популярность, возможно, будет политически целесообразно ограничить их более скромной целью, например, установлением лимитов на размер и тип субсидий, которые могут предоставлять участвующие штаты.</p>
 <p>Наконец, важно подчеркнуть, что любое такое соглашение должно касаться только специфических субсидий компаниям. Штаты не должны отказываться от своей способности проводить экономические реформы, которые влияют на все компании одинаково — например, снижать или отменять корпоративные налоги — или принимать другие меры, которые в целом улучшают бизнес-климат в их юрисдикции.</p>
 <h3 id="улучшение-прозрачности"><!-- raw HTML omitted -->Улучшение прозрачности<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#улучшение-прозрачности">#</a></h3>
@@ -388,7 +527,9 @@
 <p>Даже если невозможно полностью прекратить гонку за государственными субсидиями, штаты могут предпринять односторонние меры, чтобы ограничить самые вредные практики. Например, в Мичигане рассматривается идея, чтобы сделки по стимулам, заключённые исполнительной властью, требовали одобрения законодательного органа. Хотя это решение далеко от идеала, оно может повысить прозрачность, снизить риск злоупотреблений и ограничить самые крупные бюджетные траты для корпораций.</p>
 <blockquote>
 <blockquote>
-<p>Наиучший подход в экономической политике — отказаться от особых льгот для отдельных компаний и вместо этого создать равные и благоприятные условия для всех. Это можно сделать, снизив и упростив налоги для бизнеса, уменьшив количество правил и ускорив процесс выдачи разрешений.</p></blockquote></blockquote>
+<p>Наиучший подход в экономической политике — отказаться от особых льгот для отдельных компаний и вместо этого создать равные и благоприятные условия для всех. Это можно сделать, снизив и упростив налоги для бизнеса, уменьшив количество правил и ускорив процесс выдачи разрешений.</p>
+</blockquote>
+</blockquote>
 <p>Рейтинги на уровне штатов могут быть полезны для оценки и планирования таких реформ. Например, организация Tax Foundation ежегодно публикует исследование, в котором оценивает налоговую политику штатов. Хотя первые места занимают штаты без подоходного или торгового налога, высокие оценки также получили Индиана и Юта — они вводят все основные налоги, но делают это по низким ставкам и с широким охватом.</p>
 <p>Проект QuantGov, запущенный Центром Меркатуса при Университете Джорджа Мейсона, подсчитывает количество ограничений, введённых большинством из 50 штатов. В последнем рейтинге QuantGov наименьшее количество правил было зафиксировано в Айдахо, Южной Дакоте и Аляске.</p>
 <hr>
@@ -418,44 +559,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978299283000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -466,30 +803,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

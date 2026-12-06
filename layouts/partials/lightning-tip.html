@@ -1,0 +1,194 @@
+{{- $ln := site.Params.lightning -}}
+{{- if and $ln $ln.address -}}
+{{- $isFull := .full | default false -}}
+{{- $uid := printf "ln-%d" (now.UnixNano) -}}
+
+<div class="ln-widget {{ if $isFull }}ln-widget--full{{ end }}" id="{{ $uid }}" data-ln-address="{{ $ln.address }}">
+  <div class="ln-header">
+    <span class="ln-title">{{ if $isFull }}Поддержать Bitrakein через Lightning ⚡{{ else }}{{ $ln.title | default "Отправить сатоши ⚡" }}{{ end }}</span>
+    <button type="button" class="ln-addr-pill" data-copy="{{ $ln.address }}" title="Скопировать Lightning Address">
+      ⚡ {{ $ln.address }}
+    </button>
+  </div>
+
+  {{- if $isFull }}
+  <p class="ln-subtitle">
+    Выберите сумму в сатоши (или введите свою), чтобы сгенерировать инвойс мгновенно, либо скопируйте Lightning Address выше.
+  </p>
+  {{- end }}
+
+  <div class="ln-presets">
+    {{- range ($ln.presets | default (slice 100 1000 5000 21000)) }}
+    <button type="button" class="ln-preset-btn" data-sats="{{ . }}">{{ . }} ⚡</button>
+    {{- end }}
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+
+  {{- if and $isFull $ln.onchain }}
+  <div class="ln-onchain">
+    <div class="ln-onchain-label">Bitcoin On-chain (если хотите отправить без Lightning):</div>
+    <button type="button" class="ln-addr-pill ln-addr-pill--mono" data-copy="{{ $ln.onchain }}">
+      ₿ {{ $ln.onchain }}
+    </button>
+  </div>
+  {{- end }}
+</div>
+
+{{- /* Загружаем скрипт один раз на страницу */ -}}
+{{- if not ($.ctx.Scratch.Get "lnScriptLoaded") -}}
+{{- $.ctx.Scratch.Set "lnScriptLoaded" true -}}
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            // Если пользователь отменил WebLN-попап — QR и кнопка остаются на экране
+          }
+        }
+      } catch (err) {
+        // Fallback: если сервер блокирует CORS, даём прямую ссылку на Lightning Address
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
+{{- end -}}
+{{- end -}}

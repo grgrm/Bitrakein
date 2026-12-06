@@ -10,7 +10,7 @@
 <meta name="description" content="Деньги играют важную роль в регулировании нашей жизни и экономики. Вот основное руководство по пониманию денег и их роли в современной экономической системе.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/chto-takoe-denjgi/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/">Статьи и пособия</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/the-economy-and-bitcoin/">Economics | Экономика и биткоин</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/">Статьи и пособия</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/the-economy-and-bitcoin/">Economics | Экономика и биткоин</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Что такое деньги?
     </h1>
@@ -155,73 +284,75 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/the-economy-and-bitcoin/chto-takoe-denjgi/noroot.jpg" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/the-economy-and-bitcoin/chto-takoe-denjgi/noroot.jpg" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d0%b2%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="ВВЕДЕНИЕ">ВВЕДЕНИЕ</a></li>
-                <li>
-                    <a href="#%d0%b8%d1%82%d0%b0%d0%ba-%d1%87%d1%82%d0%be-%d0%b6%d0%b5-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="ИТАК, ЧТО ЖЕ ТАКОЕ ДЕНЬГИ?">ИТАК, ЧТО ЖЕ ТАКОЕ ДЕНЬГИ?</a></li>
-                <li>
-                    <a href="#%d0%b7%d0%b0%d1%87%d0%b5%d0%bc-%d0%bd%d1%83%d0%b6%d0%bd%d1%8b-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="ЗАЧЕМ НУЖНЫ ДЕНЬГИ?">ЗАЧЕМ НУЖНЫ ДЕНЬГИ?</a></li>
-                <li>
-                    <a href="#%d1%84%d1%83%d0%bd%d0%ba%d1%86%d0%b8%d0%b8-%d0%b4%d0%b5%d0%bd%d0%b5%d0%b3" aria-label="ФУНКЦИИ ДЕНЕГ">ФУНКЦИИ ДЕНЕГ</a><ul>
-                        
-                <li>
-                    <a href="#1-%d1%81%d1%80%d0%b5%d0%b4%d1%81%d1%82%d0%b2%d0%be-%d0%be%d0%b1%d0%bc%d0%b5%d0%bd%d0%b0" aria-label="1. Средство обмена">1. Средство обмена</a></li>
-                <li>
-                    <a href="#2-%d0%b5%d0%b4%d0%b8%d0%bd%d0%b8%d1%86%d0%b0-%d0%b8%d0%b7%d0%bc%d0%b5%d1%80%d0%b5%d0%bd%d0%b8%d1%8f" aria-label="2. Единица измерения">2. Единица измерения</a></li>
-                <li>
-                    <a href="#3-%d1%81%d1%80%d0%b5%d0%b4%d1%81%d1%82%d0%b2%d0%be-%d1%81%d0%b1%d0%b5%d1%80%d0%b5%d0%b6%d0%b5%d0%bd%d0%b8%d1%8f-%d0%b8%d0%bb%d0%b8-%d0%bd%d0%b0%d0%ba%d0%be%d0%bf%d0%bb%d0%b5%d0%bd%d0%b8%d1%8f" aria-label="3. Средство сбережения, или накопления">3. Средство сбережения, или накопления</a></li>
-                <li>
-                    <a href="#4-%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%be%d0%bd%d1%82%d1%80%d0%be%d0%bb%d1%8f" aria-label="4. Система контроля">4. Система контроля</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d1%81%d0%b2%d0%be%d0%b9%d1%81%d1%82%d0%b2%d0%be-%d0%b4%d0%b5%d0%bd%d0%b5%d0%b3" aria-label="СВОЙСТВО ДЕНЕГ">СВОЙСТВО ДЕНЕГ</a></li>
-                <li>
-                    <a href="#%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%be%d0%b9%d1%81%d1%82%d0%b2%d0%b0" aria-label="ОСНОВНЫЕ СВОЙСТВА">ОСНОВНЫЕ СВОЙСТВА</a><ul>
-                        
-                <li>
-                    <a href="#1-%d0%bf%d1%80%d0%be%d1%87%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8%d0%b7%d0%bd%d0%be%d1%81%d0%be%d1%81%d1%82%d0%be%d0%b9%d0%ba%d0%be%d1%81%d1%82%d1%8c" aria-label="1. Прочность (износостойкость)">1. Прочность (износостойкость)</a></li>
-                <li>
-                    <a href="#2-%d0%bf%d0%be%d1%80%d1%82%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d1%82%d1%80%d0%b0%d0%bd%d1%81%d0%bf%d0%be%d1%80%d1%82%d0%b0%d0%b1%d0%b5%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c" aria-label="2. Портативность (транспортабельность)">2. Портативность (транспортабельность)</a></li>
-                <li>
-                    <a href="#3-%d0%b4%d0%b5%d0%bb%d0%b8%d0%bc%d0%be%d1%81%d1%82%d1%8c" aria-label="3. Делимость">3. Делимость</a></li>
-                <li>
-                    <a href="#4-%d0%b2%d0%b7%d0%b0%d0%b8%d0%bc%d0%be%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d1%8f%d0%b5%d0%bc%d0%be%d1%81%d1%82%d1%8c" aria-label="4. Взаимозаменяемость">4. Взаимозаменяемость</a></li>
-                <li>
-                    <a href="#5-%d0%be%d0%b3%d1%80%d0%b0%d0%bd%d0%b8%d1%87%d0%b5%d0%bd%d0%bd%d0%be%d0%b5-%d0%ba%d0%be%d0%bb%d0%b8%d1%87%d0%b5%d1%81%d1%82%d0%b2%d0%be--%d0%b4%d0%b5%d1%84%d0%b8%d1%86%d0%b8%d1%82%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d1%83%d0%bd%d0%b8%d0%ba%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c" aria-label="5. Ограниченное количество — дефицитность (уникальность)">5. Ограниченное количество — дефицитность (уникальность)</a></li>
-                <li>
-                    <a href="#6-%d0%b2%d0%b5%d1%80%d0%b8%d1%84%d0%b8%d1%86%d0%b8%d1%80%d1%83%d0%b5%d0%bc%d0%be%d1%81%d1%82%d1%8c-%d0%bf%d1%80%d0%be%d0%b2%d0%b5%d1%80%d1%8f%d0%b5%d0%bc%d0%be%d1%81%d1%82%d1%8c" aria-label="6. Верифицируемость (проверяемость)">6. Верифицируемость (проверяемость)</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%b4%d0%be%d0%bf%d0%be%d0%bb%d0%bd%d0%b8%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%be%d0%b9%d1%81%d1%82%d0%b2%d0%b0" aria-label="ДОПОЛНИТЕЛЬНЫЕ СВОЙСТВА">ДОПОЛНИТЕЛЬНЫЕ СВОЙСТВА</a><ul>
-                        
-                <li>
-                    <a href="#1-%d0%b8%d1%81%d1%82%d0%be%d1%80%d0%b8%d1%8f-%d0%b8%d1%81%d0%bf%d0%be%d0%bb%d1%8c%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f" aria-label="1. История использования">1. История использования</a></li>
-                <li>
-                    <a href="#2-%d1%83%d1%81%d1%82%d0%be%d0%b9%d1%87%d0%b8%d0%b2%d0%be%d1%81%d1%82%d1%8c-%d0%ba-%d1%86%d0%b5%d0%bd%d0%b7%d1%83%d1%80%d0%b5" aria-label="2. Устойчивость к цензуре">2. Устойчивость к цензуре</a></li>
-                <li>
-                    <a href="#3-%d1%83%d0%bc%d0%bd%d1%8b%d0%b5%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%80%d1%83%d0%b5%d0%bc%d1%8b%d0%b5" aria-label="3. Умные/программируемые">3. Умные/программируемые</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%b2-%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="В ЗАКЛЮЧЕНИЕ">В ЗАКЛЮЧЕНИЕ</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d0%b2%d0%b2%d0%b5%d0%b4%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="ВВЕДЕНИЕ">ВВЕДЕНИЕ</a></li>
+            <li>
+                <a href="#%d0%b8%d1%82%d0%b0%d0%ba-%d1%87%d1%82%d0%be-%d0%b6%d0%b5-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="ИТАК, ЧТО ЖЕ ТАКОЕ ДЕНЬГИ?">ИТАК, ЧТО ЖЕ ТАКОЕ ДЕНЬГИ?</a></li>
+            <li>
+                <a href="#%d0%b7%d0%b0%d1%87%d0%b5%d0%bc-%d0%bd%d1%83%d0%b6%d0%bd%d1%8b-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="ЗАЧЕМ НУЖНЫ ДЕНЬГИ?">ЗАЧЕМ НУЖНЫ ДЕНЬГИ?</a></li>
+            <li>
+                <a href="#%d1%84%d1%83%d0%bd%d0%ba%d1%86%d0%b8%d0%b8-%d0%b4%d0%b5%d0%bd%d0%b5%d0%b3" aria-label="ФУНКЦИИ ДЕНЕГ">ФУНКЦИИ ДЕНЕГ</a><ul>
+                    
+            <li>
+                <a href="#1-%d1%81%d1%80%d0%b5%d0%b4%d1%81%d1%82%d0%b2%d0%be-%d0%be%d0%b1%d0%bc%d0%b5%d0%bd%d0%b0" aria-label="1. Средство обмена">1. Средство обмена</a></li>
+            <li>
+                <a href="#2-%d0%b5%d0%b4%d0%b8%d0%bd%d0%b8%d1%86%d0%b0-%d0%b8%d0%b7%d0%bc%d0%b5%d1%80%d0%b5%d0%bd%d0%b8%d1%8f" aria-label="2. Единица измерения">2. Единица измерения</a></li>
+            <li>
+                <a href="#3-%d1%81%d1%80%d0%b5%d0%b4%d1%81%d1%82%d0%b2%d0%be-%d1%81%d0%b1%d0%b5%d1%80%d0%b5%d0%b6%d0%b5%d0%bd%d0%b8%d1%8f-%d0%b8%d0%bb%d0%b8-%d0%bd%d0%b0%d0%ba%d0%be%d0%bf%d0%bb%d0%b5%d0%bd%d0%b8%d1%8f" aria-label="3. Средство сбережения, или накопления">3. Средство сбережения, или накопления</a></li>
+            <li>
+                <a href="#4-%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d0%b0-%d0%ba%d0%be%d0%bd%d1%82%d1%80%d0%be%d0%bb%d1%8f" aria-label="4. Система контроля">4. Система контроля</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d1%81%d0%b2%d0%be%d0%b9%d1%81%d1%82%d0%b2%d0%be-%d0%b4%d0%b5%d0%bd%d0%b5%d0%b3" aria-label="СВОЙСТВО ДЕНЕГ">СВОЙСТВО ДЕНЕГ</a></li>
+            <li>
+                <a href="#%d0%be%d1%81%d0%bd%d0%be%d0%b2%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%be%d0%b9%d1%81%d1%82%d0%b2%d0%b0" aria-label="ОСНОВНЫЕ СВОЙСТВА">ОСНОВНЫЕ СВОЙСТВА</a><ul>
+                    
+            <li>
+                <a href="#1-%d0%bf%d1%80%d0%be%d1%87%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8%d0%b7%d0%bd%d0%be%d1%81%d0%be%d1%81%d1%82%d0%be%d0%b9%d0%ba%d0%be%d1%81%d1%82%d1%8c" aria-label="1. Прочность (износостойкость)">1. Прочность (износостойкость)</a></li>
+            <li>
+                <a href="#2-%d0%bf%d0%be%d1%80%d1%82%d0%b0%d1%82%d0%b8%d0%b2%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d1%82%d1%80%d0%b0%d0%bd%d1%81%d0%bf%d0%be%d1%80%d1%82%d0%b0%d0%b1%d0%b5%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c" aria-label="2. Портативность (транспортабельность)">2. Портативность (транспортабельность)</a></li>
+            <li>
+                <a href="#3-%d0%b4%d0%b5%d0%bb%d0%b8%d0%bc%d0%be%d1%81%d1%82%d1%8c" aria-label="3. Делимость">3. Делимость</a></li>
+            <li>
+                <a href="#4-%d0%b2%d0%b7%d0%b0%d0%b8%d0%bc%d0%be%d0%b7%d0%b0%d0%bc%d0%b5%d0%bd%d1%8f%d0%b5%d0%bc%d0%be%d1%81%d1%82%d1%8c" aria-label="4. Взаимозаменяемость">4. Взаимозаменяемость</a></li>
+            <li>
+                <a href="#5-%d0%be%d0%b3%d1%80%d0%b0%d0%bd%d0%b8%d1%87%d0%b5%d0%bd%d0%bd%d0%be%d0%b5-%d0%ba%d0%be%d0%bb%d0%b8%d1%87%d0%b5%d1%81%d1%82%d0%b2%d0%be--%d0%b4%d0%b5%d1%84%d0%b8%d1%86%d0%b8%d1%82%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d1%83%d0%bd%d0%b8%d0%ba%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c" aria-label="5. Ограниченное количество — дефицитность (уникальность)">5. Ограниченное количество — дефицитность (уникальность)</a></li>
+            <li>
+                <a href="#6-%d0%b2%d0%b5%d1%80%d0%b8%d1%84%d0%b8%d1%86%d0%b8%d1%80%d1%83%d0%b5%d0%bc%d0%be%d1%81%d1%82%d1%8c-%d0%bf%d1%80%d0%be%d0%b2%d0%b5%d1%80%d1%8f%d0%b5%d0%bc%d0%be%d1%81%d1%82%d1%8c" aria-label="6. Верифицируемость (проверяемость)">6. Верифицируемость (проверяемость)</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%b4%d0%be%d0%bf%d0%be%d0%bb%d0%bd%d0%b8%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d1%81%d0%b2%d0%be%d0%b9%d1%81%d1%82%d0%b2%d0%b0" aria-label="ДОПОЛНИТЕЛЬНЫЕ СВОЙСТВА">ДОПОЛНИТЕЛЬНЫЕ СВОЙСТВА</a><ul>
+                    
+            <li>
+                <a href="#1-%d0%b8%d1%81%d1%82%d0%be%d1%80%d0%b8%d1%8f-%d0%b8%d1%81%d0%bf%d0%be%d0%bb%d1%8c%d0%b7%d0%be%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f" aria-label="1. История использования">1. История использования</a></li>
+            <li>
+                <a href="#2-%d1%83%d1%81%d1%82%d0%be%d0%b9%d1%87%d0%b8%d0%b2%d0%be%d1%81%d1%82%d1%8c-%d0%ba-%d1%86%d0%b5%d0%bd%d0%b7%d1%83%d1%80%d0%b5" aria-label="2. Устойчивость к цензуре">2. Устойчивость к цензуре</a></li>
+            <li>
+                <a href="#3-%d1%83%d0%bc%d0%bd%d1%8b%d0%b5%d0%bf%d1%80%d0%be%d0%b3%d1%80%d0%b0%d0%bc%d0%bc%d0%b8%d1%80%d1%83%d0%b5%d0%bc%d1%8b%d0%b5" aria-label="3. Умные/программируемые">3. Умные/программируемые</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%b2-%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="В ЗАКЛЮЧЕНИЕ">В ЗАКЛЮЧЕНИЕ</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><blockquote>
-<p>Статья переведена <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></p></blockquote>
+  <div class="post-content md-content"><blockquote>
+<p>Статья переведена <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></p>
+</blockquote>
 <h3 id="введение"><!-- raw HTML omitted -->ВВЕДЕНИЕ<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#введение">#</a></h3>
 <p>Деньги — это что-то, что большинство из нас считают само собой разумеющимся, так как мы используем их ежедневно для покупок товаров и услуг. Мы постоянно совершаем сделки с деньгами, думаем о них и стремимся зарабатывать больше. Однако немногие на самом деле понимают, что такое деньги, и даже те, кто понимает, часто воспринимают их по-разному.</p>
 <p>Некоторые утверждают, что деньги - это некая форма энергии, которую можно преобразовывать и обменивать. Другие видят их как технологический инструмент, который облегчает торговлю. Есть мнение, что деньги - это социокультурное явление, формируемое и регулируемое нормами и ценностями общества. Все эти точки зрения могут быть верными, так как концепция денег гораздо глубже, чем обычно представляется.</p>
@@ -246,14 +377,11 @@
 <h3 id="зачем-нужны-деньги"><!-- raw HTML omitted -->ЗАЧЕМ НУЖНЫ ДЕНЬГИ?<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#зачем-нужны-деньги">#</a></h3>
 <p>Деньги необходимы обществу как инструмент для торговли, они упрощают обмен товарами и услугами и позволяют нам удовлетворять наши базовые потребности в выживании - такие как жилье, еда и одежда, - и позволяют нам жить в рамках определенных стандартов безопасности.</p>
 <p>Без изобретения денег люди бы все равно использовали бартер или вели бухгалтерский учет кредита и долга. Бартер работает хорошо, когда потребности и предложения двух сторон совпадают, так как они могут просто обмениваться этими товарами напрямую, без какого-либо денежного посредника. Это называется совпадением желаний или двойным совпадением желаний.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/1__.jpg" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/1__.jpg"></p>
 <p>Очевидно, что бартерная экономика ограничивает возможность торговли, так как требует, чтобы у людей были товары (желательно не подверженные порче), которые они готовы обменять. Они также должны найти других людей, которым нужно то, что у вас есть, и, наконец, вам должны быть нужны именно те товары, которые имеются у этих людей. Совпадение желаний не подходит для масштабируемой денежной системы.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/2___.jpg" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/2___.jpg"></p>
 <p>Решением общества (рынка) является договор об эффективном товаре, инструменте для обмена товарами и услугами между всеми участниками рынка. Деньги устраняют необходимость находить конкретного человека для бартера, создавая рынок обмена ваших товаров или услуг на общее одинаково признанное всеми средство обмена. Вы будете использовать это средство для покупки того, что вам нужно, у других, которые также будут соглашаться с ценностью этого средства, называемого деньгами.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/3___.jpg" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/3___.jpg"></p>
 <p>Являясь результатом свободного выбора, деньги являются наилучшим естественным механизмом для сбережений ваших ценностей на будущее. Они позволяют экономикам разных стран процветать, увеличивая торговлю; современной мировой экономики просто бы не существовало без такого универсального инструмента как деньги.</p>
 <p>Имея очень ограниченный доступ к деньгам наши свободы и время также ограничены, так как нам приходится большую часть времени тратить на работу, чтобы покрывать лишь базовые потребности. Больший доступ к деньгам придает нам сил, расширяет наши возможности и позволяет наиболее эффективно распоряжаться своим времени, получать более качественные товары и услуги: место, где мы живем, машины, на которых мы ездим, рестораны, в которых мы едим, и даже медицинскую помощь, которую мы выбираем.</p>
 <p>Это также предоставляет полезные возможности для наших детей, так как родители могут позволить себе лучшую еду, лучшее образование и более эффективный способ передачи своего богатства, предполагая, что деньги могут сохранить свою стоимость со временем - что является одной из трех основных всемирно признанных функций денег.</p>
@@ -299,8 +427,7 @@
 <h4 id="3-умныепрограммируемые"><!-- raw HTML omitted -->3. Умные/программируемые<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#3-умныепрограммируемые">#</a></h4>
 <p>Обычно это относится к технологии блокчейн, которая позволяет выполнить определенные условия перед тем, как потратить деньги. Это механизм для установления автоматизированного поведения этих денег через компьютерную программу.</p>
 <p>Деньги не нужно «подкреплять» чем-либо; им просто нужны эти свойства, чтобы быть ценными. Идея о том, что деньги должны быть подкреплены чем-то, существует только потому, что бумажные деньги когда-то можно было обменять или &ldquo;поддержать&rdquo; золотом, где изначально бесполезные фиатные деньги подкреплялись ценными свойствами золота.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/5___.jpg" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/chto-takoe-denjgi/5___.jpg"></p>
 <p>Биткоин обещает стать следующим шагом в эволюции денег. Он построен на тех же свойствах, которые сделали золото де-факто денежным средством на протяжении веков, но при этом усилен дополнительными свойствами крайней транспортабельности и взаимозаменяемости - теми самыми свойствами, которые позволили фиатным деньгам лишить золото его статуса в прошлом веке.</p>
 <p>В отличие от золота и фиата, биткоин создан для цифровой эпохи. Его предложение строго регулируется его кодом и подкреплено пользователями сети. Это система строгих правил без центрального органа регулирования, которая позволяет людям совершать мгновенные глобальные денежные переводы, с молниеносной скоростью, при этом не переплачивая на комиссиях в отличие от традиционных финансовых систем.</p>
 <p>Впервые в истории у нас есть денежная система, основанная на распределенной, неизменной технологии, которая прозрачна, объективна, программируема и хорошо подходит для передачи экономической ценности через время и пространство, из одной точки мира в другую, без необходимости полагаться на посредников и центральные банки. Сатоши Накамото создал систему цифровых денег с пиринговыми транзакциями, которая не требует проверки и доверия третьих лиц, систему, правила которой не могут быть изменены ни одним другим участником.</p>
@@ -317,44 +444,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978245759000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -365,30 +688,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

@@ -10,7 +10,7 @@
 <meta name="description" content="Все активы спекулятивны, а мы - спекулянты.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/vse-spekulyanty/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/">Статьи и пособия</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/the-economy-and-bitcoin/">Economics | Экономика и биткоин</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/">Статьи и пособия</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/the-economy-and-bitcoin/">Economics | Экономика и биткоин</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Все — спекулянты
     </h1>
@@ -155,41 +284,45 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/the-economy-and-bitcoin/vse-spekulyanty/0vs.png" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/the-economy-and-bitcoin/vse-spekulyanty/0vs.png" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d0%b4%d0%b5%d0%b9%d1%81%d1%82%d0%b2%d0%b8%d0%b5-%d0%bd%d0%b5%d0%be%d0%bf%d1%80%d0%b5%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8-%d1%80%d0%b8%d1%81%d0%ba" aria-label="Действие, неопределенность и риск">Действие, неопределенность и риск</a></li>
-                <li>
-                    <a href="#%d0%b0%d0%b7%d0%b0%d1%80%d1%82%d0%bd%d0%b0%d1%8f-%d0%b8%d0%b3%d1%80%d0%b0-%d0%b8%d0%bd%d0%b6%d0%b5%d0%bd%d0%b5%d1%80%d0%b8%d1%8f-%d0%b8-%d1%81%d0%bf%d0%b5%d0%ba%d1%83%d0%bb%d1%8f%d1%86%d0%b8%d1%8f" aria-label="Азартная игра, инженерия и спекуляция">Азартная игра, инженерия и спекуляция</a></li>
-                <li>
-                    <a href="#%d0%b2%d1%81%d0%b5-%d0%b0%d0%ba%d1%82%d0%b8%d0%b2%d1%8b--%d1%81%d0%bf%d0%b5%d0%ba%d1%83%d0%bb%d1%8f%d1%82%d0%b8%d0%b2%d0%bd%d1%8b" aria-label="Все активы — спекулятивны">Все активы — спекулятивны</a></li>
-                <li>
-                    <a href="#%d0%bd%d0%b5%d0%be%d0%bf%d1%80%d0%b5%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="Неопределенность и деньги">Неопределенность и деньги</a></li>
-                <li>
-                    <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Заключение">Заключение</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d0%b4%d0%b5%d0%b9%d1%81%d1%82%d0%b2%d0%b8%d0%b5-%d0%bd%d0%b5%d0%be%d0%bf%d1%80%d0%b5%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8-%d1%80%d0%b8%d1%81%d0%ba" aria-label="Действие, неопределенность и риск">Действие, неопределенность и риск</a></li>
+            <li>
+                <a href="#%d0%b0%d0%b7%d0%b0%d1%80%d1%82%d0%bd%d0%b0%d1%8f-%d0%b8%d0%b3%d1%80%d0%b0-%d0%b8%d0%bd%d0%b6%d0%b5%d0%bd%d0%b5%d1%80%d0%b8%d1%8f-%d0%b8-%d1%81%d0%bf%d0%b5%d0%ba%d1%83%d0%bb%d1%8f%d1%86%d0%b8%d1%8f" aria-label="Азартная игра, инженерия и спекуляция">Азартная игра, инженерия и спекуляция</a></li>
+            <li>
+                <a href="#%d0%b2%d1%81%d0%b5-%d0%b0%d0%ba%d1%82%d0%b8%d0%b2%d1%8b--%d1%81%d0%bf%d0%b5%d0%ba%d1%83%d0%bb%d1%8f%d1%82%d0%b8%d0%b2%d0%bd%d1%8b" aria-label="Все активы — спекулятивны">Все активы — спекулятивны</a></li>
+            <li>
+                <a href="#%d0%bd%d0%b5%d0%be%d0%bf%d1%80%d0%b5%d0%b4%d0%b5%d0%bb%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="Неопределенность и деньги">Неопределенность и деньги</a></li>
+            <li>
+                <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Заключение">Заключение</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><hr>
+  <div class="post-content md-content"><hr>
 <blockquote>
-<p>Статья из Института Сатоши Накамото переведена <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></p></blockquote>
+<p>Статья из Института Сатоши Накамото переведена <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></p>
+</blockquote>
 <hr>
 <blockquote>
-<p>Существует устойчивая склонность проводить резкое различие между так называемыми чисто спекулятивными активами и якобы по-настоящему надежными инвестициями. Однако это различие лишь вопрос степени. Несуществуют инвестиций, не содержащих в себе спекуляции. В изменяющейся экономике любое действие неизбежно носит спекулятивный характер. Инвестиции могут быть хорошими или плохими, но они всегда спекулятивны. Радикальное изменение условий способно сделать плохими даже те инвестиции, которые обычно считаются абсолютно безопасными.</p></blockquote>
+<p>Существует устойчивая склонность проводить резкое различие между так называемыми чисто спекулятивными активами и якобы по-настоящему надежными инвестициями. Однако это различие лишь вопрос степени. Несуществуют инвестиций, не содержащих в себе спекуляции. В изменяющейся экономике любое действие неизбежно носит спекулятивный характер. Инвестиции могут быть хорошими или плохими, но они всегда спекулятивны. Радикальное изменение условий способно сделать плохими даже те инвестиции, которые обычно считаются абсолютно безопасными.</p>
+</blockquote>
 <blockquote>
-<p>Людвиг фон Мизес, Человеческая деятельность</p></blockquote>
+<p>Людвиг фон Мизес, Человеческая деятельность</p>
+</blockquote>
 <p>Критики нередко ставят под сомнение экономическую рациональность биткоинеров, которые накапливают и сберегают биткоин, заявляя, что биткоин — это всего лишь «спекулятивный актив». Подразумевается, что он не имеет собственной ценности и получает ее исключительно за счет череды мошенничеств или игр в «большего дурака». Такая самодовольная позиция позволяет критику чувствовать себя выше всего этого и отмахнуться от биткоина как от технологии и актива, недостойного его внимания. Однако подобная риторика выдает непонимание элементарных основ экономического мышления. Простая реальность заключается в том, что любое действие — спекулятивно, и любой актив — спекулятивен. Вопрос, который действительно следует обсуждать, состоит не в том, спекулировать ли на биткоине, а в том, как именно это делать.</p>
 <hr>
 <h2 id="действие-неопределенность-и-риск"><!-- raw HTML omitted -->Действие, неопределенность и риск<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#действие-неопределенность-и-риск">#</a></h2>
@@ -198,12 +331,14 @@
 <p>Чтобы понять неопределенность, необходимо отличать ее от риска. В Человеческой деятельности Людвиг фон Мизес делает это, объясняя разные типы вероятности, с которыми сталкиваются действующие индивиды. Мы всегда имеем дело с недостатком знания для точных утверждений о будущем, но при этом не всегда находимся в полном неведении. Два типа вероятности — то, что Мизес называет вероятностью класса и вероятностью случая, — описывают, какого именно рода знание нам недоступно.</p>
 <p>Мизес определяет вероятность класса следующим образом:</p>
 <blockquote>
-<p>Вероятность класса означает: мы знаем или предполагаем, что знаем, применительно к рассматриваемой проблеме, все о поведении целого класса событий или явлений; но о конкретных единичных событиях или явлениях мы не знаем ничего, кроме того, что они являются элементами этого класса.</p></blockquote>
+<p>Вероятность класса означает: мы знаем или предполагаем, что знаем, применительно к рассматриваемой проблеме, все о поведении целого класса событий или явлений; но о конкретных единичных событиях или явлениях мы не знаем ничего, кроме того, что они являются элементами этого класса.</p>
+</blockquote>
 <p>Когда мы бросаем игральную кость, мы знаем, что вероятность выпадения любого конкретного числа равна одной шестой, но мы не знаем, какое именно число выпадет. Точно так же мы можем знать вероятность того, что болезнь или травма затронет определенную популяцию, но заранее не знаем, кто именно пострадает. Когда у нас достаточно знаний и определенности для работы с таким классом событий, мы имеем дело с риском. Вероятности исходов в этом случае объективны, поддаются расчету и прогнозированию, а сами риски могут быть застрахованы.</p>
 <p>Однако для всех событий такой уровень определенности недостижим. Здесь мы сталкиваемся с вероятностью случая и с неопределенностью.</p>
 <p>Вероятность случая означает следующее:</p>
 <blockquote>
-<p>Мы знаем, применительно к конкретному событию, некоторые факторы, определяющие его исход; но существуют и другие определяющие факторы, о которых мы не знаем ничего.</p></blockquote>
+<p>Мы знаем, применительно к конкретному событию, некоторые факторы, определяющие его исход; но существуют и другие определяющие факторы, о которых мы не знаем ничего.</p>
+</blockquote>
 <p>Человеческие действия основаны на субъективной и качественной оценке ценности, а не на измеримых количественных данных. Поэтому невозможно рассчитать различные вероятности экономических исходов. Мы можем использовать такие факторы, как прошлые предпочтения, чтобы сформировать суждение о возможных результатах действия, но не можем приписать этим результатам вычисляемые частоты. Мизес приводит пример футбольного матча. Прошлые победы одной команды могут дать нам основания полагать, что она снова победит, но это вовсе не гарантирует поражение аутсайдера. Более того, если бы все было именно так, игра была бы скучной и лишенной смысла.</p>
 <p>В итоге: риск имеет дело с событиями, частоты которых поддаются расчету, и с ним работают посредством страхования. Но большая часть неопределенности, с которой сталкиваются люди, связана с событиями, уникальными для каждой конкретной ситуации, и потому не поддается страхованию. Для работы с такой неопределенностью нам приходится использовать иные средства.</p>
 <hr>
@@ -211,15 +346,18 @@
 <p>Мизес выделяет три способа, с помощью которых действующие индивиды справляются с неопределенностью: азартная игра, инженерия и спекуляция.</p>
 <p>Азартная игра — это работа с вероятностью класса и риском, но в форме ставки на конкретный единичный случай.</p>
 <blockquote>
-<p>Игрок не знает ничего о событии, от которого зависит исход его игры. Все, что он знает, — это частота благоприятного исхода в ряду подобных событий, знание, бесполезное для его предприятия. Он полагается на удачу — это и есть весь его расчет.</p></blockquote>
+<p>Игрок не знает ничего о событии, от которого зависит исход его игры. Все, что он знает, — это частота благоприятного исхода в ряду подобных событий, знание, бесполезное для его предприятия. Он полагается на удачу — это и есть весь его расчет.</p>
+</blockquote>
 <p>Игрок знает, что при броске кости конкретное число выпадает лишь в одном случае из шести, но делает ставку на то, что именно следующий бросок окажется «тем самым». Страхование с точки зрения застрахованного также является азартной игрой, поскольку, хотя он и платит страховую премию, отражающую частоту наступления неблагоприятного события, это событие может так и не произойти, а значит, премия будет уплачена впустую. Каждый день люди «играют» на то, что их не собьет машина и в них не ударит молния. В некотором смысле элемент азартной игры невозможно полностью исключить из жизни (если только вы не Фил Айви).</p>
 <p>Иное дело — ситуация, когда у человека есть достаточный объем технических знаний, позволяющий с высокой степенью определённости иметь дело с природными явлениями. В этом случае он может работать с будущим через инженерию.</p>
 <blockquote>
-<p>Инженер, напротив, знает все необходимое для технологически удовлетворительного решения своей задачи — создания машины. Насколько остаются какие-то пограничные области неопределенности, которые он способен контролировать, он старается устранить их, закладывая запасы прочности. Инженер имеет дело лишь с решаемыми проблемами и с проблемами, которые не могут быть решены при данном уровне знаний. Иногда неблагоприятный опыт может показать ему, что его знания были менее полными, чем он предполагал, и что он не распознал неопределенность некоторых вопросов, которые считал подконтрольными. Тогда он стремится сделать свои знания более полными. Разумеется, он никогда не может полностью устранить элемент азартной игры, присутствующий в человеческой жизни. Но его принцип — действовать лишь в пределах зоны определенности. Он стремится к полному контролю над элементами своего действия.</p></blockquote>
+<p>Инженер, напротив, знает все необходимое для технологически удовлетворительного решения своей задачи — создания машины. Насколько остаются какие-то пограничные области неопределенности, которые он способен контролировать, он старается устранить их, закладывая запасы прочности. Инженер имеет дело лишь с решаемыми проблемами и с проблемами, которые не могут быть решены при данном уровне знаний. Иногда неблагоприятный опыт может показать ему, что его знания были менее полными, чем он предполагал, и что он не распознал неопределенность некоторых вопросов, которые считал подконтрольными. Тогда он стремится сделать свои знания более полными. Разумеется, он никогда не может полностью устранить элемент азартной игры, присутствующий в человеческой жизни. Но его принцип — действовать лишь в пределах зоны определенности. Он стремится к полному контролю над элементами своего действия.</p>
+</blockquote>
 <p>Велосипедист никогда не знает заранее, когда он может упасть, но если он надевает шлем, разработанный компетентным инженером, неопределенность того, закончится ли поездка разбитой головой об асфальт, резко снижается. Это позволяет ему с большей уверенностью рассчитывать добраться туда, куда нужно, целым и невредимым.</p>
 <p>Однако когда речь заходит о вопросах, связанных с человеческими оценками благ, людям неизбежно приходится заниматься спекуляцией:</p>
 <blockquote>
-<p>В реальном мире действующий человек сталкивается с тем фактом, что существуют другие люди, действующие в собственных интересах, так же как действует он сам. Необходимость согласовывать свои действия с действиями других людей делает его спекулянтом, для которого успех и неудача зависят от большей или меньшей способности понимать будущее. Любая инвестиция является формой спекуляции. В ходе человеческих событий не существует стабильности и, следовательно, не существует безопасности.</p></blockquote>
+<p>В реальном мире действующий человек сталкивается с тем фактом, что существуют другие люди, действующие в собственных интересах, так же как действует он сам. Необходимость согласовывать свои действия с действиями других людей делает его спекулянтом, для которого успех и неудача зависят от большей или меньшей способности понимать будущее. Любая инвестиция является формой спекуляции. В ходе человеческих событий не существует стабильности и, следовательно, не существует безопасности.</p>
+</blockquote>
 <p>Предпочтения могут меняться по любой причине — или вовсе без причины. Благо, ценное сегодня, завтра может утратить ценность, и наоборот. С этим действующие индивиды и справляются посредством спекуляции. Они покупают или продают блага сегодня, исходя из того, какими, по их мнению, будут условия завтра. При этом такие решения не принимаются в вакууме. Люди используют знания о текущем состоянии рынка, а также представления о предпочтениях, убеждениях, прошлых действиях и прочем, чтобы выносить суждения о будущем. На основе этих спекуляций они выстраивают структуру производства, пытаясь сформировать именно такое будущее и получить прибыль.</p>
 <p>Однако прибыль возможна лишь в том случае, если их суждения о том, чего люди действительно захотят, оказываются верными. Поскольку будущее неопределенно, предприниматели могут ошибаться, производя блага, ценность которых для других оказывается ниже ожидаемой, и в итоге нести убытки. Наиболее успешны те предприниматели, которые систематически лучше других предугадывают, как люди будут действовать в будущем. Те же, кто на это неспособен, сталкиваются с потерями и со временем могут вовсе уйти с рынка.</p>
 <p>И прибыли, и убытки любого участника, в свою очередь, служат обучающими сигналами для всех остальных. Они показывают, как следует корректировать суждения и структуры производства, чтобы лучше предвосхищать будущее и обеспечивать людей нужными им благами. Таким образом, неопределенность и спекуляция лежат в самой основе рыночного процесса. На всех участниках рынка лежит обязанность учиться реагировать на рыночные сигналы, порождаемые выявленными предпочтениями и действиями людей, если они хотят осуществлять прибыльные спекуляции и продуктивные предприятия, улучшающие будущее — как для них самих, так и для окружающих.</p>
@@ -235,10 +373,12 @@
 <p>Как уже отмечалось, актор, желающий избежать риска, может приобрести страхование для работы с contingencies (непредсказуемыми обстоятельствами). Однако поскольку неопределенность по своей природе непредсказуема, страхования от нее не существует. Вместо этого действующие индивиды обращаются к особому благу — наиболее ликвидному благу, которое называется деньгами.</p>
 <p>В статье «&ldquo;Доход от удержания денег” — переосмысление» Ханс-Херманн Хоппе пишет:</p>
 <blockquote>
-<p>Столкнувшись с вызовом непредсказуемых обстоятельств, человек может начать ценить блага по степени их рыночной реализуемости (а не по их потребительной ценности для него как потребительских или производственных благ) и рассматривать обмен как целесообразный всякий раз, когда приобретаемое благо является более ликвидным, чем отчуждаемое, поскольку его обладание облегчает будущее приобретение других прямо или косвенно полезных благ и услуг. Иными словами, возникает спрос на средства обмена, то есть спрос на блага, ценимые за их рыночность или перепродаваемость.</p></blockquote>
+<p>Столкнувшись с вызовом непредсказуемых обстоятельств, человек может начать ценить блага по степени их рыночной реализуемости (а не по их потребительной ценности для него как потребительских или производственных благ) и рассматривать обмен как целесообразный всякий раз, когда приобретаемое благо является более ликвидным, чем отчуждаемое, поскольку его обладание облегчает будущее приобретение других прямо или косвенно полезных благ и услуг. Иными словами, возникает спрос на средства обмена, то есть спрос на блага, ценимые за их рыночность или перепродаваемость.</p>
+</blockquote>
 <p>Позднее он продолжает:</p>
 <blockquote>
-<p>Поскольку деньги могут быть использованы для немедленного удовлетворения самого широкого круга возможных потребностей, они обеспечивают своему владельцу наилучшую из доступных человеку защиту от неопределенности. Обладая деньгами, человек получает удовлетворение от осознания того, что способен мгновенно реагировать на самый широкий спектр будущих обстоятельств по мере их непредсказуемого возникновения. Инвестиции в денежные остатки — это инвестиции против (субъективно переживаемого) неприятия неопределенности. Чем больше денежный остаток, тем сильнее ослабляется это неприятие.</p></blockquote>
+<p>Поскольку деньги могут быть использованы для немедленного удовлетворения самого широкого круга возможных потребностей, они обеспечивают своему владельцу наилучшую из доступных человеку защиту от неопределенности. Обладая деньгами, человек получает удовлетворение от осознания того, что способен мгновенно реагировать на самый широкий спектр будущих обстоятельств по мере их непредсказуемого возникновения. Инвестиции в денежные остатки — это инвестиции против (субъективно переживаемого) неприятия неопределенности. Чем больше денежный остаток, тем сильнее ослабляется это неприятие.</p>
+</blockquote>
 <p>При этом важно понимать: это не освобождает сами деньги от неопределенности и спекуляции. Любой, кто накапливает деньги, спекулирует на том, что полученные денежные средства окажутся в будущем более ценными, чем любая альтернативная текущая инвестиция и что их покупательная способность сохранится на приемлемом уровне. Биткоин может быть спекулятивным активом — но точно таким же спекулятивным активом является и доллар США.</p>
 <hr>
 <h2 id="заключение"><!-- raw HTML omitted -->Заключение<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#заключение">#</a></h2>
@@ -251,44 +391,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978239870000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -299,30 +635,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

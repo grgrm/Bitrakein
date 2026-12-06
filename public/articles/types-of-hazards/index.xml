@@ -4,8 +4,15 @@
     <title>Types of hazards | Разные виды опасностей on Bitrakein</title>
     <link>http://localhost:1313/articles/types-of-hazards/</link>
     <description>Recent content in Types of hazards | Разные виды опасностей on Bitrakein</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en-us</language>
     <atom:link href="http://localhost:1313/articles/types-of-hazards/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Режим Бункера</title>
+      <link>http://localhost:1313/bunker-mode/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/bunker-mode/</guid>
+      <description>Разные виды опасностей</description>
+    </item>
   </channel>
 </rss>

@@ -16,7 +16,7 @@
 Высшая форма восхищения, которую человечество может выразить Вселенной, — это счастье, получаемое от танца. Большинство религий включает в себя музыку и танец как часть поклонения. Моя организованная религия — хаус-музыка — «заводит твое тело» не в церкви в воскресное утро, а примерно в то же время — в клубе Space.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/takt-vremeni/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -45,49 +45,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -103,83 +100,211 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/news/">Лента новостей</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/news/">Лента новостей</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       24.07.25 - Такт времени
     </h1>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/news/takt-vremeni/0tvr.jpg" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/news/takt-vremeni/0tvr.jpg" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d0%bd%d0%b0%d0%b4%d1%83%d0%b2%d0%b0%d1%8f-%d0%bf%d1%83%d0%b7%d1%8b%d1%80%d0%b8" aria-label="Надувая пузыри">Надувая пузыри</a></li>
-                <li>
-                    <a href="#%d1%82%d0%be%d1%80%d0%b3%d0%be%d0%b2%d0%b0%d1%8f-%d1%82%d0%b0%d0%ba%d1%82%d0%b8%d0%ba%d0%b0" aria-label="Торговая тактика">Торговая тактика</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d0%bd%d0%b0%d0%b4%d1%83%d0%b2%d0%b0%d1%8f-%d0%bf%d1%83%d0%b7%d1%8b%d1%80%d0%b8" aria-label="Надувая пузыри">Надувая пузыри</a></li>
+            <li>
+                <a href="#%d1%82%d0%be%d1%80%d0%b3%d0%be%d0%b2%d0%b0%d1%8f-%d1%82%d0%b0%d0%ba%d1%82%d0%b8%d0%ba%d0%b0" aria-label="Торговая тактика">Торговая тактика</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><p><em>23 июля 2025 г.</em></p>
+  <div class="post-content md-content"><p><em>23 июля 2025 г.</em></p>
 <hr>
 <p><em><a href="https://cryptohayes.medium.com/time-signature-27c516884c71">Статья</a> Артура Хейса, переведена <a href="https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></em></p>
 <hr>
@@ -214,8 +339,7 @@
 <p>Всё это прекрасно, но откуда взять деньги на строительство предприятия?</p>
 <p>MP заявила, что JP Morgan и Goldman Sachs предоставят кредит в размере $1 млрд на строительство комплекса 10X.</p>
 <p>Почему вдруг банки захотели кредитовать реальную промышленность? Потому что правительство США гарантирует, что эта затея будет прибыльной для заёмщика. Ниже приведена таблица с T-учётом, которая показывает, как эта сделка приводит к созданию кредита «из воздуха» (ex nihilo), тем самым стимулируя экономический рост.</p>
-<p><img loading="lazy" src="/img/news/takt-vremeni/1tvr.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/news/takt-vremeni/1tvr.png"></p>
 <ol>
 <li>
 <p>Компании MP Materials (MP) необходимо построить предприятие по переработке редкоземельных металлов, и она получает кредит в размере $1 000 от банка JP Morgan (JPM). Сам акт кредитования создаёт $1 000 новых фиатных «вампумов», которые зачисляются в банк JP Morgan.</p>
@@ -235,11 +359,9 @@
 <p>Запас человеческой рабочей силы и сырья, необходимого для производства товаров, ограничен. Когда государство побуждает коммерческие банки создавать деньги «из воздуха», оно вытесняет финансирование и, в конечном счёте, производство других товаров. В итоге возникают дефициты сырья и рабочей силы. Однако в фиатной валюте дефицита нет. Следовательно, рост цен на рабочую силу и товары неизбежен, а это в конечном итоге вызывает страдания у тех, кто не подключён напрямую к государству или банковской системе. Если не верите — почитайте повседневные хроники Первой и Второй мировых войн.</p>
 <p>Сделка с MP Materials — это первая крупная сделка, иллюстрирующая политику «QE для бедных». Лучшее в этой политике то, что она не требует одобрения Конгресса. Министерство обороны, по приказу Трампа и его преемника в 2028 году, сможет раздавать гарантии на закупки в рамках своей обычной деятельности. А банки, движимые прибылью, будут исполнять свой «патриотический долг», финансируя предприятия, сосущие из государственного вымени. Более того, избранные представители всех политических партий будут наперебой доказывать, почему именно компании из их округа должны получить такие контракты от Минобороны.</p>
 <p>Если мы понимаем, что такая форма создания кредита защищена от политического сопротивления, тогда как нам защитить свои портфели от неминуемой инфляции?</p>
-<p><img loading="lazy" src="/img/news/takt-vremeni/2tvr.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/news/takt-vremeni/2tvr.png"></p>
 <p><em><strong>Земельные участки подорожали в 80 раз за 19 лет — это соответствует среднегодовому темпу роста (CAGR) в 26%.</strong></em></p>
-<p><img loading="lazy" src="/img/news/takt-vremeni/3tvr.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/news/takt-vremeni/3tvr.png"></p>
 <hr>
 <h3 id="надувая-пузыри"><!-- raw HTML omitted -->Надувая пузыри<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#надувая-пузыри">#</a></h3>
 <p>Политики прекрасно понимают, что ускорение кредитного роста ради «критически важных» отраслей вызывает инфляцию. Проблема в том, чтобы направить избыточный кредит на надувание пузыря в таком активе, который не дестабилизирует общество. Если бы цены на пшеницу росли с той же скоростью, что и цена биткойна за последние 15 лет, большинство правительств уже пало бы под натиском народных восстаний. Вместо этого государство побуждает население, которое инстинктивно ощущает, как его реальное благосостояние падает, «вложиться» в кредитную гонку — зарабатывая на росте активов, играющих роль санкционированного государством хеджа от инфляции.</p>
@@ -247,19 +369,16 @@
 <p>Денежная масса Китая (М2) с 1996 года выросла на 5 000%. Плебеи, желающие защититься от этой кредитной инфляции, сталкивались с крайне низкими ставками по банковским депозитам. В итоге они массово вкладывались в квартиры — чему государство всячески способствовало в рамках своей программы урбанизации. Постоянный рост цен на жильё (по крайней мере до 2020 года) сдерживал стремление граждан накапливать другие реальные активы. Цены на недвижимость в городах первого уровня (Пекин, Шанхай, Шэньчжэнь и Гуанчжоу) стали самыми высокими в мире с точки зрения доступности жилья.</p>
 <p>Этот рост цен на жильё не дестабилизировал общество, потому что среднестатистический товарищ из среднего класса мог взять кредит и купить хотя бы одну квартиру. То есть в игре участвовали все. Крайне важным побочным эффектом стало то, что местные органы власти в основном финансируют социальные услуги за счёт продажи земли застройщикам, которые затем строят квартиры для плебеев. По мере роста цен на жильё росли и цены на землю, и объёмы продаж, а значит — и налоговые поступления. Это позволило центральному правительству в Пекине сократить долю доходов, собираемых через прямое налогообложение. А налоги, как известно, никто не любит. В этом смысле Коммунистическая партия Китая — по сути, ультрапопулистское правительство.</p>
 <p>Китайский опыт последних лет показывает: если администрация Трампа действительно намерена полностью перейти к фашистской модели экономики, то избыток создаваемого кредита должен раздуть пузырь, в котором обычный человек сможет заработать, а правительство — получить финансирование. Пузырь, который создаст администрация Трампа, будет сосредоточен в криптовалютах. Но прежде чем я объясню, как криптопузырь позволяет достичь различных политических целей трамповской экономической программы, давайте сначала разберёмся, почему Биткойн и крипта резко вырастут по мере превращения США в фашистскую экономику.</p>
-<p><img loading="lazy" src="/img/news/takt-vremeni/4tvr.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/news/takt-vremeni/4tvr.png"></p>
 <p>Я создал на Bloomberg собственный индекс (белая линия) под названием &lt;.BANKUS U Index&gt;. Это сумма резервов, хранящихся банками в Федеральной резервной системе США, а также других депозитов и обязательств банковской системы — по сути, прокси для оценки роста кредитования. Биткойн показан золотой линией; обе кривые приведены к базовому значению 100 на январь 2020 года. Кредитный рост удвоился, а биткойн вырос в 15 раз. Цена биткойна в фиатных деньгах чрезвычайно чувствительна к росту кредитования. На этом этапе ни один розничный или институциональный инвестор не может отрицать, что биткойн — лучший актив, если вы считаете, что в будущем будет создано ещё больше фиатных единиц.</p>
 <p>Трамп и Бессент тоже проглотили оранжевую таблетку. С их точки зрения, главное достоинство биткойна и криптовалют в целом — в том, что среди их владельцев гораздо выше доля людей, которые традиционно не владеют акциями: молодых, бедных и небелых. А это означает, что рост крипторынка создаёт более широкую и разнообразную базу избирателей, довольных экономической политикой правящей партии. Кроме того, в рамках недавнего указа, в целях стимулирования вложений в крипту, пенсионным планам 401(k) теперь официально разрешено инвестировать в криптовалютные активы. Объём таких планов составляет около 8,7 триллиона долларов. Бум шака-лака!</p>
 <p>Апофеозом становится предложение императора Трампа полностью отменить налог на прирост капитала при продаже крипты. Трамп обеспечивает бешеный кредитный рост, вызванный милитаризацией, даёт регуляторное разрешение пенсионным фондам вкидываться в крипту и — ника-ких блядских налогов. Ура!</p>
 <p>Всё это звучит прекрасно, но есть одна проблема. Государству приходится выпускать всё больше долга, чтобы финансировать гарантии закупок, которые Пентагон и другие госагентства предоставляют частным компаниям. Кто будет покупать этот долг? Крипта снова выручает.</p>
 <p>Как только капитал входит в крипторынок, он обычно не уходит обратно. Если инвестор хочет пересидеть на обочине, он просто паркуется в стейблкоинах, привязанных к доллару, таких как Tether. Чтобы получать доход на свои активы под управлением (AUC), Tether инвестирует в самый надёжный доходный инструмент традиционного финансового мира — казначейские векселя США (T-bills). Срок погашения T-bills составляет менее одного года, что почти полностью устраняет процентный риск, а ликвидность у них как у наличных. Правительство США может напечатать бесконечное количество долларов бесплатно и потому никогда не допустит номинального дефолта. В настоящий момент доходность T-bills составляет 4,25–4,50% в зависимости от срока. Таким образом, чем выше общая капитализация крипторынка, тем больше средств накапливают эмитенты стейблкоинов. И в итоге большая часть этих активов направляется в T-bills.</p>
-<p><img loading="lazy" src="/img/news/takt-vremeni/5tvr.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/news/takt-vremeni/5tvr.png"></p>
 <p>В среднем, на каждый $1, на который растёт общая капитализация крипторынка, примерно $0,09 оказывается в стейблкоинах. Допустим, Трамп делает своё дело и разгоняет общую капитализацию крипторынка до $100 триллионов к моменту ухода с поста в 2028 году. Это примерно 25-кратный рост от текущих уровней; если вы считаете, что такое невозможно — значит, вы недостаточно давно в крипте. Это создаст около $9 триллионов покупательной способности для приобретения казначейских векселей (T-bills) со стороны эмитентов стейблкоинов благодаря глобальному притоку средств.</p>
 <p>Для сравнения: когда ФРС и Минфину США понадобилось профинансировать авантюру Второй мировой войны, они сделали ставку на выпуск казначейских векселей, а не облигаций.</p>
-<p><img loading="lazy" src="/img/news/takt-vremeni/6tvr.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/news/takt-vremeni/6tvr.png"></p>
 <p>Теперь Трамп и Бессент замкнули круг:</p>
 <p>Они скопировали Китай и создали американскую фашистскую экономическую систему для производства военных товаров, необходимых, чтобы продолжать беспорядочные бомбардировки.</p>
 <p>Вдохновлённый ростом кредитования инфляционный импульс в финансовых активах направлен на криптовалюту, которая послушно взлетает, и широкие массы населения чувствуют себя богаче благодаря своим охрененным доходам. Они будут голосовать за республиканцев в 2026 и 2028 годах… если только у них нет дочери-подростка… или, может быть, плебеи всегда голосуют кошельком.</p>
@@ -280,44 +399,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978307534000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -328,30 +643,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

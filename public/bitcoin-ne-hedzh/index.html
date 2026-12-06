@@ -10,7 +10,7 @@
 <meta name="description" content="Биткоин — не просто хедж против инфляции, он её решение.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/bitcoin-ne-hedzh/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/">Статьи и пособия</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/the-economy-and-bitcoin/">Economics | Экономика и биткоин</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/">Статьи и пособия</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/the-economy-and-bitcoin/">Economics | Экономика и биткоин</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Биткоин - это не хедж
     </h1>
@@ -155,32 +284,34 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h0.png" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h0.png" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d1%84%d1%83%d0%bd%d0%b4%d0%b0%d0%bc%d0%b5%d0%bd%d1%82%d0%b0%d0%bb%d1%8c%d0%bd%d0%b0%d1%8f-%d1%86%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b1%d0%b8%d1%82%d0%ba%d0%be%d0%b8%d0%bd%d0%b0" aria-label="Фундаментальная ценность биткоина">Фундаментальная ценность биткоина</a></li>
-                <li>
-                    <a href="#%d1%81%d0%bb%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b4%d0%be%d0%bb%d0%bb%d0%b0%d1%80%d0%be%d0%b2%d0%be%d0%b9-%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d1%8b-%d0%b8-%d0%b8%d0%bd%d1%84%d0%bb%d1%8f%d1%86%d0%b8%d1%8f" aria-label="Сложность долларовой системы и инфляция">Сложность долларовой системы и инфляция</a></li>
-                <li>
-                    <a href="#%d0%b1%d0%b8%d1%82%d0%ba%d0%be%d0%b8%d0%bd--%d1%80%d0%b5%d1%88%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bf%d1%80%d0%be%d0%b1%d0%bb%d0%b5%d0%bc%d1%8b-%d0%b8%d0%bd%d1%84%d0%bb%d1%8f%d1%86%d0%b8%d0%b8" aria-label="Биткоин — решение проблемы инфляции">Биткоин — решение проблемы инфляции</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d1%84%d1%83%d0%bd%d0%b4%d0%b0%d0%bc%d0%b5%d0%bd%d1%82%d0%b0%d0%bb%d1%8c%d0%bd%d0%b0%d1%8f-%d1%86%d0%b5%d0%bd%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b1%d0%b8%d1%82%d0%ba%d0%be%d0%b8%d0%bd%d0%b0" aria-label="Фундаментальная ценность биткоина">Фундаментальная ценность биткоина</a></li>
+            <li>
+                <a href="#%d1%81%d0%bb%d0%be%d0%b6%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b4%d0%be%d0%bb%d0%bb%d0%b0%d1%80%d0%be%d0%b2%d0%be%d0%b9-%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d1%8b-%d0%b8-%d0%b8%d0%bd%d1%84%d0%bb%d1%8f%d1%86%d0%b8%d1%8f" aria-label="Сложность долларовой системы и инфляция">Сложность долларовой системы и инфляция</a></li>
+            <li>
+                <a href="#%d0%b1%d0%b8%d1%82%d0%ba%d0%be%d0%b8%d0%bd--%d1%80%d0%b5%d1%88%d0%b5%d0%bd%d0%b8%d0%b5-%d0%bf%d1%80%d0%be%d0%b1%d0%bb%d0%b5%d0%bc%d1%8b-%d0%b8%d0%bd%d1%84%d0%bb%d1%8f%d1%86%d0%b8%d0%b8" aria-label="Биткоин — решение проблемы инфляции">Биткоин — решение проблемы инфляции</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><hr>
+  <div class="post-content md-content"><hr>
 <blockquote>
-<p><em>Статья <a href="https://www.unchained.com/blog/bitcoin-is-not-a-hedge">Паркера Льюиса</a> из цикла &ldquo;Постепенно, затем внезапно&rdquo; переведена <a href="https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></em></p></blockquote>
+<p><em>Статья <a href="https://www.unchained.com/blog/bitcoin-is-not-a-hedge">Паркера Льюиса</a> из цикла &ldquo;Постепенно, затем внезапно&rdquo; переведена <a href="https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></em></p>
+</blockquote>
 <hr>
 <p>Биткоин часто описывают как хедж, а точнее — как хедж против инфляции. Чамат Палихапития, уважаемый во многих кругах венчурный инвестор, однажды назвал биткоин в эфире CNBC «страховкой для простаков», уточнив, что это лучший способ защититься от традиционной финансовой системы «на всякий случай».</p>
 <p>Хеджирование обычно означает защиту от риска. Например, нефтедобывающая компания может застраховаться, продавая фьючерсный контракт на нефть, тем самым фиксируя будущую выручку по определённой цене и избегая риска колебаний цен в промежуточный период.</p>
@@ -204,8 +335,7 @@
 <p>Человеческое время ограничено, а предложение денег — нет. С момента финансового кризиса Федеральный резерв вбросил в систему триллионы долларов — в общей сложности $8 трлн, увеличив денежную массу примерно в 10 раз. Доллары становятся всё более обильными, и по мере роста их количества покупательная способность каждого из них снижается. Когда деньги теряют ценность, это эквивалентно тому, что час работы гарантированно приносит меньше, чем стоил в прошлом.</p>
 <p>При прочих равных это означает, что баррель нефти, добытый сегодня, сможет купить меньше, чем баррель нефти в будущем. Стимулы рушатся, когда деньги создаются из воздуха, и проблема не остаётся неизменной.</p>
 <p>С течением времени и с каждым новым напечатанным долларом покупательная способность ранее созданной ценности продолжает снижаться, пока в итоге не обесценивается полностью — либо в сравнении с товарами, либо с трудозатратами на их производство. По сути, это приводит к тому, что люди создавали ценность в прошлом, но никогда не получили её обратно.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h1.png" alt=""  />
-
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h1.png">
 <em>Наглядный пример того, как деньги теряют покупательную способность по мере увеличения предложения денег</em></p>
 <p>Для наглядности представьте крайний случай: вы отработали 40 часов за неделю по $10 в час (всего $400). Теперь представьте, что доллар подвергся гиперинфляции и за короткое время обесценился практически до нуля. Это означало бы, что неделя вашего труда, которую уже не вернуть, больше ничего не стоит.</p>
 <p>На практике гиперинфляция уничтожает не просто неделю работы — она стирает целые жизненные сбережения. Это путь к неминуемому разорению, но на самом деле любая степень обесценивания валюты несёт ту же угрозу. Время необходимо для выполнения работы, а работа создаёт товары и услуги. Любое количество времени, потраченное в прошлом и сохранённое в виде денег, которые в будущем покупают меньше, создаёт дефицит.</p>
@@ -225,25 +355,21 @@
 <p>Это объективная реальность, и понимание структуры долларовой системы — ключ к осознанию того, что на первый взгляд кажется противоречием, но на самом деле полностью логично.</p>
 <p>Существует материальная инфляция доллара на товары и услуги, однако его стоимость росла по отношению практически ко всем другим активам, а также ко всем другим валютам, включая биткоин, в течение последнего года. Как это объяснить? Потому что объяснение должно быть, и это не просто совпадение. Показатель инфляции в США, измеряемый индексом потребительских цен (CPI) — наиболее распространенным ориентиром — начал ускоряться в первой половине 2021 года, и в течение последних восьми месяцев годовая инфляция CPI превышала 7,5%. Если посмотреть на ситуацию за два года, то уровень цен в сентябре 2022 года был на 14,0% выше, чем в сентябре 2020 года, что примерно соответствует тому, насколько меньше товаров можно купить сегодня на доллар в вашем банковском счете по сравнению с 24 месяцами назад.</p>
 <p><strong>Инфляция потребительских цен в США (изменение в годовом исчислении)‌</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h2.png" alt=""  />
-
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h2.png">
 <em>Источник: Бюро статистики труда</em></p>
 <p>В ответ на это ускорение Федеральная резервная система (ФРС) сигнализировала рынку осенью 2021 года о своем намерении предпринять решительные меры для снижения инфляции. В конечном итоге она начала повышать процентные ставки (с нулевого уровня) в марте 2022 года в качестве средства для достижения этой цели. В совокупности ФРС повысила процентные ставки семь раз в 2022 году, увеличив их в общей сложности на 4,25%. В результате текущая целевая ставка по федеральным фондам (от которой зависят практически все другие рыночные процентные ставки) находится в диапазоне от 4,25% до 4,50%. На этих уровнях фактическая ставка по федеральным фондам выше, чем на любом этапе, начиная с периода перед финансовым кризисом в начале 2008 года.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h3.png" alt=""  />
-
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h3.png">
 <em>Источник: Forbes.com</em></p>
 <p>Примерно за год до начального ускорения инфляции Федеральная резервная система предприняла «чрезвычайные» меры для резкого увеличения предложения долларов в финансовой системе. С сентября 2019 года по сентябрь 2021 года ФРС увеличила денежную массу на 4,7 трлн долларов, более чем удвоив количество долларов в обращении. Это было практически повторение сценария Великого финансового кризиса.</p>
 <p>В сентябре 2019 года крупный рынок краткосрочного фондирования, известный как рынок репо, столкнулся со значительной нестабильностью, и рыночные процентные ставки утроились. Не случайно это произошло в тот момент, когда ФРС фактически начала постепенно сокращать предложение долларов. Волатильность распространилась, и нестабильность усилилась, особенно после того, как вскоре после этого мировая экономика была фактически остановлена, что привело к еще более резкому увеличению объема создаваемых денег.</p>
 <p>Текущая инфляция, которая начала ускоряться в начале 2021 года, напрямую связана с кумулятивным увеличением предложения долларов за последние несколько лет и даже десятилетия.</p>
 <p><strong>Предложение долларов: денежная база (2017-2022, $ в триллионах)‌</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h4.png" alt=""  />
-</p>
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h4.png"></p>
 <p>Это система ФРС: печатать деньги — вызывать инфляцию; повышать процентные ставки — создавать финансовую нестабильность, и повторять этот цикл снова. Агрессивное увеличение предложения денег, за которым следуют резкие повышения процентных ставок (и наоборот), приводит к экономическому хаосу.</p>
 <p>Сегодняшние цены активов в долларовом выражении, если индексировать их к уровням до последнего периода массовой эмиссии денег (сентябрь 2019 года), демонстрируют кумулятивную девальвацию доллара. Это соответствует тенденции роста индекса потребительских цен (CPI) на товары и услуги. По сравнению с сентябрем 2019 года биткоин, индекс S&amp;P 500, золото и нефть стали дороже в долларах, тогда как долгосрочные казначейские облигации фактически потеряли покупательную способность, а биткоин показал наилучшую динамику среди всех этих активов.</p>
 <p>Однако, если рассматривать период после того, как ФРС начала сигнализировать о повышении процентных ставок — примерно последние 12 месяцев — с целью обуздать инфляцию, все активы подешевели по отношению к доллару, несмотря на то, что инфляция на товары и услуги остается высокой. Биткоин в целом превзошел другие эталонные активы, но также испытал наибольшую коррекцию за последний год. Безусловно, на глубину падения биткоина повлияли банкротства многих его контрагентов, однако основным фактором более фундаментального изменения цен на активы, от которого биткоин также не защищен, стало изменение монетарной политики ФРС — маргинальное повышение процентных ставок и сокращение предложения долларов.</p>
 <p><strong>Цены на активы, индексированные по состоянию на сентябрь 2019 г. (2019 = 100)‌</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h5.png" alt=""  />
-</p>
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h5.png"></p>
 <p>Хотя биткоин обладает значительным размером (~350 миллиардов долларов покупательной способности на сегодняшний день), он остается небольшим по сравнению с глобальными финансовыми активами, оцениваемыми в 300–400 трлн долларов.</p>
 <p>Для сравнения, текущая рыночная капитализация индекса S&amp;P 500 составляет 30 трлн долларов, и хотя за последние 12 месяцев он «всего лишь» снизился на 11,5%, это падение эквивалентно почти 4 трлн долларов исчезнувшего бумажного богатства — более чем в 10 раз превышает текущую общую покупательную способность биткоина. Общий объем долга в США составляет 92 трлн долларов, причем только федеральный долг превышает 26 трлн долларов. Рыночная стоимость облигаций в США также снизилась на несколько триллионов долларов за последние 12 месяцев.</p>
 <p>Проще говоря, ни один актив не застрахован от влияния доллара, поскольку он остается «800-фунтовой гориллой» (то есть доминирующей силой), и масштаб имеет значение, особенно с учетом волатильности.</p>
@@ -251,8 +377,7 @@
 <p>Резкие изменения ФРС в управлении денежно-кредитной политикой США влияют на все активы, а не только на биткоин. Когда ФРС сокращает предложение долларов и повышает процентные ставки, цены на все активы оказываются под давлением. В первую очередь распродаются ликвидные активы (так как их легче всего продать) для того, чтобы получить доллары для укрепления балансов и финансирования будущих обязательств по долгам, номинированным в долларах.</p>
 <p>В краткосрочной перспективе биткоин может подвергаться непропорционально сильному влиянию из-за своих относительных размеров и новизны, что способствует его волатильности (как вверх, так и вниз). Однако в конечном счете под влияние ФРС попадают все активы, торгуемые за доллары.</p>
 <p><strong>Предложение долларов против долларового долга (в триллионах $)‌</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h6.png" alt=""  />
-
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h6.png">
 <em>Источник: Отчет Федерального резервного банка Z1 (долг); Федеральный резервный банк Сент-Луиса (предложение долларов)</em></p>
 <p>Этот график лучше всего объясняет все, что имеет значение в контексте доллара и его механики.</p>
 <p>Почему инфляция не просто зеркально отражает увеличение предложения долларов.<br>
@@ -274,11 +399,9 @@
 <p>Каждый ищет возможность достать доллары. Не весь долг нужно погасить завтра, и не все закредитованы, но рынок в целом завязан на долговых обязательствах в соотношении 10:1. Когда долларовые условия ужесточаются, инстинкт сохранить и накопить больше долларов для будущих обязательств становится единственным возможным направлением движения.</p>
 <p>Это происходит почти одновременно по всему рынку, потому что его вызывает не что иное, как действия ФРС: сокращение предложения долларов и рост стоимости рефинансирования долларовых долгов.</p>
 <p><strong>Эффективная ставка по федеральным фондам (с 2004 по 2022 г.)‌</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h7.png" alt=""  />
-</p>
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h7.png"></p>
 <p><strong>Предложение долларов: Денежная база (2021-2022)‌</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h8.png" alt=""  />
-</p>
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h8.png"></p>
 <p>Когда ФРС сокращает предложение долларов и повышает процентные ставки, общий объем долга в системе не исчезает сам по себе — напомним, что долларовый долг составляет 92 трлн долларов. Вместо этого в обращении остается меньше долларов для погашения долгов, а стоимость обслуживания существующего долга растет. В результате не весь долг может быть погашен.</p>
 <p>Учитывая высокий уровень системного кредитного плеча, это всегда так, независимо от дальнейших действий ФРС. Но когда процентные ставки растут, а предложение долларов сокращается, рынок — как на индивидуальном, так и на коллективном уровне — осознает, что масштаб проблемы гораздо больше, чем казалось, и что момент истины приближается быстрее.</p>
 <p>ФРС начала сигнализировать о своих планах чуть больше года назад. Но фактическое повышение процентных ставок началось только в марте 2022 года, а сокращение предложения долларов — в июне 2022 года. Именно в этот период таймер замедленной бомбы действительно начал свой отсчет.</p>
@@ -304,8 +427,7 @@
 <p>Товары, наиболее необходимые для выживания в повседневной жизни (еда, вода, бензин, электроэнергия и т. д.), не становятся более доступными или легче производимыми из-за создания или изъятия денег из финансовой системы. Хотя финансирование долга, номинированного в долларах, имеет математические последствия, экономическая система невероятно сложна.</p>
 <p>Экономика США включает сотни миллионов человек, связанных с цепочками поставок, охватывающими миллиарды людей, каждый из которых обладает уникальным набором навыков или работой, необходимой для доставки базовых товаров на рынок. При этом время каждого человека ограничено, и все они координируют свою экономическую деятельность с помощью долларов.</p>
 <p>В конечном итоге, краткосрочная инфляция товаров и услуг, а также периодические изменения в ценах на активы объясняются изменениями в денежной массе. Однако, если сосредоточиться только на изменении цен за месяц, год или даже десятилетие, можно упустить более важную картину. Это лишь поверхностный, производный эффект; любой акцент на краткосрочном периоде неизбежно не учитывает фундаментальные последствия для столь сложной системы.</p>
-<p><img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h9.png" alt=""  />
-
+<p><img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h9.png">
 <em>&ldquo;Только что вышел из магазина снабжения с несколькими поточными линиями и линиями для закачки воды и т. д. Цены настолько высоки, что я подумываю вообще не бурить новые скважины в следующем году. Никак цены на нефть не останутся ниже $100 в 2023 году.&rdquo;</em></p>
 <p>Манипулирование денежной массой искажает экономическую активность; оно нарушает способность людей к обмену. Люди реагируют на ценовые сигналы, и когда эти сигналы становятся более волатильными и менее надежными, базовая функция валюты как средства координации торговли разрушается.</p>
 <p>Предметы первой необходимости, которые вам понадобятся завтра и в последующие дни, становятся более ценными по отношению ко всему остальному, включая деньги, а также другие активы, которыми вы владеете, например, дом или второй дом, автомобиль или второй автомобиль, и особенно финансовые активы, такие как акции или облигации. Здесь важна разница между активами, которые уже были произведены, и товарами, которые необходимо производить и получать каждый день для выживания.</p>
@@ -371,8 +493,7 @@
 <p>Без этого невозможно ориентироваться в потоке информации — не понять, что правда, а что ложь, что важно, а что нет.</p>
 <p>Без этого невозможно объективно оценить, имеет ли биткоин фундаментальную ценность, как на него влияют внешние события, является ли он риском, хеджем или окончательным решением проблемы инфляции.</p>
 <p><strong>Покупательная способность биткоина (логарифмическая шкала, 2011-2022 гг.)</strong>
-<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h10.png" alt=""  />
-
+<img loading="lazy" src="/img/the-economy-and-bitcoin/bitcoin-ne-hedzh/h10.png">
 <em>Источник: Bitbo.io (buybitcoinworldwide.com)</em></p>
 <p>Этого также невозможно избежать. Принятие биткоина происходит по мере распространения знаний, а не тогда, когда люди принимают реактивные и необоснованные спекулятивные решения.</p>
 <p>Биткоин не может быть «убежищем» (в том смысле, как этот термин широко используется в инвестиционном сообществе), если мир его не понимает.По той же причине он не может быть надёжным хеджем. Возможно, авантюрой, но не защитой от риска.</p>
@@ -395,44 +516,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978238774000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -443,30 +760,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

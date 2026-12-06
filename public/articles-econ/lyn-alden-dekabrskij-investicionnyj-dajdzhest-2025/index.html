@@ -10,7 +10,7 @@
 <meta name="description" content="Эпоха простых инвестиционных стратегий в условиях валютного обесценивания подошла к концу.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/economy/">Экономика</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles-econ/">Статьи</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Декабрьский инвестиционный дайджест 2025
     </h1>
@@ -155,40 +284,41 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/investment-newsletter-feature.jpg" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/investment-newsletter-feature.jpg" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#c%d1%82%d0%b0%d0%b2%d0%ba%d0%b0-%d0%bd%d0%b0-%d0%be%d0%b1%d0%b5%d1%81%d1%86%d0%b5%d0%bd%d0%b8%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5" aria-label="Cтавка на обесценивание">Cтавка на обесценивание</a></li>
-                <li>
-                    <a href="#%d0%bf%d1%8f%d1%82%d1%8c-%d0%b4%d0%b5%d1%81%d1%8f%d1%82%d0%b8%d0%bb%d0%b5%d1%82%d0%b8%d0%b9-%d0%be%d0%b1%d0%b5%d1%81%d1%86%d0%b5%d0%bd%d0%b8%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f" aria-label="Пять десятилетий обесценивания">Пять десятилетий обесценивания</a></li>
-                <li>
-                    <a href="#%d0%bf%d0%be%d1%81%d1%82%d0%b5%d0%bf%d0%b5%d0%bd%d0%bd%d0%b0%d1%8f-%d1%8d%d0%bc%d0%b8%d1%81%d1%81%d0%b8%d1%8f" aria-label="Постепенная эмиссия">Постепенная эмиссия</a></li>
-                <li>
-                    <a href="#%d0%be%d0%b1%d0%bd%d0%be%d0%b2%d0%bb%d0%b5%d0%bd%d0%b8%d1%8f-%d0%bf%d0%be%d1%80%d1%82%d1%84%d0%b5%d0%bb%d1%8f" aria-label="Обновления портфеля">Обновления портфеля</a><ul>
-                        
-                <li>
-                    <a href="#%d0%bf%d0%be%d1%80%d1%82%d1%84%d0%b5%d0%bb%d1%8c-%d1%80%d0%b0%d1%81%d1%81%d1%8b%d0%bb%d0%ba%d0%b8-%d0%bd%d0%b0-%d0%bf%d0%bb%d0%b0%d1%82%d1%84%d0%be%d1%80%d0%bc%d0%b5-m1-finance" aria-label="Портфель рассылки на платформе M1 Finance">Портфель рассылки на платформе M1 Finance</a></li>
-                <li>
-                    <a href="#%d0%b4%d1%80%d1%83%d0%b3%d0%b8%d0%b5-%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d0%bf%d0%be%d1%80%d1%82%d1%84%d0%b5%d0%bb%d0%b8-%d0%b8-%d1%81%d1%87%d0%b5%d1%82%d0%b0" aria-label="Другие модельные портфели и счета">Другие модельные портфели и счета</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5-%d1%81%d0%bb%d0%b0%d0%b1%d1%8b%d0%b5-%d0%bd%d0%b0%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b8%d1%8f" aria-label="Заключение: слабые настроения">Заключение: слабые настроения</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#c%d1%82%d0%b0%d0%b2%d0%ba%d0%b0-%d0%bd%d0%b0-%d0%be%d0%b1%d0%b5%d1%81%d1%86%d0%b5%d0%bd%d0%b8%d0%b2%d0%b0%d0%bd%d0%b8%d0%b5" aria-label="Cтавка на обесценивание">Cтавка на обесценивание</a></li>
+            <li>
+                <a href="#%d0%bf%d1%8f%d1%82%d1%8c-%d0%b4%d0%b5%d1%81%d1%8f%d1%82%d0%b8%d0%bb%d0%b5%d1%82%d0%b8%d0%b9-%d0%be%d0%b1%d0%b5%d1%81%d1%86%d0%b5%d0%bd%d0%b8%d0%b2%d0%b0%d0%bd%d0%b8%d1%8f" aria-label="Пять десятилетий обесценивания">Пять десятилетий обесценивания</a></li>
+            <li>
+                <a href="#%d0%bf%d0%be%d1%81%d1%82%d0%b5%d0%bf%d0%b5%d0%bd%d0%bd%d0%b0%d1%8f-%d1%8d%d0%bc%d0%b8%d1%81%d1%81%d0%b8%d1%8f" aria-label="Постепенная эмиссия">Постепенная эмиссия</a></li>
+            <li>
+                <a href="#%d0%be%d0%b1%d0%bd%d0%be%d0%b2%d0%bb%d0%b5%d0%bd%d0%b8%d1%8f-%d0%bf%d0%be%d1%80%d1%82%d1%84%d0%b5%d0%bb%d1%8f" aria-label="Обновления портфеля">Обновления портфеля</a><ul>
+                    
+            <li>
+                <a href="#%d0%bf%d0%be%d1%80%d1%82%d1%84%d0%b5%d0%bb%d1%8c-%d1%80%d0%b0%d1%81%d1%81%d1%8b%d0%bb%d0%ba%d0%b8-%d0%bd%d0%b0-%d0%bf%d0%bb%d0%b0%d1%82%d1%84%d0%be%d1%80%d0%bc%d0%b5-m1-finance" aria-label="Портфель рассылки на платформе M1 Finance">Портфель рассылки на платформе M1 Finance</a></li>
+            <li>
+                <a href="#%d0%b4%d1%80%d1%83%d0%b3%d0%b8%d0%b5-%d0%bc%d0%be%d0%b4%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d0%bf%d0%be%d1%80%d1%82%d1%84%d0%b5%d0%bb%d0%b8-%d0%b8-%d1%81%d1%87%d0%b5%d1%82%d0%b0" aria-label="Другие модельные портфели и счета">Другие модельные портфели и счета</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5-%d1%81%d0%bb%d0%b0%d0%b1%d1%8b%d0%b5-%d0%bd%d0%b0%d1%81%d1%82%d1%80%d0%be%d0%b5%d0%bd%d0%b8%d1%8f" aria-label="Заключение: слабые настроения">Заключение: слабые настроения</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><hr>
+  <div class="post-content md-content"><hr>
 <p><a href="https://www.lynalden.com/december-2025-newsletter/">Декабрьский инвестиционный дайджест</a></p>
 <p>В этом выпуске:</p>
 <ul>
@@ -211,64 +341,60 @@
 <hr>
 <p><strong>Так называемая &ldquo;ставка на обесценивание&rdquo;</strong></p>
 <p>В этом выпуске новостной рассылки анализируется то, что известно как «ставка на обесценивание», чтобы увидеть, где это соответствует действительности, а где вводит в заблуждение.</p>
-<p>Этот выпуск поддерживается <a href="https://ycharts.com/start_trial?utm_source=lyn+alden">YCharts</a>, который я использую как для исследований по отдельным акциям, так и для макроэкономических исследований и визуализации.</p>
+<p>Этот выпуск поддерживается <a href="https://ycharts.com/start_trial?utm_source=lyn&#43;alden">YCharts</a>, который я использую как для исследований по отдельным акциям, так и для макроэкономических исследований и визуализации.</p>
 <hr>
 <h2 id="cтавка-на-обесценивание"><!-- raw HTML omitted -->Cтавка на обесценивание<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#cтавка-на-обесценивание">#</a></h2>
 <p>9 октября The Guardian опубликовал <a href="https://www.theguardian.com/business/2025/oct/09/the-debasement-trade-is-this-whats-driving-gold-bitcoin-and-shares-to-record-highs">материал</a> о так называемой сделке на обесценивание. Вот как начиналась статья:</p>
 <blockquote>
 <blockquote>
-<p>Инвесторы вкладываются в такие активы, как золото, биткоин и акции, на фоне опасений по поводу государственного долга, независимости центральных банков и слабости основных валют, таких как доллар. Эта сделка даже получила название: «сделка на обесценивание».</p></blockquote></blockquote>
+<p>Инвесторы вкладываются в такие активы, как золото, биткоин и акции, на фоне опасений по поводу государственного долга, независимости центральных банков и слабости основных валют, таких как доллар. Эта сделка даже получила название: «сделка на обесценивание».</p>
+</blockquote>
+</blockquote>
 <p>Ранее на той неделе, как упоминалось в статье The Guardian, Кен Гриффин из Citadel Securities (крупнейшего маркет-мейкера на основных американских фондовых биржах) обсуждал это:</p>
 <blockquote>
 <blockquote>
-<p>Кен Гриффин, основатель и генеральный директор хедж-фонда Citadel, сказал на этой неделе, что инвесторы ищут способы «эффективно дедолларизовать и снизить риски своих портфелей в отношении суверенного риска США».</p></blockquote></blockquote>
+<p>Кен Гриффин, основатель и генеральный директор хедж-фонда Citadel, сказал на этой неделе, что инвесторы ищут способы «эффективно дедолларизовать и снизить риски своих портфелей в отношении суверенного риска США».</p>
+</blockquote>
+</blockquote>
 <blockquote>
 <blockquote>
-<p>«Инфляция значительно выше целевого уровня и значительно выше целевого уровня во всех прогнозах на следующий год. И это часть причины того, что доллар подешевел примерно на 10% в первой половине этого года. Это самое крупное падение доллара США за шесть месяцев за 50 лет», — сказал Гриффин на конференции Citadel Securities о будущем глобальных рынков.</p></blockquote></blockquote>
+<p>«Инфляция значительно выше целевого уровня и значительно выше целевого уровня во всех прогнозах на следующий год. И это часть причины того, что доллар подешевел примерно на 10% в первой половине этого года. Это самое крупное падение доллара США за шесть месяцев за 50 лет», — сказал Гриффин на конференции Citadel Securities о будущем глобальных рынков.</p>
+</blockquote>
+</blockquote>
 <p>До 9 октября термин практически не встречался в Google Trends, а затем всплыл. Он быстро распространился по финансовым СМИ и социальным сетям. Золото впервые пробивало уровень в 4 000 долларов за унцию, а биткоин находился недалеко от своих максимумов — около 120 000 долларов.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/1inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/1inv.png"></p>
 <p>Конечно, некоторые из нас, кто уже давно говорит об обесценивании валют, нашли внезапное внимание к этой теме забавным.</p>
 <p>Подчеркивание рисков суверенных облигаций было одной из моих основных тем с 2019 года — со статьями такими, как <a href="https://www.lynalden.com/bond-investing/">«Находимся ли мы в пузыре облигаций?»</a> (июль 2019), <a href="https://www.lynalden.com/treasury-bonds-risks/">«Тонкие риски казначейских облигаций»</a> (февраль 2020), <a href="https://www.lynalden.com/december-2025-newsletter/">«Диссонанс на рынке казначейских облигаций»</a> (август 2020), <a href="https://www.lynalden.com/may-2021-newsletter/">«Фискально обусловленная инфляция»</a> (май 2021), <a href="https://www.lynalden.com/november-2022-newsletter/">«Долгосрочная фискальная спираль»</a> (ноябрь 2022), <a href="https://www.lynalden.com/july-2023-newsletter/">«Фискальное доминирование»</a> (июль 2023), <a href="https://www.lynalden.com/september-2024-newsletter/">«Почему ничто не остановит этот фискальный поезд»</a> (сентябрь 2024) и многие другие.</p>
 <p>Суверенные облигации пережили, по сути, худший пятилетний период своей доходности за всю историю — с 2020 по 2025 год. Они снизились номинально, а с поправкой на инфляцию показатель еще более негативный.</p>
 <p>Простое избегание долгосрочных облигаций и владение почти чем угодно другим было одним из главных преимуществ модельного портфеля этой рассылки. Акции, золото, биткоин, дома, искусство — что угодно. Все они были победителями по сравнению с облигациями, хотя и с разной скоростью.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/2inv.png" alt=""  />
-</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/3inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/2inv.png"></p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/3inv.png"></p>
 <p>Нарративы, как правило, следуют за ценой. В 2019 и 2020 годах люди говорили о том, что «инфляция мертва», и в мире существовало облигации с отрицательной доходностью на сумму 18трлн$, которые институциональные инвесторы вполне спокойно держали. Перемотав к 2025 году, после многих лет высокой инфляции и разрушительных потерь по облигациям, а также трехкратного роста золота и десятикратного роста биткоина, риск суверенных облигаций теперь широко обсуждается крупными инвестиционными банками и крупными финансовыми изданиями.</p>
 <p>Ирония в том, что, какими бы непривлекательными ни были облигации, темпы их недоходности относительно акций, вероятно, теперь замедлятся. Хотя я продолжаю ожидать, что облигации будут терять покупательную способность, это, вероятно, будет происходить не так быстро, как в предыдущие пять лет, и это в меньшей степени очевидная стратегия «шортить облигации, лонговать акции» в дальнейшем. И тем не менее именно это и является текущим нарративом, поскольку он следует за прошедшим ценовым поведением.</p>
 <p>На самом деле мы находимся в пятилетней ставке на обесценивание, а не только в недавней.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/4inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/4inv.png"></p>
 <p>Но, как покажет следующий раздел, некоторые из этих аспектов обесценивания, вероятно, изменятся — именно тогда, когда все об этом говорят.</p>
 <hr>
 <h2 id="пять-десятилетий-обесценивания"><!-- raw HTML omitted -->Пять десятилетий обесценивания<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#пять-десятилетий-обесценивания">#</a></h2>
 <p>Современная сделка на обесценивание началась в первой половине XX века, когда правительства начали постепенно отделять свои коммерческие банки от золота через растущий слой абстракции центрального банка и снижение привязок валют к золоту.</p>
 <p>Но по-настоящему она перешла в тяжелую стадию во второй половине XX века, когда они полностью отказались от какой-либо привязки валюты к золоту.</p>
 <p>Вот несколько графиков из книги <a href="https://www.amazon.com/Broken-Money-Financial-System-Failing/dp/B0CG8985FR">Broken Money</a>:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/5inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/5inv.png"></p>
 <p>Одним из наиболее наглядных способов показать обесценивание является цена томатного супа Campbell. Вместо того чтобы опираться на сложный набор оценок и замен, это просто историческая запись того, сколько стоила одна и та же банка супа со временем. Поворотный момент довольно очевиден:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/6inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/6inv.png"></p>
 <p>А затем, немного позже, начиная примерно с 1980 года, США начали 40-летний тренд снижения процентных ставок с очень высокого уровня. Это постоянно снижало требуемую норму доходности для оценки компаний и других активов, что приводило к структурному росту оценок. Это также снижало стоимость заимствования для покупки этих активов, что стимулировало использование заемных средств и покупку этих активов.</p>
 <p>В результате совокупная чистая стоимость домохозяйств по отношению к ВВП и по отношению к располагаемому доходу домохозяйств продолжала расти:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/7inv.png" alt=""  />
-
-<img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/8inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/7inv.png">
+<img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/8inv.png"></p>
 <p>Конечно, эта чистая стоимость была довольно концентрированной. Хотя номинальное богатство в целом росло по всем категориям (в обесценивающейся единице учета), верхний 1% населения увеличил свою долю чистой стоимости домохозяйств страны с 23% в 1990 году до 31% сегодня. Те, кто владел активами, и особенно те, кто владел консервативно закредитованными активами (то есть лонговал активы, шортил фиатную валюту), имели структурный попутный ветер по сравнению с теми, кто в основном полагался на труд.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/9inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/9inv.png"></p>
 <p>То, что сейчас отличается, — это то, что 40-летний цикл постоянно снижающихся процентных ставок закончился. Процентные ставки могут и не расти, но вряд ли они будут продолжать обновлять всё более низкие минимумы и максимумы, как это было раньше, особенно учитывая, что они буквально опустились до нуля. У цен на активы больше нет попутного ветра в виде постоянно снижающихся ставок.</p>
 <p>Хотя многие отдельные активы будут показывать хорошие результаты в ближайшие годы, я сомневаюсь, что чистая стоимость домохозяйств будет продолжать плавно расти по отношению к располагаемому доходу и что коэффициент CAPE для акций будет продолжать расти далеко за уровни, которые наблюдались только во время пузыря доткомов. Я думаю, есть высокая вероятность, что структурный пик соотношения чистой стоимости домохозяйств к располагаемому доходу уже пройден, и что структурный пик CAPE наступит в ближайшее время. Есть несколько вещей, которые могут заставить меня изменить своё мнение по этому поводу, но это моя текущая точка зрения.</p>
 <p>Теперь, чтобы было ясно, я все ещё ожидаю продолжения обесценивания. И метрика, которую я люблю рассматривать, — это обесценивание с учетом процентных ставок. Другими словами, если денежная масса растёт на 7% в год, то существует довольно большая разница в том, получает ли инвестор 1% по своим 10-летним облигациям или 5% по своим 10-летним облигациям.</p>
 <p>— Если в этом сценарии вы получаете всего 1% по своим облигациям, то ваше обесценивание с учетом процентного дохода составляет 6% в год. Денежная масса растёт, но ваши деньги получают лишь очень малую долю этих новых единиц. У вас появляется стимул покупать практически что угодно другое.</p>
 <p>— С другой стороны, если в этом сценарии вы получаете 5% по своим облигациям, то ваше обесценивание с учетом процентного дохода составляет 2% в год, что не так уж и отличается от эффективного уровня обесценивания золота через добычу и расходы на хранение/безопасность. При таком уровне сравнение становится гораздо ближе.</p>
 <p>Следующий график показывает процентную ставку по 10-летним облигациям за вычетом годового темпа роста широкой денежной массы США. Чем ниже значение, тем быстрее происходит обесценивание с учетом процентного дохода для держателей облигаций:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/10inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/10inv.png"></p>
 <p>После длительного периода жёсткой монетарной политики в 1980-х и начале 1990-х годов (то есть это было неплохое время для владения облигациями), этот показатель стал структурно отрицательным с конца 1990-х годов. В особенности 2010-е годы характеризовались довольно устойчивым средним уровнем обесценивания с учетом процентного дохода в размере -5% на протяжении некоторого времени, что является весьма значительным значением.</p>
 <p>Затем 2020 и 2021 годы стали по-настоящему огромными с точки зрения обесценивания, кратковременно достигнув пика -25% для этого показателя. К 2022 году фискальные вливания замедлились, и Федеральная резервная система попыталась ужесточить монетарную политику. Это было эффективно в течение определённого периода времени, с временно снижающейся денежной массой и высокими процентными ставками. Однако затем этот процесс начал разворачиваться, и недавно показатель снова стал отрицательным.</p>
 <p>В дальнейшем я ожидаю, что денежная масса в целом снова начнёт расти более высокими темпами в годовом выражении, чем процентные ставки по государственным ценным бумагам, что означает, что этот показатель будет отрицательным чаще, чем нет. Однако, вероятно, он будет проводить много времени в лишь умеренно отрицательной зоне.</p>
@@ -278,41 +404,42 @@
 <p>С 2022 года Федеральная резервная система сокращает свой баланс с чрезвычайно высоких уровней, достигнутых после 2021 года.</p>
 <p>Однако, как и в сентябре 2019 года, когда они завершили предыдущий период сокращения баланса, сейчас они снова сталкиваются с нехваткой ликвидности и всплесками цен на рынке РЕПО.</p>
 <p>В результате деятельность ФРС в сегменте РЕПО выросла (временная инъекция ликвидности), спрэд между ставкой обеспеченного овернайт-финансирования и ставкой по резервам банков (SOFR–IORB) стал положительным, а ФРС прекратила сокращение баланса.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/11inv.png" alt=""  />
-
-<img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/12inv.png" alt=""  />
-
-<img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/13inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/11inv.png">
+<img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/12inv.png">
+<img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/13inv.png"></p>
 <p>Учитывая, что хедж-фонды используют огромный объём РЕПО-финансирования для увеличения плеча своих активов, а стресс в одной ставке фондирования обычно приводит к стрессу в других ставках фондирования, это, возможно, внесло вклад в шаткость рынков в последнее время.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/14inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/14inv.png"></p>
 <p>Представители ФРС в последнее время обсуждают возвращение к расширению баланса. Примечательно, что они ожидают этого уже пару лет. Я освещала отчёт Нью-Йоркского Федерального резервного банка на эту тему в своём <a href="https://www.lynalden.com/premium/">премиальном отчёте от 28 апреля 2024 года</a>:</p>
 <blockquote>
 <blockquote>
-<p>Несколько недель назад Нью-Йоркский ФРБ опубликовал свой ежегодный отчёт за 2023 год по операциям на открытом рынке. Примечательно, что он включает их прогнозы того, как будет выглядеть баланс Федеральной резервной системы в ближайшие годы.</p></blockquote></blockquote>
+<p>Несколько недель назад Нью-Йоркский ФРБ опубликовал свой ежегодный отчёт за 2023 год по операциям на открытом рынке. Примечательно, что он включает их прогнозы того, как будет выглядеть баланс Федеральной резервной системы в ближайшие годы.</p>
+</blockquote>
+</blockquote>
 <blockquote>
 <blockquote>
-<p>Они ожидают замедления темпов сокращения баланса в 2024 году, затем достижения дна и возобновления его роста в 2025 году — на темпах, соответствующих росту номинального ВВП:</p></blockquote></blockquote>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/15inv.png" alt=""  />
-</p>
+<p>Они ожидают замедления темпов сокращения баланса в 2024 году, затем достижения дна и возобновления его роста в 2025 году — на темпах, соответствующих росту номинального ВВП:</p>
+</blockquote>
+</blockquote>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/15inv.png"></p>
 <p>И в частности, они ожидают сокращения доли ипотечных ценных бумаг в составе активов и увеличения доли казначейских ценных бумаг США:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/16inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/16inv.png"></p>
 <blockquote>
 <blockquote>
-<p>Хотя фактический результат, вероятно, будет более волатильным и выше прогнозных ожиданий (и ФРС, и Бюджетное управление Конгресса всегда предполагают плавный рост без рецессий в своих прогнозах), я считаю, что эти общие прогнозы выглядят разумными как средний сценарий или нижняя граница и соответствуют моим ожиданиям.</p></blockquote></blockquote>
+<p>Хотя фактический результат, вероятно, будет более волатильным и выше прогнозных ожиданий (и ФРС, и Бюджетное управление Конгресса всегда предполагают плавный рост без рецессий в своих прогнозах), я считаю, что эти общие прогнозы выглядят разумными как средний сценарий или нижняя граница и соответствуют моим ожиданиям.</p>
+</blockquote>
+</blockquote>
 <blockquote>
 <blockquote>
-<p>— Премиальный отчёт от 28 апреля 2024 года</p></blockquote></blockquote>
+<p>— Премиальный отчёт от 28 апреля 2024 года</p>
+</blockquote>
+</blockquote>
 <p>Здесь, в конце 2025 года, после того как в течение последних 18 месяцев Федеральная резервная система сокращала темпы уменьшения баланса, стресс на рынке РЕПО привёл к тому, что ФРС объявила о завершении сокращения баланса. Когда они возобновят расширение баланса, ещё предстоит увидеть, но 2026 год выглядит вероятным.</p>
 <p>Кроме того, регуляторы <a href="https://www.federalreserve.gov/newsevents/pressreleases/bcreg20251125b.htm">завершили решение</a> об ослаблении повышенного коэффициента дополнительного левереджа для банков, что по краям позволяет им покупать больше казначейских бумаг с тем же объёмом капитала.</p>
 <p>Отсюда у ФРС есть несколько рычагов, которые она может задействовать для облегчения ликвидности. Она может вернуться к постепенному расширению баланса, может ещё больше скорректировать коэффициент дополнительного левереджа для коммерческих банков, чтобы не учитывать казначейские бумаги и резервы банков против них (<a href="https://www.federalreserve.gov/newsevents/pressreleases/miran-statement-20251125.htm">как предложил член Совета управляющих ФРС Миран</a>), или она может внести некоторые другие операционные или регуляторные изменения.</p>
 <p>Примечательно, что ФРС намеревалась (и всё ещё намерена) позволить ипотечным ценным бумагам погашаться и уходить с её баланса, даже несмотря на то, что она делает акцент на наращивании казначейских бумаг. И я считаю, что мы увидим больше такой тенденции: ФРС будет сосредотачиваться на поддержании ключевых рынков (то есть обеспечивать ликвидность и стабильность как казначейского, так и РЕПО-рынка) и позволять большему количеству проблем возникать на других, некорневых рынках (например, жильё, акции, частный капитал и частное кредитование и так далее).</p>
 <p>Поскольку экономические показатели замедляются (за исключением капитальных расходов на искусственный интеллект и фискальных трансферов), некоторые люди ожидают, что грядёт массовый всплеск денежной эмиссии.</p>
 <p>Однако как базовый сценарий я ожидаю скорее более постепенного увеличения баланса ФРС после периода его стабильности. Определённые шоки или события могут заставить меня скорректировать эту точку зрения, но с той степенью видимости, которая у меня есть сейчас, я считаю, что это самый вероятный исход. Мы могли бы назвать это «Постепенной эмиссией», что является дружеской отсылкой к книге Ларри Лепарда <a href="https://www.amazon.com/Big-Print-Happened-America-Sound/dp/B0DVTCVX8J">The Big Print</a> и к интервью, которое я давала Натали Брунелл в сентябре.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/17inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/17inv.png"></p>
 <p>В той степени, в которой реализуется этот сценарий постепенной печати, мы должны ожидать своего рода стимулирующего «пола» для цен активов и номинального ВВП в целом, но без избыточной степени. Норма дисконтирования и стоимость капитала не будут структурно снижаться, что убирает часть ветра из парусов структурно более высоких оценок активов (например, коэффициентов «цена/прибыль» для акций и «цена/доход» для домов относительно их жильцов). Денежная единица будет продолжать обесцениваться, потому что этот поезд ничто не останавливает, но перегретые активы действительно могут оставаться в боковике годами, даже когда другие активы продолжают расти.</p>
 <p>Ряд переменных впереди может существенно повлиять на экономику и рынки. Предстоящее решение Верховного суда по тарифам, связанным с чрезвычайными полномочиями, предстоящие решения ФРС по ставкам и операциям с балансом, а также аналогичные решения в Европе, Китае, Японии и других регионах.</p>
 <p>В целом, я считаю, что показатели ликвидности, вероятно, будут неплохими в течение следующего года, но оценки активов имеют значение, когда речь идёт об управлении риском и доходностью. В этом отношении очень большое число активов, особенно в Соединённых Штатах, являются дорогими.</p>
@@ -323,11 +450,9 @@
 <h3 id="портфель-рассылки-на-платформе-m1-finance"><!-- raw HTML omitted -->Портфель рассылки на платформе M1 Finance<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#портфель-рассылки-на-платформе-m1-finance">#</a></h3>
 <p>Я открыла этот счёт в сентябре 2018 года, внеся $10 000 нового капитала, и со временем регулярно пополняю его фиксированными суммами.</p>
 <p>Это один из моих самых маленьких счетов, но его цель — быть доступным и демонстрировать читателям рассылки моё лучшее представление о том, где, по моему мнению, находится ценность на рынке. Это низкооборотный, мультиактивный, глобально диверсифицированный портфель, сфокусированный на ликвидных инвестициях и масштабируемый практически до любого размера.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/18inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/18inv.png"></p>
 <p>И вот разбивка активов внутри этих «слайсов»:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/19inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/19inv.png"></p>
 <p><strong>Изменения со времени прошлого выпуска:</strong></p>
 <ul>
 <li>
@@ -350,17 +475,14 @@
 <p>Университет Мичигана публикует данные об уровне потребительских настроений уже много десятилетий.</p>
 <p>Текущие показатели находятся почти у исторических минимумов — на уровнях, которые обычно видим в разгар жёстких рецессий. При этом формально рецессии по критериям NBER сейчас нет, а фондовый рынок — около исторических максимумов.</p>
 <p>Это самая сильная дивергенция между потребительскими настроениями и фондовым рынком за более чем 40 лет.</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/20inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/20inv.png"></p>
 <p>Следующая версия графика показывает те же данные, но в отклонении от их исторических максимумов. Чтобы найти столь низкие настроения на фоне высоких котировок акций, приходится возвращаться в начало 1980-х:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/21inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/21inv.png"></p>
 <p>Подобные расхождения — типичный симптом фискального доминирования и/или инфляции.</p>
 <p>То же наблюдается на развивающихся рынках: экономика слабеет, люди чувствуют себя плохо, но сильная монетарная разбалансировка подталкивает фондовые индексы вверх в номинальном выражении. В реальности же, в пересчёте на доллар или золото, акции обычно показывают слабую динамику — просто местная валюта падает быстрее.</p>
 <p>США в режиме фискального доминирования превращаются в нечто вроде «лайтовой версии» развивающегося рынка: часть признаков EM появляется, но в более мягкой, развитой оболочке.</p>
 <p>Например, индекс S&amp;P 500 в долларах выглядит хорошо, но уже несколько лет подряд снижается относительно золота — фактически это четвёртый крупный медвежий рынок акций против золота в современной истории США. Соотношение S&amp;P 500 к золоту за последние 5+ лет выглядит ровно так, как и должно выглядеть при слабых потребительских настроениях — золото просто «фильтрует» долларовую девальвацию:</p>
-<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/22inv.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2025/22inv.png"></p>
 <p>Главный вывод: сегодня оценки активов действительно имеют значение. Это не та среда, где активы легко показывают существенный рост в реальном, покупательском выражении. Выбор правильных активов может означать разницу между «потерянным десятилетием» и десятилетием нормальной доходности.</p>
 <p>С уважением,
 Лин Алден</p>
@@ -371,44 +493,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978295565000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -419,30 +737,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

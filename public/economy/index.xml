@@ -4,7 +4,7 @@
     <title>Экономика on Bitrakein</title>
     <link>http://localhost:1313/economy/</link>
     <description>Recent content in Экономика on Bitrakein</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en-us</language>
     <atom:link href="http://localhost:1313/economy/index.xml" rel="self" type="application/rss+xml" />
   </channel>

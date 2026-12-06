@@ -4,7 +4,7 @@
     <title>Stock Trading | Торговые стратегии on Bitrakein</title>
     <link>http://localhost:1313/articles/trading/</link>
     <description>Recent content in Stock Trading | Торговые стратегии on Bitrakein</description>
-    <generator>Hugo -- gohugo.io</generator>
+    <generator>Hugo</generator>
     <language>en-us</language>
     <atom:link href="http://localhost:1313/articles/trading/index.xml" rel="self" type="application/rss+xml" />
     <item>
@@ -13,6 +13,13 @@
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
       <guid>http://localhost:1313/dca-isnt-as-effective-as-going-all-in-on-bitcoin/</guid>
       <description>Популярная стратегия усреднения затрат часто менее эффективна, чем единовременная покупка.</description>
+    </item>
+    <item>
+      <title>LN Markets — торговля биткоин-деривативами</title>
+      <link>http://localhost:1313/ln-markets/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/ln-markets/</guid>
+      <description>Торговля биткоин-деривативами без KYC с минимальным уровнем кастодиальности, построенной на базе Lightning Network</description>
     </item>
     <item>
       <title>Биткоин и как отделить зерна от плевел</title>

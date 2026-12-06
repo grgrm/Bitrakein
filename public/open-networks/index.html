@@ -10,7 +10,7 @@
 <meta name="description" content="Последние десятилетия характеризуются в основном закрытыми системами, как в финансовом, так и в сетевом плане.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/open-networks/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/">Статьи и пособия</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/protocol-bitcoin/">Protocol | Биткоин Протокол</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/">Статьи и пособия</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/protocol-bitcoin/">Protocol | Биткоин Протокол</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Последствия открытых информационных и монетарных систем
     </h1>
@@ -155,59 +284,61 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/kak-ustroen-bitcoin-protocol/open-networks/1-open-network.jpeg" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/kak-ustroen-bitcoin-protocol/open-networks/1-open-network.jpeg" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8-%d0%b7%d0%b0%d0%ba%d1%80%d1%8b%d1%82%d0%be%d0%b9-%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d1%8b" aria-label="Деньги закрытой системы">Деньги закрытой системы</a></li>
-                <li>
-                    <a href="#%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8-%d1%81-%d0%be%d1%82%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d0%bc-%d0%b8%d1%81%d1%85%d0%be%d0%b4%d0%bd%d1%8b%d0%bc-%d0%ba%d0%be%d0%b4%d0%be%d0%bc" aria-label="Деньги с открытым исходным кодом">Деньги с открытым исходным кодом</a></li>
-                <li>
-                    <a href="#%d1%81%d0%be%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d1%81%d0%b5%d1%82%d0%b8-%d1%81-%d0%b7%d0%b0%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d0%bc-%d0%b8%d1%81%d1%85%d0%be%d0%b4%d0%bd%d1%8b%d0%bc-%d0%ba%d0%be%d0%b4%d0%be%d0%bc" aria-label="Социальные сети с закрытым исходным кодом">Социальные сети с закрытым исходным кодом</a></li>
-                <li>
-                    <a href="#%d1%81%d0%be%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d1%81%d0%b5%d1%82%d0%b8-%d1%81-%d0%be%d1%82%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d0%bc-%d0%b8%d1%81%d1%85%d0%be%d0%b4%d0%bd%d1%8b%d0%bc-%d0%ba%d0%be%d0%b4%d0%be%d0%bc" aria-label="Социальные сети с открытым исходным кодом">Социальные сети с открытым исходным кодом</a></li>
-                <li>
-                    <a href="#%d0%ba%d0%b0%d0%ba%d0%b8%d0%b5-%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d1%8f-%d1%82%d1%80%d0%b5%d0%b1%d1%83%d1%8e%d1%82-%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%b3%d0%be-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81%d0%b0" aria-label="Какие приложения требуют глобального консенсуса?">Какие приложения требуют глобального консенсуса?</a><ul>
-                        
-                <li>
-                    <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="Глобальный консенсус и деньги:">Глобальный консенсус и деньги:</a></li>
-                <li>
-                    <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b0%d0%ba%d1%82%d0%b8%d0%b2%d1%8b" aria-label="Глобальный консенсус и активы:">Глобальный консенсус и активы:</a></li>
-                <li>
-                    <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b8%d0%bd%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%86%d0%b8%d1%8f" aria-label="Глобальный консенсус и информация:">Глобальный консенсус и информация:</a></li>
-                <li>
-                    <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b8%d0%b4%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f" aria-label="Глобальный консенсус и идентификация:">Глобальный консенсус и идентификация:</a></li></ul>
-                </li>
-                <li>
-                    <a href="#%d0%ba%d0%be%d0%bc%d0%b1%d0%b8%d0%bd%d0%b8%d1%80%d0%be%d0%b2%d0%b0%d0%bd%d0%bd%d1%8b%d0%b9-%d0%bf%d1%80%d0%b8%d0%bc%d0%b5%d1%80-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8-%d0%b8-%d0%b8%d0%bd%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%86%d0%b8%d1%8f" aria-label="Комбинированный пример: Деньги и информация">Комбинированный пример: Деньги и информация</a></li>
-                <li>
-                    <a href="#%d0%b1%d0%b8%d1%82%d0%b2%d0%b0-%d0%b7%d0%b0-%d0%ba%d0%be%d0%bd%d1%84%d0%b8%d0%b4%d0%b5%d0%bd%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c" aria-label="Битва за конфиденциальность">Битва за конфиденциальность</a></li>
-                <li>
-                    <a href="#%d1%84%d0%b8%d0%bd%d0%b0%d0%bd%d1%81%d0%be%d0%b2%d0%b0%d1%8f-%d0%ba%d0%be%d0%bd%d1%84%d0%b8%d0%b4%d0%b5%d0%bd%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%bd%d0%b0-%d1%81%d0%bf%d0%b0%d0%b4%d0%b5" aria-label="Финансовая конфиденциальность на спаде">Финансовая конфиденциальность на спаде</a></li>
-                <li>
-                    <a href="#%d0%ba%d0%be%d0%bd%d1%84%d0%b8%d0%b4%d0%b5%d0%bd%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8%d0%bd%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%86%d0%b8%d0%b8-%d0%bd%d0%b0-%d0%bd%d0%b8%d1%81%d1%85%d0%be%d0%b4%d1%8f%d1%89%d0%b5%d0%bc-%d1%82%d1%80%d0%b5%d0%bd%d0%b4%d0%b5" aria-label="Конфиденциальность информации на нисходящем тренде">Конфиденциальность информации на нисходящем тренде</a></li>
-                <li>
-                    <a href="#%d0%b4%d0%be%d0%bb%d0%b3%d0%b8%d0%b5-%d0%b4%d0%b5%d0%b1%d0%b0%d1%82%d1%8b" aria-label="Долгие дебаты">Долгие дебаты</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8-%d0%b7%d0%b0%d0%ba%d1%80%d1%8b%d1%82%d0%be%d0%b9-%d1%81%d0%b8%d1%81%d1%82%d0%b5%d0%bc%d1%8b" aria-label="Деньги закрытой системы">Деньги закрытой системы</a></li>
+            <li>
+                <a href="#%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8-%d1%81-%d0%be%d1%82%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d0%bc-%d0%b8%d1%81%d1%85%d0%be%d0%b4%d0%bd%d1%8b%d0%bc-%d0%ba%d0%be%d0%b4%d0%be%d0%bc" aria-label="Деньги с открытым исходным кодом">Деньги с открытым исходным кодом</a></li>
+            <li>
+                <a href="#%d1%81%d0%be%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d1%81%d0%b5%d1%82%d0%b8-%d1%81-%d0%b7%d0%b0%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d0%bc-%d0%b8%d1%81%d1%85%d0%be%d0%b4%d0%bd%d1%8b%d0%bc-%d0%ba%d0%be%d0%b4%d0%be%d0%bc" aria-label="Социальные сети с закрытым исходным кодом">Социальные сети с закрытым исходным кодом</a></li>
+            <li>
+                <a href="#%d1%81%d0%be%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d1%81%d0%b5%d1%82%d0%b8-%d1%81-%d0%be%d1%82%d0%ba%d1%80%d1%8b%d1%82%d1%8b%d0%bc-%d0%b8%d1%81%d1%85%d0%be%d0%b4%d0%bd%d1%8b%d0%bc-%d0%ba%d0%be%d0%b4%d0%be%d0%bc" aria-label="Социальные сети с открытым исходным кодом">Социальные сети с открытым исходным кодом</a></li>
+            <li>
+                <a href="#%d0%ba%d0%b0%d0%ba%d0%b8%d0%b5-%d0%bf%d1%80%d0%b8%d0%bb%d0%be%d0%b6%d0%b5%d0%bd%d0%b8%d1%8f-%d1%82%d1%80%d0%b5%d0%b1%d1%83%d1%8e%d1%82-%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d0%b3%d0%be-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81%d0%b0" aria-label="Какие приложения требуют глобального консенсуса?">Какие приложения требуют глобального консенсуса?</a><ul>
+                    
+            <li>
+                <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8" aria-label="Глобальный консенсус и деньги:">Глобальный консенсус и деньги:</a></li>
+            <li>
+                <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b0%d0%ba%d1%82%d0%b8%d0%b2%d1%8b" aria-label="Глобальный консенсус и активы:">Глобальный консенсус и активы:</a></li>
+            <li>
+                <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b8%d0%bd%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%86%d0%b8%d1%8f" aria-label="Глобальный консенсус и информация:">Глобальный консенсус и информация:</a></li>
+            <li>
+                <a href="#%d0%b3%d0%bb%d0%be%d0%b1%d0%b0%d0%bb%d1%8c%d0%bd%d1%8b%d0%b9-%d0%ba%d0%be%d0%bd%d1%81%d0%b5%d0%bd%d1%81%d1%83%d1%81-%d0%b8-%d0%b8%d0%b4%d0%b5%d0%bd%d1%82%d0%b8%d1%84%d0%b8%d0%ba%d0%b0%d1%86%d0%b8%d1%8f" aria-label="Глобальный консенсус и идентификация:">Глобальный консенсус и идентификация:</a></li></ul>
+            </li>
+            <li>
+                <a href="#%d0%ba%d0%be%d0%bc%d0%b1%d0%b8%d0%bd%d0%b8%d1%80%d0%be%d0%b2%d0%b0%d0%bd%d0%bd%d1%8b%d0%b9-%d0%bf%d1%80%d0%b8%d0%bc%d0%b5%d1%80-%d0%b4%d0%b5%d0%bd%d1%8c%d0%b3%d0%b8-%d0%b8-%d0%b8%d0%bd%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%86%d0%b8%d1%8f" aria-label="Комбинированный пример: Деньги и информация">Комбинированный пример: Деньги и информация</a></li>
+            <li>
+                <a href="#%d0%b1%d0%b8%d1%82%d0%b2%d0%b0-%d0%b7%d0%b0-%d0%ba%d0%be%d0%bd%d1%84%d0%b8%d0%b4%d0%b5%d0%bd%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c" aria-label="Битва за конфиденциальность">Битва за конфиденциальность</a></li>
+            <li>
+                <a href="#%d1%84%d0%b8%d0%bd%d0%b0%d0%bd%d1%81%d0%be%d0%b2%d0%b0%d1%8f-%d0%ba%d0%be%d0%bd%d1%84%d0%b8%d0%b4%d0%b5%d0%bd%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%bd%d0%b0-%d1%81%d0%bf%d0%b0%d0%b4%d0%b5" aria-label="Финансовая конфиденциальность на спаде">Финансовая конфиденциальность на спаде</a></li>
+            <li>
+                <a href="#%d0%ba%d0%be%d0%bd%d1%84%d0%b8%d0%b4%d0%b5%d0%bd%d1%86%d0%b8%d0%b0%d0%bb%d1%8c%d0%bd%d0%be%d1%81%d1%82%d1%8c-%d0%b8%d0%bd%d1%84%d0%be%d1%80%d0%bc%d0%b0%d1%86%d0%b8%d0%b8-%d0%bd%d0%b0-%d0%bd%d0%b8%d1%81%d1%85%d0%be%d0%b4%d1%8f%d1%89%d0%b5%d0%bc-%d1%82%d1%80%d0%b5%d0%bd%d0%b4%d0%b5" aria-label="Конфиденциальность информации на нисходящем тренде">Конфиденциальность информации на нисходящем тренде</a></li>
+            <li>
+                <a href="#%d0%b4%d0%be%d0%bb%d0%b3%d0%b8%d0%b5-%d0%b4%d0%b5%d0%b1%d0%b0%d1%82%d1%8b" aria-label="Долгие дебаты">Долгие дебаты</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><blockquote>
-<p>Статья Лин Алден переведена <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></p></blockquote>
+  <div class="post-content md-content"><blockquote>
+<p>Статья Лин Алден переведена <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></p>
+</blockquote>
 <hr>
 <p>Финансовая система в том виде, в котором мы ее знаем, представляет собой довольно закрытую систему, состоящую из различных силосов. Банки и брокерские конторы работают с разрешенными бухгалтерскими книгами. Открытие счетов в учреждениях - это санкционированная деятельность. Отправка активов между учреждениями - это санкционированная деятельность внутри страны и особенно в мире. А сама базовая валюта имеет своего эмитента.</p>
 <p>В начале своего существования интернет имел много открытых аспектов, да и сейчас имеет, но со временем он в значительной степени консолидировался в силос. X (Twitter), Facebook, Youtube, LinkedIn и подобные им платформы - это закрытые сети. Регистрация аккаунта - это санкционированное (разрешенное) действие, то, как вы их используете, - также является санкционированной деятельностью, а пересылка информации между этими платформами, как правило, невозможна. Как именно работают их алгоритмы? Поскольку большинство из них закрыты, мы не можем этого знать.</p>
-<p>Сегодня открытые денежные протоколы такие как Биткоин, а также появление новых открытых информационных протоколов таких как <a href="/nostr+bitcoin/">Ностр</a>, бросают вызов подобному положению вещей и представляют альтернативные параллельные системы, которые люди во всем мире могут использовать, исследовать и развивать. В этой статье рассматриваются некоторые перспективы и потенциальные последствия их внедрения.</p>
+<p>Сегодня открытые денежные протоколы такие как Биткоин, а также появление новых открытых информационных протоколов таких как <a href="/nostr&#43;bitcoin/">Ностр</a>, бросают вызов подобному положению вещей и представляют альтернативные параллельные системы, которые люди во всем мире могут использовать, исследовать и развивать. В этой статье рассматриваются некоторые перспективы и потенциальные последствия их внедрения.</p>
 <hr>
 <h3 id="деньги-закрытой-системы"><!-- raw HTML omitted -->Деньги закрытой системы<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#деньги-закрытой-системы">#</a></h3>
 <p>Банковские счета предоставляют пользователям доступ к традиционной банковской системе. Глобальная банковская система позволяет осуществлять обмен средствами внутри страны и по всему миру, при этом время расчетов по этим операциям может быть разным.</p>
@@ -231,8 +362,7 @@
 <li>будет ли она продолжать существовать и функционировать</li>
 <li>какие у этого будут последствия, если это произойдет</li>
 </ul>
-<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/open-network-bitcoin-market-cap.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/open-network-bitcoin-market-cap.png"></p>
 <p>Никто не может отменить или подвергнуть цензуре транзакции своим приказом; единственный способ сделать это - получить 51 % вычислительной мощности сети и отменить все остальные. А поскольку это сеть с открытым исходным кодом и никто за нее не отвечает, любой, у кого есть физическая возможность, может взаимодействовать с ней различными средствами:</p>
 <ul>
 <li>
@@ -252,18 +382,15 @@
 </li>
 </ul>
 <p>Если рассматривать закрытую денежную структуру, такую как Федеральная резервная система (ФРС), то она строго иерархична. Базовые расчетные сети, такие как Fedwire, доступны только банкам. Если пользователь хочет воспользоваться ими, он может сделать это только косвенно, будучи клиентом банка или высокотехнологичной компании, которая взаимодействует с банком. Если разработчик финтеха или новый банк придумает способ улучшить доступ к сети, они смогут сделать это только с разрешения банка, получив доступ к нему и соблюдая все правила, которые зависят от юрисдикции. Недавний отказ в приеме заявки банка Custodia - это недавний пример, показывающий, насколько разрешительной и иерархичной является система.</p>
-<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/closed-monetary-protocol-direct-layers.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/closed-monetary-protocol-direct-layers.png"></p>
 <p>Открытая денежная сеть работает по-другому. Пользователи могут получить прямой доступ к сети, если захотят. Или же они могут прийти через более крупные платформы, которые идут на различные компромиссы ради удобства. Кроме того, люди могут напрямую взаимодействовать с любой частью стека, которая соответствует их конкретным потребностям в определенный момент времени, например с базовым слоем или программными слоями поверх него (например, <a href="/chto-takoe-lightning-network/">Lightning</a>). Любой разработчик может создать новый способ взаимодействия с ним или новый слой поверх него и предложить его на глобальном рынке, не дожидаясь одобрения централизованного органа.</p>
-<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/open-monetary-protocol-direct-layers.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/open-monetary-protocol-direct-layers.png"></p>
 <hr>
 <h3 id="социальные-сети-с-закрытым-исходным-кодом"><!-- raw HTML omitted -->Социальные сети с закрытым исходным кодом<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#социальные-сети-с-закрытым-исходным-кодом">#</a></h3>
 <p>На первый взгляд, интернет кажется достаточно децентрализованным. По всему миру используется последовательный стек протоколов, построенный на основе протокола Internet Protocol, а поверх этого стека протоколов располагаются различные веб-сайты или другие типы серверов, и существует множество различных методов доступа к ним (например, различные операционные системы, браузерные приложения и так далее).</p>
 <p>Однако способы, которыми пользуются люди, стали достаточно контролируемыми и закрытыми. Появление крупных социальных сетей, таких как Facebook, Youtube, X (Twitter), LinkedIn и других, объединило множество пользователей в большие пулы. Вместо того чтобы создавать собственные сайты, большинство пользователей создают аккаунты на крупных платформах и тем самым подчиняются различным правилам и алгоритмам этих платформ в обмен на удобство и доступ, которые эти платформы предоставляют. Миллиарды людей собираются вокруг этих пулов активности, которые предлагаются бесплатно в обмен на сбор всех их личных данных. Раньше были популярны небольшие и отдельно управляемые сайты интернет-форумов, но сейчас они, как правило, консолидируются в подразделы крупных платформ социальных сетей. В той мере, в какой люди ищут новые сайты, доминирует поисковый алгоритм Google.</p>
 <p>Пользователь Твиттера не может отправить прямое сообщение пользователю Facebook. Пользователь LinkedIn не может привести с собой своих подписчиков, если создаст аккаунт в Твиттере и т.д. Все они, как правило, изолированы друг от друга.</p>
-<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/closed-information-protocol.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/closed-information-protocol.png"></p>
 <p>Эти платформы используют различные приватные алгоритмы для определения того, какая информация будет показана пользователям, и по своему усмотрению проводят политику модерации контента, удаляя посты или целые аккаунты по своему усмотрению или по требованию правительства.</p>
 <p>Мы можем представить это с точки зрения корпорации, правительства и пользователя и увидеть, что каждый из них пытается извлечь максимальную выгоду.</p>
 <p>С точки зрения корпорации, им нужно иметь возможность удалять незаконную деятельность или откровенный спам, чтобы соблюдать законы и не превращать свою платформу в трагедию общего пользования. Им также необходимо настроить свой алгоритм таким образом, чтобы он давал людям те связи, которые имеют для них смысл, и удерживал их на платформе, а не уводил в другое место.</p>
@@ -278,20 +405,21 @@
 <p>Один из способов децентрализации интернета - сделать нормальным использование домашнего сервера и упростить эту задачу. По мере развития технологий базовые компьютеры серверного класса становятся все более доступными, и появился ряд аппаратных и программных решений, ориентированных на потребительский рынок серверов. Тем не менее, все еще существуют долгосрочные ограничения, связанные с интересом или финансовыми возможностями людей для запуска сервера. Финансовые ограничения и ограничения пропускной способности особенно проблематичны для потенциальных пользователей в развивающихся странах.</p>
 <p>С другой стороны, некоторые технологии позволяют передавать информацию по принципу &ldquo;peer-to-peer&rdquo;. Обмен файлами, видеозвонки и тому подобные вещи позволяют людям соединяться друг с другом с высокой пропускной способностью. Keet, например, намного быстрее и с более высоким разрешением, чем Zoom, для видеочатов с небольшим количеством людей. Проблема чистых одноранговых моделей заключается в том, что для координации действий оба пользователя должны находиться в сети одновременно.</p>
 <p>В качестве промежуточного варианта, который, похоже, начинает работать в больших масштабах, используется идея распределенных серверов или &ldquo;ретрансляторов&rdquo;. В этой модели не каждый пользователь должен управлять сервером, но отдельные серверы относительно легко запустить, они финансово стимулируются и поэтому достаточно многочисленны, чтобы не было возможности контролировать или цензурировать сеть. В результате получается довольно децентрализованная сеть, состоящая из серверов, которые соединяются друг с другом, и подключенных к ним пользователей.</p>
-<p>Хорошим примером этого является <a href="/nostr+bitcoin/">Nostr</a>. Это протокол с открытым исходным кодом, который расшифровывается как &ldquo;Записки и другие вещи, передаваемые с помощью реле&rdquo;. Первые два года его существования он был относительно малополезен, но в 2022 году он начал набирать обороты. К концу года и в начале 2023 года, благодаря усилиям Джека Дорси и других, он начал набирать большую популярность.</p>
+<p>Хорошим примером этого является <a href="/nostr&#43;bitcoin/">Nostr</a>. Это протокол с открытым исходным кодом, который расшифровывается как &ldquo;Записки и другие вещи, передаваемые с помощью реле&rdquo;. Первые два года его существования он был относительно малополезен, но в 2022 году он начал набирать обороты. К концу года и в начале 2023 года, благодаря усилиям Джека Дорси и других, он начал набирать большую популярность.</p>
 <p>На Nostr-протоколе каждый может создать свое приложение. Пользователи разных клиентов могут видеть посты друг друга и отправлять друг другу сообщения. Со временем человек может использовать разные клиенты, сохраняя доступ к своим подписчикам. Один клиент (приложение) может быть похож на Twitter. Другой клиент может быть похож на Telegram. До сих пор предпочтение отдавалось клиентам, похожим на Twitter.</p>
 <p>Самая близкая аналогия - сравнение с электронной почтой. Люди, пользующиеся Gmail, Yahoo, Hotmail, AOL и различными отдельными почтовыми веб-сервисами, могут отправлять друг другу письма независимо от того, каким сервисом они пользуются. Это происходит потому, что все они построены на одном и том же базовом наборе протоколов и не являются закрытыми/изолированными системами.</p>
 <p>Nostr - это базовый протокол публикации в социальных сетях с открытым исходным кодом, для которого люди могут создавать свои клиенты (приложения). Люди создали клиенты похожие на Twitter, Telegram, Instagram, десктопные и мобильные клиенты для Nostr, и все они совместимы друг с другом и все они цензуроустойчивые.</p>
-<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/open-information-protocol-expanded.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/kak-ustroen-bitcoin-protocol/open-networks/open-information-protocol-expanded.png"></p>
 <p>Важным преимуществом этой модели является то, что если кто-то действительно обладает хорошей идеей для нового типа платформы, ему не нужно беспокоиться о сетевых эффектах (пользовательской базе). Он может создать новый опыт, то есть новый клиентский интерфейс, новое приложение и подключить его прямо к протоколу Nostr, сделав его совместимым с самого начала с каждым другим пользователем Nostr из всех существующих клиентов.</p>
 <p>Это может выйти за рамки привычных социальных сетей. Джек Дорси подчеркнул эту мысль и указал, например, что ее можно использовать в качестве замены Github. Анонимный программист и автор Gigi назвал его &ldquo;слоем идентификации и репутации&rdquo;. Вилли Ву описал его как все то, к чему стремился твиттер в первые годы своего существования с открытым API. Элизабет Старк, генеральный директор Lightning Labs, написала, что &ldquo;открытый протокол обмена сообщениями означает, что вы можете создавать вещи, которые раньше были невозможны в старой централизованной парадигме &ldquo;огорода&rdquo;&rdquo;.</p>
 <p>Чтобы использовать Nostr, необходимр cгенерировать пару закрытого и открытого ключей одним из нескольких способов. Большинство приложений могут сделать это за вас, в том числе и сторонние сервисы, такие как <a href="https://getalby.com/">Alby</a>. Вы храните закрытый ключ в секрете, а открытый ключ - это как ваше имя пользователя, которым вы делитесь с другими людьми.</p>
 <blockquote>
-<p>СЛЕДУЙ ЗА МНОЙ НА NOSTR: <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p">npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p</a></p></blockquote>
+<p>СЛЕДУЙ ЗА МНОЙ НА NOSTR: <a href="https://iris.to/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p">npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p</a></p>
+</blockquote>
 <p>Nostr использует сеть <a href="/chto-takoe-lightning-network/">Bitcoin/Lightning</a>. Пользователи могут легко давать друг другу чаевые с помощью транзакций Lightning или платить операторам премиум-релеев с помощью биткоин-платежей, вместо бесплатных. Через Nostr можно предлагать и другие платные услуги, так как на его протоколе можно создавать что угодно, далеко выходя за рамки социальных платформ, например, интернет-магазины.</p>
 <blockquote>
-<p><em><strong>Что такое Nostr и как им пользоваться, вы можете прочитать в нашей подробной статье-инструкции <a href="https://bitrakein.org/nostr+bitcoin/">здесь</a></strong></em></p></blockquote>
+<p><em><strong>Что такое Nostr и как им пользоваться, вы можете прочитать в нашей подробной статье-инструкции <a href="https://bitrakein.org/nostr&#43;bitcoin/">здесь</a></strong></em></p>
+</blockquote>
 <p>Это также означает, что некоторые пользовательские функции сейчас не совсем удобны. Если пользователь не подключен к хорошему ретранслятору, скорость будет низкой, а некоторые данные будут неполными, например, вы будете видеть посты, но не сможете увидеть, на какие посты они отвечают. Не так легко отследить, сколько подписчиков у вас на самом деле, или сколько лайков получает тот или иной пост. Пользователи должны быть осторожны в выборе клиентов - если вы вставите свой закрытый ключ в мошеннический клиент, он может использовать его для захвата вашей цифровой личности Nostr по всему протоколу. Использование пропускной способности на практике довольно велико, особенно для интернет-инфраструктуры развивающихся стран - приоритет был отдан тому, чтобы все работало, а не тому, чтобы все было эффективно.</p>
 <p>Я ожидаю, что некоторые неудобства со временем будут сглажены; на данный момент экосистема практически лишена капитала, над ней работает горстка людей, но уже сейчас она впечатляет. Это выглядит как мощный набор отдельных строительных блоков, собирающихся вместе. Это действительно ранняя стадия.</p>
 <p>Даже если говорить о медвежьей позиции в отношении этой технологии, то можно сказать, что это то, что будет существовать сейчас, но останется нишевым, а значит, это новый инструмент, которым смогут воспользоваться люди, которым он нужен.</p>
@@ -356,14 +484,16 @@
 <p>В одном из первых сообщений об утечке Guardian сообщила:</p>
 <blockquote>
 <p>Агентство национальной безопасности получило прямой доступ к системам Google, Facebook, Apple и других американских интернет-гигантов, говорится в совершенно секретном документе, полученном Guardian.</p>
-<p>Доступ АНБ является частью ранее нераскрытой программы под названием Prism, которая позволяет чиновникам собирать материалы, включая историю поиска, содержание электронной почты, передачу файлов и чаты в реальном времени, говорится в документе.</p></blockquote>
+<p>Доступ АНБ является частью ранее нераскрытой программы под названием Prism, которая позволяет чиновникам собирать материалы, включая историю поиска, содержание электронной почты, передачу файлов и чаты в реальном времени, говорится в документе.</p>
+</blockquote>
 <p>По мере того как наша жизнь становится все более цифровой, корпорациям и правительствам становится все легче собирать нашу информацию. Конфиденциальность может нарушаться автоматически, масштабно, недорого и без ведома пользователя.</p>
 <p>В западных демократиях это имеет свои отрицательные стороны, но до сих пор, как правило, не ощущается населением страны. Большинство нарушений прав человека, совершаемых развитыми странами в наши дни, как правило, носят международный характер - либо от колониализма в прошлом, либо от неоколониализма в настоящем. В авторитарных режимах, однако, последствия носят более внутренний характер. Люди могут быть арестованы за критику своего правительства. Людей могут казнить за гомосексуальность. За принадлежность к религии меньшинства людей могут отправить в лагеря.</p>
 <p>В прошлом году молодая девушка из Саудовской Аравии и мать двоих детей, которая училась в университете Лидса в Великобритании, была арестована по возвращении домой в Саудовскую Аравию и приговорена к 34 годам тюремного заключения. Ее преступление заключалось в том, что, находясь в Соединенном Королевстве, она следила за различными активистами и ретвитила их в Twitter. Пару месяцев спустя 72-летний саудовско-американский гражданин с двойным гражданством, проживающий в США, был арестован и приговорен к 16 годам тюрьмы, когда он вернулся в Саудовскую Аравию, где, как предполагалось, находился недолго. Его преступление заключалось в том, что, находясь в Соединенных Штатах, он написал в Твиттере критический отзыв о режиме Саудовской Аравии.</p>
 <p>Такое случается и в странах, которые являются популярными туристическими направлениями. В Таиланде людей приговаривают к 25 годам лишения свободы за размещение в Интернете фотографий, которые считаются оскорбительными для монархии страны. Ахмед Монсур был приговорен к десятилетнему тюремному заключению за то, что выступал за права человека в ОАЭ, критикуя правительство. Как сообщила организация Human Rights Watch:</p>
 <blockquote>
 <p>На третьем слушании судья зачитал шесть обвинений против Мансура, и все они были основаны на его правозащитной деятельности. Позже суд признал его виновным по пяти из этих обвинений - все они были основаны на простых актах правозащитной деятельности, включая сообщения в Твиттере о несправедливости, участие в международных конференциях по правам человека онлайн и (с тех пор удаленные) обмены электронными письмами и разговоры по WhatsApp с представителями правозащитных организаций, включая Human Rights Watch и Центр по правам человека Персидского залива (GCHR). Суд оправдал его по шестому пункту обвинения - &ldquo;сотрудничество с террористической организацией&rdquo;.</p>
-<p>Суд вынес свой вердикт, оглашенный в ходе пятого и последнего слушания, на основании Уголовного кодекса и Закона о киберпреступлениях 2012 года, которые квалифицируют мирное выражение критических взглядов на власть, высших должностных лиц, судебную систему и даже государственную политику как уголовное преступление и дают правовую основу для преследования и заключения в тюрьму людей, выступающих за политические реформы или организующих нелицензированные демонстрации.</p></blockquote>
+<p>Суд вынес свой вердикт, оглашенный в ходе пятого и последнего слушания, на основании Уголовного кодекса и Закона о киберпреступлениях 2012 года, которые квалифицируют мирное выражение критических взглядов на власть, высших должностных лиц, судебную систему и даже государственную политику как уголовное преступление и дают правовую основу для преследования и заключения в тюрьму людей, выступающих за политические реформы или организующих нелицензированные демонстрации.</p>
+</blockquote>
 <p>В Китае более 1,4 миллиарда человек подвергаются ограничениям в отношении информации и авторитаризму разного уровня. В Индии, еще одной стране с населением 1,4 миллиарда человек, ограничений гораздо меньше, но все равно информация удаляется из социальных сетей, а положение дел с правами человека неоднозначно. Сотни миллионов людей на Ближнем Востоке и в Юго-Восточной Азии находятся под авторитарным правлением. Политический оппозиционер Владимира Путина Алексей Навальный был отравлен, а по возвращению в Россию, был посажен в тюрьму (в которой он был убит в феврале 2024 года). Авторитарное правление существует в ряде стран Латинской Америки и Африки. Это чрезвычайно распространенная проблема. При этом институты, которые в основном управляются развитыми странами, такие как МВФ, охотно сотрудничают с авторитарными режимами, что активно помогает им поддерживать авторитаризм в этих странах.</p>
 <p>Одним из средств защиты от авторитаризма является частная, зашифрованная коммуникация и информация. Это позволяет передавать данные и ценности, в том числе частным образом. Подобные технологии редко предоставляются сверху вниз; для того чтобы они существовали и были устойчивыми, их необходимо создавать снизу вверх и с большим распределением.</p>
 <p>Попутно власть имущие будут описывать такие технологии как инструменты наркоторговцев, секс-торговцев и террористов. А осложнит ситуацию то, что, как и в случае с пейджерами, как и в случае с Интернетом, как и в случае с любой другой мощной технологией или системой, среди тех, кто использует такие инструменты, будут и преступники. И все же эти инструменты необходимы и могут помочь гораздо большему числу людей, чем навредить.</p>
@@ -373,7 +503,8 @@
 <p>В целом у правительств есть набор стандартных оправданий, по которым частная жизнь должна нарушаться таким непрерывным, системным и автоматизированным образом. На протяжении 1970-х, 1980-х и 1990-х годов часто утверждалось, что для сдерживания наркоторговли необходимо ограничить финансовую и информационную конфиденциальность. Например, в 1980-х годах пейджеры вызывали беспокойство:</p>
 <blockquote>
 <p>Хотя пейджинговые устройства, или биперы, пользуются все большей популярностью среди обычных рабочих граждан - ими часто пользуются врачи, курьеры и журналисты, - они также стали основным элементом наркобизнеса, создавая новые проблемы для правоохранительных органов и угрожая испортить имидж бурно развивающейся высокотехнологичной отрасли.</p>
-<p>Washington Post, 1988, &ldquo;Сообщение о пейджерах&rdquo;.</p></blockquote>
+<p>Washington Post, 1988, &ldquo;Сообщение о пейджерах&rdquo;.</p>
+</blockquote>
 <p>В 2000-х годах на первый план вышло финансирование терроризма. Патриотический акт 2001 года, помимо прочего, расширил возможности слежки со стороны правительства США во имя борьбы с терроризмом. Программы АНБ в 2010-х годах, раскрытые Сноуденом, еще больше расширили и автоматизировали эти возможности, подключившись к основным платформам обмена сообщениями в Интернете и агрегируя как можно больше онлайн-платформ.</p>
 <p>В последнее время ограничения на частную жизнь в обществе стали связывать с детскими изображениями и/или санкциями национальных государств. В 2022 году Европейская комиссия предложила закон, который попытается устранить все частные коммуникации путем автоматического сканирования электронной почты и сообщений, в том числе зашифрованных, на наличие определенных типов незаконного контента. Хотя все, конечно, против существования и распространения таких ужасных изображений, идея о том, что каждый способ коммуникации всех граждан должен постоянно сканироваться и становиться доступным для правительства, по мнению многих, является крайним превышением полномочий. Аналогичным образом, санкции Казначейства США в отношении Tornado Cash были наложены на методы обеспечения конфиденциальности криптовалют из-за их связи с взломами DeFi, в том числе Северной Кореей. Любая организация, работающая с денежными средствами в коммерческих масштабах, должна проводить различные проверки личности, поэтому различные централизованные частные хранилища, как правило, регулярно закрываются. В современную эпоху, в отличие от прошлого, финансовая конфиденциальность считается синонимом отмывания денег.</p>
 <p>Еще одна проблема связана со сбором налогов. В прежние времена, когда сделки были более частными по своей природе, что-то вроде подоходного налога было относительно непрактичным. Как правило, налоги взимались с имущества, экспорта/импорта, а также с доходов крупных предприятий или поместий, поскольку все это было достаточно заметно и поддавалось проверке. В отличие от этого, налогообложение доходов на индивидуальном уровне, как правило, было сложной задачей из-за трудностей и затрат на аудит. Даже сегодня точное налогообложение предприятий с преобладанием наличных денег остается сложной задачей.</p>
@@ -392,44 +523,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978241439000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -440,30 +767,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

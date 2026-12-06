@@ -1,0 +1,65 @@
+{{- $currentUrl := .RelPermalink -}}
+{{- with site.Params.tocMenu }}
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="{{ "search/" | relURL }}" class="bitrakein-toc-search{{ if eq $currentUrl "/search/" }} is-active{{ end }}" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list">
+    {{- range $item := . }}
+    {{- $subitems := $item.items -}}
+    {{- if and (not $subitems) $item.section -}}
+      {{- with site.GetPage $item.section -}}
+        {{- $pages := .RegularPagesRecursive -}}
+        {{- if eq (len $pages) 0 -}}
+          {{- $pages = .Pages -}}
+        {{- end -}}
+        {{- $limit := $item.limit | default 5 -}}
+        {{- $generated := slice -}}
+        {{- range first $limit $pages -}}
+          {{- $generated = $generated | append (dict "name" .Title "url" .RelPermalink) -}}
+        {{- end -}}
+        {{- $subitems = $generated -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $isChapterActive := eq $currentUrl $item.url -}}
+    {{- $isBranchActive := and (not $item.external) (ne $item.url "/") (hasPrefix $currentUrl $item.url) -}}
+
+    <li class="bitrakein-toc-chapter">
+      <a href="{{ $item.url }}"{{ if $item.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-chapter-link{{ if $isChapterActive }} is-active{{ else if $isBranchActive }} is-branch-active{{ end }}">
+        <span class="bitrakein-toc-num">{{ $item.num }}</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">{{ $item.name }}</span>
+            <span class="bitrakein-toc-arrow{{ if $item.external }} is-external{{ end }}" aria-hidden="true">{{ if $item.external }}↗{{ else }}→{{ end }}</span>
+          </span>
+          {{- with $item.desc }}
+          <span class="bitrakein-toc-desc">{{ . }}</span>
+          {{- end }}
+        </span>
+      </a>
+
+      {{- if $subitems }}
+      <ol class="bitrakein-toc-sublist">
+        {{- range $subIdx, $sub := $subitems }}
+        {{- $subNum := $sub.num | default (printf "%s.%d" $item.num (add $subIdx 1)) -}}
+        {{- $isSubActive := eq $currentUrl $sub.url -}}
+        <li class="bitrakein-toc-subitem">
+          <a href="{{ $sub.url }}"{{ if $sub.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-sublink{{ if $isSubActive }} is-active{{ end }}">
+            <span class="bitrakein-toc-subnum">{{ $subNum }}</span>
+            <span class="bitrakein-toc-subname">{{ $sub.name }}</span>
+          </a>
+        </li>
+        {{- end }}
+      </ol>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</nav>
+{{- end }}

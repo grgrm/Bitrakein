@@ -32,6 +32,8 @@
   </url><url>
     <loc>http://localhost:1313/</loc>
   </url><url>
+    <loc>http://localhost:1313/categories/bunker-mode/</loc>
+  </url><url>
     <loc>http://localhost:1313/articles/buy-bitcoin/</loc>
   </url><url>
     <loc>http://localhost:1313/categories/</loc>
@@ -73,6 +75,8 @@
     <loc>http://localhost:1313/categories/liquid-network/</loc>
   </url><url>
     <loc>http://localhost:1313/articles/liquid-network/</loc>
+  </url><url>
+    <loc>http://localhost:1313/ln-markets/</loc>
   </url><url>
     <loc>http://localhost:1313/categories/news/</loc>
   </url><url>
@@ -259,6 +263,10 @@
     <loc>http://localhost:1313/protiv-kejnsianskoj-illyuzii/</loc>
   </url><url>
     <loc>http://localhost:1313/categories/%D0%BF%D1%80%D0%BE%D1%82%D0%BE%D0%BA%D0%BE%D0%BB-%D0%B1%D0%B8%D1%82%D0%BA%D0%BE%D0%B8%D0%BD/</loc>
+  </url><url>
+    <loc>http://localhost:1313/categories/%D1%80%D0%B0%D0%B7%D0%BD%D1%8B%D0%B5-%D0%B2%D0%B8%D0%B4%D1%8B-%D0%BE%D0%BF%D0%B0%D1%81%D0%BD%D0%BE%D1%81%D1%82%D0%B5%D0%B9/</loc>
+  </url><url>
+    <loc>http://localhost:1313/bunker-mode/</loc>
   </url><url>
     <loc>http://localhost:1313/reforma-subsidy/</loc>
   </url><url>

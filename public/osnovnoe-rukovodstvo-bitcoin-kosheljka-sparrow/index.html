@@ -10,7 +10,7 @@
 <meta name="description" content="Удобный и многофункциональный биткоин-кошелек, созданный для максимальной безопасности и контроля над средствами. Подходит как начинающим, так и опытным пользователям.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/osnovnoe-rukovodstvo-bitcoin-kosheljka-sparrow/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.b609c58d5c11bb90b1a54e04005d74ad1ddf22165eb79f5533967e57df9c3b50.css" integrity="sha256-tgnFjVwRu5CxpU4EAF10rR3fIhZet59VM5Z&#43;V9&#43;cO1A=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e87f7dfb15b5c6991b9ef2245d45e5448da665d60e9d6679697063dbbf9a327f.css" integrity="sha256-6H99&#43;xW1xpkbnvIkXUXlRI2mZdYOnWZ5aXBj27&#43;aMn8=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -39,49 +39,46 @@
                 --code-block-bg: rgb(46, 46, 51);
                 --code-bg: rgb(55, 56, 62);
                 --border: rgb(51, 51, 51);
+                color-scheme: dark;
             }
 
             .list {
                 background: var(--theme);
             }
 
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
+            .toc {
+                background: var(--entry);
             }
         }
 
     </style>
 </noscript>
-</head>
-
-<body class="" id="top">
 <script>
     if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
     } else if (localStorage.getItem("pref-theme") === "light") {
-        document.body.classList.remove('dark')
+       document.querySelector("html").dataset.theme = 'light';
     } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.body.classList.add('dark');
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
     }
 
 </script>
+</head>
 
-<header class="header">
-    <nav class="nav">
+<body class="" id="top"><header class="header">
+    <nav class="header-nav">
         <div class="logo">
             <a href="http://localhost:1313/" accesskey="h" title="Bitrakein (Alt + H)">Bitrakein</a>
             <div class="logo-switches">
-                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
-                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                     </svg>
-                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
                         fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round">
                         <circle cx="12" cy="12" r="5"></circle>
@@ -97,56 +94,188 @@
                 </button>
             </div>
         </div>
-        <ul id="menu">
-            <li>
-                <a href="http://localhost:1313/categories/" title="Категории">
-                    <span>Категории</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/articles/" title="Биткоин">
-                    <span>Биткоин</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/economy/" title="Экономика">
-                    <span>Экономика</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/news/" title="Новости🗞">
-                    <span>Новости🗞</span>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/donation/" title="Вклад">
-                    <span>Вклад</span>
-                </a>
-            </li>
-            <li>
-                <a href="https://www.youtube.com/@bitrakein" title="Youtube">
-                    <span>Youtube</span>&nbsp;
-                    <svg fill="none" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round"
-                        stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" height="12" width="12">
-                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
-                        <path d="M15 3h6v6"></path>
-                        <path d="M10 14L21 3"></path>
-                    </svg>
-                </a>
-            </li>
-            <li>
-                <a href="http://localhost:1313/search/" title="🔍 (Alt &#43; /)" accesskey=/>
-                    <span>🔍</span>
-                </a>
-            </li>
+        <ul id="menu" class="menu">
         </ul>
     </nav>
 </header>
-<main class="main">
+<div class="bitrakein-prices-bar" id="bitrakein-prices-bar">
+        <div class="header-prices" id="bitrakein-header-prices">
+            <div class="price-container price-left" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ₿ = <span id="btc-price">loading...</span></p>
+            </div>
+            <div class="price-container price-right" data-currency="USD">
+                <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        var bar = document.getElementById("bitrakein-prices-bar");
+        var prices = document.getElementById("bitrakein-header-prices");
+        var nav = document.querySelector(".header .nav, header nav");
+        if (nav && prices) {
+            var menu = nav.querySelector("#menu");
+            if (menu && menu.children.length === 0) {
+                menu.remove();
+            }
+            nav.appendChild(prices);
+            if (bar) bar.remove();
+        }
+    })();
+    </script>
+
+    <div class="bitrakein-shell">
+        <aside class="bitrakein-sidebar" id="bitrakein-sidebar" aria-label="Оглавление сайта">
+<nav class="bitrakein-toc" aria-label="Оглавление сайта">
+  <div class="bitrakein-toc-header">
+    <span>Оглавление</span>
+    <div class="bitrakein-toc-actions">
+      <a href="/search/" class="bitrakein-toc-search" title="Поиск по сайту" aria-label="Поиск по сайту">🔍</a>
+      <button type="button" class="bitrakein-toc-close" id="bitrakein-toc-close" aria-label="Закрыть оглавление">✕</button>
+    </div>
+  </div>
+
+  <ol class="bitrakein-toc-list"><li class="bitrakein-toc-chapter">
+      <a href="/articles/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">01</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Биткоин</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Основы, протокол, кошельки, Lightning и Liquid</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/lyn-alden-on-bitcoin-and-global-macro/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.1</span>
+            <span class="bitrakein-toc-subname">✨Лин Алден о биткоине и глобальных макросах</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/core-vs-knots/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.2</span>
+            <span class="bitrakein-toc-subname">Bitcoin Core против Bitcoin Knots. Поступки говорят громче слов</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/cbdc-protiv-svobody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.3</span>
+            <span class="bitrakein-toc-subname">CBDC ПРОТИВ СВОБОДЫ</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/dca-isnt-as-effective-as-going-all-in-on-bitcoin/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.4</span>
+            <span class="bitrakein-toc-subname">DCA-стратегия не так эффективна, как принцип &#34;бери на все&#34;!</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/kyc-ne-zashchitit-nas/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">01.5</span>
+            <span class="bitrakein-toc-subname">KYC НЕ ЗАЩИТИТ НАС</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/economy/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">02</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Экономика</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Деньги, австрийская школа, свобода и рынки</span>
+        </span>
+      </a>
+      <ol class="bitrakein-toc-sublist"><li class="bitrakein-toc-subitem">
+          <a href="/slovo-avtora-perevoda/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.1</span>
+            <span class="bitrakein-toc-subname">0. Индивид, экономика и государство</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/1-koncept-dejstviya/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.2</span>
+            <span class="bitrakein-toc-subname">1. Концепт действия</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/2-pervye-sledstviya-koncepcii/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.3</span>
+            <span class="bitrakein-toc-subname">2. Первые следствия концепции</span>
+          </a>
+        </li><li class="bitrakein-toc-subitem">
+          <a href="/3-daljnejshie-vyvody/" class="bitrakein-toc-sublink">
+            <span class="bitrakein-toc-subnum">02.4</span>
+            <span class="bitrakein-toc-subname">3. Дальнейшие выводы</span>
+          </a>
+        </li>
+      </ol>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/categories/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">03</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Категории</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Полный указатель по темам и тегам</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/news/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">04</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">События и важные обновления</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="/donation/" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">05</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">Поддержать ❤️</span>
+            <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
+          </span>
+          <span class="bitrakein-toc-desc">Отправить сатоши через Lightning или On-chain</span>
+        </span>
+      </a>
+    </li><li class="bitrakein-toc-chapter">
+      <a href="https://www.youtube.com/@bitrakein" target="_blank" rel="noopener noreferrer" class="bitrakein-toc-chapter-link">
+        <span class="bitrakein-toc-num">06</span>
+        <span class="bitrakein-toc-body">
+          <span class="bitrakein-toc-title-row">
+            <span class="bitrakein-toc-title">YouTube</span>
+            <span class="bitrakein-toc-arrow is-external" aria-hidden="true">↗</span>
+          </span>
+          <span class="bitrakein-toc-desc">Видео, обзоры и разборы</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav></aside>
+
+        <main class="main">
 
 <article class="post-single">
   <header class="post-header">
-    <div class="breadcrumbs"><a href="http://localhost:1313/">Home</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/">Статьи и пособия</a>&nbsp;»&nbsp;<a href="http://localhost:1313/articles/buy-bitcoin/">Buy and Hodl | Покупаем и храним биткоин</a></div>
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/">Статьи и пособия</a>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <a href="/articles/buy-bitcoin/">Buy and Hodl | Покупаем и храним биткоин</a>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+        <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+</nav>
     <h1 class="post-title entry-hint-parent">
       Основное руководство биткоин-кошелька Sparrow
     </h1>
@@ -155,40 +284,41 @@
     </div>
     <div class="post-meta">
 
+
+
 </div>
   </header> 
-<figure class="entry-cover"><img loading="eager" src="http://localhost:1313/img/buy-bitcoin/sparrow/sparrow.png" alt="">
+<figure class="entry-cover">
+        <img loading="eager" src="http://localhost:1313/img/buy-bitcoin/sparrow/sparrow.png" alt="">
         
-</figure><div class="toc">
-    <details >
-        <summary accesskey="c" title="(Alt + C)">
-            <span class="details">Table of Contents</span>
-        </summary>
+</figure><details class="toc" >
+    <summary accesskey="c" title="(Alt + C)">
+        <span class="title">Table of Contents</span>
+    </summary>
 
-        <div class="inner"><ul>
-                <li>
-                    <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-sparrow" aria-label="Что такое Sparrow?">Что такое Sparrow?</a></li>
-                <li>
-                    <a href="#%d0%b4%d0%be%d0%b1%d1%80%d0%be-%d0%bf%d0%be%d0%b6%d0%b0%d0%bb%d0%be%d0%b2%d0%b0%d1%82%d1%8c-%d0%b2-sparrow" aria-label="Добро пожаловать в Sparrow">Добро пожаловать в Sparrow</a></li>
-                <li>
-                    <a href="#%d1%81%d0%be%d0%b7%d0%b4%d0%b0%d0%bd%d0%b8%d0%b5-%d0%bd%d0%be%d0%b2%d0%be%d0%b3%d0%be-%d0%ba%d0%be%d1%88%d0%b5%d0%bb%d1%8c%d0%ba%d0%b0" aria-label="Создание нового кошелька">Создание нового кошелька</a></li>
-                <li>
-                    <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-utxo" aria-label="Что такое UTXO?">Что такое UTXO?</a></li>
-                <li>
-                    <a href="#fake-two-person-coinjoin---%d1%81%d0%be%d0%b7%d0%b4%d0%b0%d0%b5%d0%bc-%d1%84%d0%b5%d0%b9%d0%ba%d0%be%d0%b2%d1%8b%d0%b9-coinjoin-%d0%b2-sparrow" aria-label="Fake two person coinjoin - создаем фейковый coinjoin в Sparrow">Fake two person coinjoin - создаем фейковый coinjoin в Sparrow</a></li>
-                <li>
-                    <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-paynym" aria-label="Что такое PayNym?">Что такое PayNym?</a></li>
-                <li>
-                    <a href="#%d0%be%d0%bf%d0%bb%d0%b0%d1%82%d0%b0-%d1%87%d0%b5%d1%80%d0%b5%d0%b7-paynym" aria-label="Оплата через PayNym">Оплата через PayNym</a></li>
-                <li>
-                    <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Заключение">Заключение</a>
-                </li>
-            </ul>
-        </div>
-    </details>
-</div>
+    <div class="inner"><ul>
+            <li>
+                <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-sparrow" aria-label="Что такое Sparrow?">Что такое Sparrow?</a></li>
+            <li>
+                <a href="#%d0%b4%d0%be%d0%b1%d1%80%d0%be-%d0%bf%d0%be%d0%b6%d0%b0%d0%bb%d0%be%d0%b2%d0%b0%d1%82%d1%8c-%d0%b2-sparrow" aria-label="Добро пожаловать в Sparrow">Добро пожаловать в Sparrow</a></li>
+            <li>
+                <a href="#%d1%81%d0%be%d0%b7%d0%b4%d0%b0%d0%bd%d0%b8%d0%b5-%d0%bd%d0%be%d0%b2%d0%be%d0%b3%d0%be-%d0%ba%d0%be%d1%88%d0%b5%d0%bb%d1%8c%d0%ba%d0%b0" aria-label="Создание нового кошелька">Создание нового кошелька</a></li>
+            <li>
+                <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-utxo" aria-label="Что такое UTXO?">Что такое UTXO?</a></li>
+            <li>
+                <a href="#fake-two-person-coinjoin---%d1%81%d0%be%d0%b7%d0%b4%d0%b0%d0%b5%d0%bc-%d1%84%d0%b5%d0%b9%d0%ba%d0%be%d0%b2%d1%8b%d0%b9-coinjoin-%d0%b2-sparrow" aria-label="Fake two person coinjoin - создаем фейковый coinjoin в Sparrow">Fake two person coinjoin - создаем фейковый coinjoin в Sparrow</a></li>
+            <li>
+                <a href="#%d1%87%d1%82%d0%be-%d1%82%d0%b0%d0%ba%d0%be%d0%b5-paynym" aria-label="Что такое PayNym?">Что такое PayNym?</a></li>
+            <li>
+                <a href="#%d0%be%d0%bf%d0%bb%d0%b0%d1%82%d0%b0-%d1%87%d0%b5%d1%80%d0%b5%d0%b7-paynym" aria-label="Оплата через PayNym">Оплата через PayNym</a></li>
+            <li>
+                <a href="#%d0%b7%d0%b0%d0%ba%d0%bb%d1%8e%d1%87%d0%b5%d0%bd%d0%b8%d0%b5" aria-label="Заключение">Заключение</a>
+            </li>
+        </ul>
+    </div>
+</details>
 
-  <div class="post-content"><hr>
+  <div class="post-content md-content"><hr>
 <h3 id="что-такое-sparrow"><!-- raw HTML omitted -->Что такое Sparrow?<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#что-такое-sparrow">#</a></h3>
 <p><strong><a href="https://www.sparrowwallet.com/download/">Sparrow</a></strong> — это биткоин-кошелёк для тех, кто ценит финансовую независимость и собственный контроль. Основное внимание уделяется безопасности, конфиденциальности и удобству использования. Sparrow не скрывает информацию от вас — напротив, он старается предоставить максимально подробные данные о ваших транзакциях и UTXO, но в удобном и понятном интерфейсе.</p>
 <p>Sparrow поддерживает все функции, которые вы ожидаете от современного Биткоин-кошелька:</p>
@@ -206,36 +336,30 @@
 </ul>
 <p>Sparrow также уникален благодаря встроенному редактору транзакций, который функционирует в виде блокчейн-сканера. Эта функция позволяет не только редактировать все транзакции, но и легко просматривать её байты перед отправкой. Sparrow включает и множество других функций.</p>
 <blockquote>
-<p>Скачайте Sparrow c официального сайта на любую ОС: <a href="https://www.sparrowwallet.com/download/">https://www.sparrowwallet.com/download/</a> и следуйте инструкции.</p></blockquote>
+<p>Скачайте Sparrow c официального сайта на любую ОС: <a href="https://www.sparrowwallet.com/download/">https://www.sparrowwallet.com/download/</a> и следуйте инструкции.</p>
+</blockquote>
 <hr>
 <h3 id="добро-пожаловать-в-sparrow"><!-- raw HTML omitted -->Добро пожаловать в Sparrow<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#добро-пожаловать-в-sparrow">#</a></h3>
 <p>Каждая новая установка Sparrow начинается с приветствия мастера, который объясняет различные способы подключения Sparrow к блокчейну биткоина. Также Sparrow можно использовать оффлайн для проверки адресов кошельков, анализа, подписания транзакций и сообщений.</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/5sp.png" alt=""  />
-
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/5sp.png">
 Есть три способа подключения Sparrow к серверу для просмотра баланса, отправки и получения транзакций:</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/1sp.png" alt="Public server"  title="Public server"  />
-
+<p><img alt="Public server" loading="lazy" src="/img/buy-bitcoin/sparrow/1sp.png" title="Public server">
 <em>Public server</em></p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/2sp.png" alt="Bitcoin Core node"  title="Bitcoin Core node"  />
-
+<p><img alt="Bitcoin Core node" loading="lazy" src="/img/buy-bitcoin/sparrow/2sp.png" title="Bitcoin Core node">
 <em>Bitcoin Core node</em></p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/3sp.png" alt="Private Electrum server"  title="Private Electrum server"  />
-
+<p><img alt="Private Electrum server" loading="lazy" src="/img/buy-bitcoin/sparrow/3sp.png" title="Private Electrum server">
 <em>Private Electrum server</em></p>
 <p>В этом руководстве мы подключимся к публичному серверу. Это означает, что информация о вашем публичном ключе (а значит, частично и ваша конфиденциальность) будет доступна владельцу сервера. Этот способ не рекомендуется использовать для хранения значительных средств, но он простой и удобный для начала работы со Sparrow.</p>
 <p>На приветственном экране также объясняется, как переключаться между онлайн- и офлайн-режимами с помощью кнопки в строке статуса. Цвет кнопки меняется в зависимости от выбранного типа подключения из трёх доступных вариантов.</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/4sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/4sp.png"></p>
 <p>Обратите внимание, что URL-адрес в диалоговом окне может быть другим, поскольку Sparrow выбирает сервер случайным образом, если он не настроен. Дополнительная настройка не требуется.</p>
 <p>Здесь нужно нажать кнопку <strong>&ldquo;Создать новый кошелек&rdquo;</strong>.</p>
 <hr>
 <h3 id="создание-нового-кошелька"><!-- raw HTML omitted -->Создание нового кошелька<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#создание-нового-кошелька">#</a></h3>
 <p>Введите имя вашего кошелька и нажмите кнопку &ldquo;Create Wallet&rdquo;:</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/6sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/6sp.png"></p>
 <p>Теперь вам показан экран настроек для вашего нового кошелька. Каждый кошелёк Sparrow имеет следующие параметры:</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/7sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/7sp.png"></p>
 <p><strong>Тип политики:</strong></p>
 <ul>
 <li>Одноподписной: для управления кошельком нужен только один ключ (обычно это ваш основной ключ).</li>
@@ -272,18 +396,14 @@
 </ul>
 <p>В этом руководстве мы создаем программный кошелек. Выберите 3-й вариант, <strong>Новый или импортированный программный кошелек (New or Imported Software Wallet)</strong>.</p>
 <p>Это откроет окно Хранилище ключей, где можно увидеть слева первые 3 типа хранилищ из списка выше. Для программных кошельков вы можете выбрать мнемонические слова (BIP39) или импорт Electrum. В этом руководстве мы создадим хранилище ключей с помощью <strong>BIP39</strong> - распространенного стандарта, который использует набор слов для создания закрытого ключа или seed. Мы выберем количество слов (15), нажав на стрелку рядом с надписью <strong>Enter 24 Words</strong>, чтобы открыть выпадающий список:</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/8sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/8sp.png"></p>
 <p>Нажмите кнопку <strong>Use 15 Words</strong>. Вы увидите 15 текстовых полей, которые будут содержать секретные слова. Нажмите кнопку Generate New, чтобы Sparrow случайным образом выбрал 15 слов (обратите внимание, чтобы ваши слова были разными!):</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/9sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/9sp.png"></p>
 <p>После того, как кошелек сгененирует слова, вам нужно будет записать эти слова для сохранности. Sparrow проверит, правильно ли вы выполнили этот процесс, и попросит вас повторно ввести слова. Нажмите кнопку <strong>Подтвердить резервное копирование&hellip; (Confirm Backup…)</strong>, затем <strong>Повторный ввод слов&hellip; (Re-enter Words…)</strong> и введите 15 слов по порядку. Если слова введены правильно, Sparrow покажет сообщение <strong>&lsquo;Valid checksum&rsquo;</strong>. Теперь нажмите кнопку <strong>Создать хранилище ключей (Create Keystore)</strong>, чтобы создать ваш файл.</p>
 <p>После этого Sparrow предоставит вам возможность проверить путь деривации. Ничего не нужно менять, поэтому нажимаем <strong>Import Keystore:</strong></p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/10sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/10sp.png"></p>
 <p>Sparrow будет использовать ваши seed для вычисления xpub указанного пути деривации и отобразит его на экране настроек:</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/11sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/11sp.png"></p>
 <p><strong>Каждое хранилище ключей имеет следующие поля:</strong></p>
 <p><strong>Label</strong></p>
 <ul>
@@ -300,16 +420,13 @@
 <p><strong>xpub</strong></p>
 <ul>
 <li>Публичный ключ для заданного пути деривации. Некоторые типы скриптов имеют альтернативные обозначения для xpub, такие как ypub или zpub, которые указывают на тип скрипта. Эти обозначения являются взаимозаменяемыми и Sparrow позволяет переключаться между ними с помощью кнопки переключения xpub справа:
-<img loading="lazy" src="/img/buy-bitcoin/sparrow/switch-xpub-2x.png" alt=""  />
-</li>
+<img loading="lazy" src="/img/buy-bitcoin/sparrow/switch-xpub-2x.png"></li>
 </ul>
 <p>Поскольку мы уже указали все эти детали при создании seed, здесь нам не нужно ничего менять. Нажимаем <strong>Apply</strong> и кошелек завершен!</p>
 <p>Серые вкладки слева станут синими, что означает, что у нас есть действующий кошелек.</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/12sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/12sp.png"></p>
 <p>Вы можете перейти на вкладку <strong>Addresses</strong>, чтобы просмотреть адреса для этого кошелька, или перейти на вкладку <strong>Receive</strong>, чтобы получить адрес для получения средств. На вкладке Receive нажмите <strong>Get Next Address</strong>, чтобы получить первый адрес:</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/13sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/13sp.png"></p>
 <p>Как только вы отправите средства на этот адрес, он появится на вкладке <strong>Transactions</strong>.</p>
 <p>Вы можете создавать мультисиговые кошельки, добавлять аппаратные кошельки, создавать и редактировать транзакции, управлять UTXO - поэтому отправляемся дальше!</p>
 <hr>
@@ -353,8 +470,7 @@
 Создайте транзакцию, как обычно.
 Включите опцию <strong>Privacy</strong> (переключатель в нижнем левом углу).
 Если в кошельке достаточно средств, Sparrow автоматически создаст фейковый коинджоин, повышая уровень конфиденциальности вашей транзакции.</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/14sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/14sp.png"></p>
 <p>Обратите внимание, что есть два набора входов (обозначенных скобками слева на диаграмме транзакции), представляющих каждого «участника» в coinjoin. Каждый «участник» должен внести больше, чем сумма платежа, что означает, что ваш кошелек должен иметь средства, которые в два раза превышают сумму транзакции. Если на вашем кошельке недостаточно средств, вы все равно можете выполнить совместный coinjoin, о котором речь пойдет ниже.</p>
 <p>Что касается выходов, то первый выход представляет собой платеж на адрес, указанный в поле <strong>Pay to</strong>. Второй выход — это «маскировка» той же суммы (5670 сатоши), который отправляется на один из адресов сдачи в этом кошельке. Далее идут два выхода сдачи, которые представляют сдачу для каждого из «участников» — оба этих выхода также отправляются обратно в этот кошелек как сдача.</p>
 <p>Как указывает всплывающее окно <strong>&ldquo;Analysis&hellip;&rdquo;</strong> рядом с Privacy, для внешнего наблюдателя это выглядит как возможный coinjoin для двух участников. Однако на самом деле это транзакция, где все входы принадлежат одному кошельку. Теперь вы можете создать, подписать и передать эту транзакцию как обычно, получив дополнительную приватность за счет немного более высокой комиссии из-за дополнительных входов и выходов.</p>
@@ -364,21 +480,21 @@
 <p>PayNym — это специальный идентификатор, который получатель использует для получения монет. Это не обычный адрес, это псевдоним для кошелька.</p>
 <p>С помощью BIP47, при каждом новом платеже генерируется уникальный адрес для транзакции. Это значит, что для каждой транзакции будет свой новый адрес, что помогает скрыть основной адрес получателя.</p>
 <blockquote>
-<p><em>BIP (Bitcoin Improvement Proposal) — это документ, который описываеь изменения или новые функции для биткоин-сети, которые могут улучшить её безопасность, производительность или другие аспекты. BIP может быть предложен любым участником сообщества, но чтобы стать частью сети, он должен быть принят большинством.</em></p></blockquote>
+<p><em>BIP (Bitcoin Improvement Proposal) — это документ, который описываеь изменения или новые функции для биткоин-сети, которые могут улучшить её безопасность, производительность или другие аспекты. BIP может быть предложен любым участником сообщества, но чтобы стать частью сети, он должен быть принят большинством.</em></p>
+</blockquote>
 <p>Получатель всегда использует один и тот же PayNym (псевдоним в виде робота) для получения денег. То есть, вам не нужно каждый раз давать новый адрес — достаточно одного PayNym. Когда вы отправляете деньги на этот PayNym, система автоматически генерирует новый уникальный адрес для каждого платежа, при этом PayNym остается прежним.</p>
 <hr>
 <h3 id="оплата-через-paynym"><!-- raw HTML omitted -->Оплата через PayNym<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#оплата-через-paynym">#</a></h3>
 <p>Можно отправить платеж напрямую в PayNym, который пересылает его непосредственно на частный адрес, известный только вам и получателю.</p>
 <p>Чтобы выполнить такой платеж, нажмите стрелку <strong>&ldquo;вниз&rdquo;</strong> справа от поля <strong>Pay To</strong> на вкладке <strong>Send</strong> и выберите <strong>PayNym&hellip;</strong></p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/15sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/15sp.png"></p>
 <p>Откроется окно, показывающее PayNym этого кошелька (при необходимости нажмите <strong>Retrieve PayNym</strong>).</p>
-<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/16sp.png" alt=""  />
-</p>
+<p><img loading="lazy" src="/img/buy-bitcoin/sparrow/16sp.png"></p>
 <p>Теперь вам нужно найти PayNym кошелька, на который вы отправляете платеж, в списке Контактов. Если PayNym ещё нет в вашем списке, введите его в поле <strong>Find Contact</strong> и нажмите Add Contact, когда он появится.</p>
 <p>Чтобы отправить на PayNym, нужно нажать кнопку <strong>Link Contact</strong>, которая появится после добавления контакта. Привязка контакта требует отправки уведомляющей транзакции на адрес, который отслеживается кошельком PayNym, на который вы отправляете деньги. Это будет стоить 546 сатоши плюс комиссия за майнинг.</p>
 <blockquote>
-<p><em>Примечание: Также можно отправить напрямую на платежный код, вставив его в поле Pay to. Отправка напрямую на PayNym в настоящее время не поддерживается для кошельков <strong>Taproot (P2TR)</strong>.</em></p></blockquote>
+<p><em>Примечание: Также можно отправить напрямую на платежный код, вставив его в поле Pay to. Отправка напрямую на PayNym в настоящее время не поддерживается для кошельков <strong>Taproot (P2TR)</strong>.</em></p>
+</blockquote>
 <p>После этого будет создан набор уникальных адресов для отправки и получения как в кошельке Sparrow, так и в кошельке PayNym, что позволяет отправлять на PayNym независимо и анонимно. Уведомляющая транзакция требуется только один раз, и если PayNym решит добавить вас в список контактов,  он уже будет связан с вами и сможет отправлять вам деньги тем же способом. Эта привязка сохраняется в блокчейне, и любые средства, отправленные на эти адреса, можно найти, используя только seed-фразу кошелька, если вам нужно восстановить кошелек из резервной копии. Средства, отправленные с помощью этой функции, будут отображаться в первом (основном) кошельке, если у вас настроено несколько аккаунтов.</p>
 <p>Нажмите <strong>Send To Contact</strong>, чтобы отправить напрямую на привязанный PayNym. Окно закроется и поле <strong>Pay to</strong> укажет, что вы отправляете на PayNym. Вы можете ввести Label и Amount как обычно.</p>
 <hr>
@@ -393,44 +509,240 @@
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer>
+  </footer><div class="ln-widget " id="ln-1796515978231970000" data-ln-address="rakein@coinos.io">
+  <div class="ln-header">
+    <span class="ln-title">Поддержать автора сатоши ⚡</span>
+    <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
+      ⚡ rakein@coinos.io
+    </button>
+  </div>
+
+  <div class="ln-presets">
+    <button type="button" class="ln-preset-btn" data-sats="100">100 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="1000">1000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="5000">5000 ⚡</button>
+    <button type="button" class="ln-preset-btn" data-sats="21000">21000 ⚡</button>
+  </div>
+
+  <div class="ln-form">
+    <input type="number" class="ln-input ln-amount" min="1" step="1" value="1000" placeholder="Сумма в сатоши" aria-label="Сумма в сатоши" />
+    <input type="text" class="ln-input ln-comment" maxlength="140" placeholder="Комментарий (необязательно)" aria-label="Комментарий" />
+    <button type="button" class="ln-pay-btn">Отправить ⚡</button>
+  </div>
+
+  <div class="ln-status" aria-live="polite"></div>
+
+  <div class="ln-invoice-box" hidden>
+    <div class="ln-qr"></div>
+    <div class="ln-invoice-actions">
+      <a class="ln-action-btn ln-open-wallet" href="#">Открыть в кошельке</a>
+      <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
+    </div>
+  </div>
+</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
+
+  function initLnWidget(root) {
+    const address = root.dataset.lnAddress.trim();
+    const amountInput = root.querySelector(".ln-amount");
+    const commentInput = root.querySelector(".ln-comment");
+    const payBtn = root.querySelector(".ln-pay-btn");
+    const statusEl = root.querySelector(".ln-status");
+    const invoiceBox = root.querySelector(".ln-invoice-box");
+    const qrEl = root.querySelector(".ln-qr");
+    const walletLink = root.querySelector(".ln-open-wallet");
+    const copyInvBtn = root.querySelector(".ln-copy-invoice");
+    const presetBtns = root.querySelectorAll(".ln-preset-btn");
+
+    let currentInvoice = "";
+
+    function setStatus(msg, isError) {
+      statusEl.textContent = msg;
+      statusEl.classList.toggle("ln-status--error", Boolean(isError));
+    }
+
+    function copyText(text, btn, originalText) {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = "Скопировано ✓";
+        setTimeout(() => (btn.textContent = originalText), 1800);
+      });
+    }
+
+    root.querySelectorAll("[data-copy]").forEach((btn) => {
+      const orig = btn.textContent;
+      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        presetBtns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        amountInput.value = btn.dataset.sats;
+      });
+    });
+
+    copyInvBtn.addEventListener("click", () => {
+      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
+    });
+
+    payBtn.addEventListener("click", async () => {
+      const sats = parseInt(amountInput.value, 10);
+      if (!sats || sats < 1) {
+        setStatus("Укажите сумму в сатоши (минимум 1).", true);
+        return;
+      }
+
+      const parts = address.split("@");
+      if (parts.length !== 2) {
+        setStatus("Некорректный Lightning Address.", true);
+        return;
+      }
+
+      const [user, domain] = parts;
+      const comment = commentInput.value.trim();
+      const amountMsat = sats * 1000;
+
+      payBtn.disabled = true;
+      setStatus("Запрашиваем инвойс…", false);
+      invoiceBox.hidden = true;
+
+      try {
+        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
+        if (!metaRes.ok) throw new Error("LNURL meta error");
+        const meta = await metaRes.json();
+        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
+
+        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
+          const minS = Math.ceil(meta.minSendable / 1000);
+          const maxS = Math.floor(meta.maxSendable / 1000);
+          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
+        }
+
+        const sep = meta.callback.includes("?") ? "&" : "?";
+        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
+        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
+          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
+        }
+
+        const invRes = await fetch(cbUrl);
+        if (!invRes.ok) throw new Error("Callback error");
+        const invData = await invRes.json();
+        if (invData.status === "ERROR" || !invData.pr) {
+          throw new Error(invData.reason || "Не удалось получить инвойс");
+        }
+
+        currentInvoice = invData.pr;
+        walletLink.href = `lightning:${currentInvoice}`;
+
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + currentInvoice.toUpperCase());
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        } else {
+          qrEl.innerHTML = "";
+        }
+
+        invoiceBox.hidden = false;
+        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
+
+        if (window.webln) {
+          try {
+            await window.webln.enable();
+            await window.webln.sendPayment(currentInvoice);
+            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
+          } catch (weblnErr) {
+            
+          }
+        }
+      } catch (err) {
+        
+        walletLink.href = `lightning:${address}`;
+        qrEl.innerHTML = "";
+        if (typeof window.qrcode === "function") {
+          const qr = window.qrcode(0, "M");
+          qr.addData("lightning:" + address);
+          qr.make();
+          qrEl.innerHTML = qr.createSvgTag(5, 2);
+        }
+        invoiceBox.hidden = false;
+        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
+      } finally {
+        payBtn.disabled = false;
+      }
+    });
+  }
+});
+</script>
 </article>
-    </main>
+        </main>
+    </div>
+
+    <div class="bitrakein-sidebar-backdrop" id="bitrakein-sidebar-backdrop"></div>
+    <button type="button" class="bitrakein-toc-fab" id="bitrakein-toc-open" aria-label="Открыть оглавление">
+        ☰ Оглавление
+    </button>
+
     
 <footer class="footer">
-    <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span>
+        <span>&copy; 2026 <a href="http://localhost:1313/">Bitrakein</a></span> · 
+
+    
+    
     <span>
         Powered by
-        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
 </footer>
-<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
-        <path d="M12 6H0l6-6z" />
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
     </svg>
 </a>
 
 <script>
-    let menu = document.getElementById('menu')
+    let menu = document.getElementById('menu');
     if (menu) {
-        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
         }
+        
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
             e.preventDefault();
             var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
             if (id === "top") {
                 history.replaceState(null, null, " ");
             } else {
@@ -441,30 +753,59 @@
 
 </script>
 <script>
-    var mybutton = document.getElementById("top-link");
-    window.onscroll = function () {
-        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
-            mybutton.style.visibility = "visible";
-            mybutton.style.opacity = "1";
-        } else {
-            mybutton.style.visibility = "hidden";
-            mybutton.style.opacity = "0";
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
         }
-    };
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
 
 </script>
 <script>
     document.getElementById("theme-toggle").addEventListener("click", () => {
-        if (document.body.className.includes("dark")) {
-            document.body.classList.remove('dark');
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
             localStorage.setItem("pref-theme", 'light');
         } else {
-            document.body.classList.add('dark');
+            html.dataset.theme = 'dark';
             localStorage.setItem("pref-theme", 'dark');
         }
     })
 
 </script>
+<script defer src="/script.js"></script>
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("bitrakein-sidebar");
+        const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
+        const openBtn = document.getElementById("bitrakein-toc-open");
+        const closeBtn = document.getElementById("bitrakein-toc-close");
+        if (!sidebar || !openBtn) return;
+
+        function setOpen(state) {
+            sidebar.classList.toggle("is-open", state);
+            if (backdrop) backdrop.classList.toggle("is-open", state);
+            document.body.classList.toggle("bitrakein-no-scroll", state);
+        }
+
+        openBtn.addEventListener("click", () => setOpen(true));
+        if (closeBtn) closeBtn.addEventListener("click", () => setOpen(false));
+        if (backdrop) backdrop.addEventListener("click", () => setOpen(false));
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") setOpen(false);
+        });
+    });
+    </script>
 </body>
 
 </html>

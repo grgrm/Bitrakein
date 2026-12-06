@@ -11,63 +11,66 @@ outputs:
 
 googleAnalytics: G-H7GKHB2WC9
 
-
 params:
   profileMode:
-    enabled: true 
+    enabled: true
     title: "<Bitrakein>"
     subtitle: "Цена не имеет значения, свобода бесценна."
     imageUrl: "img/4.png"
     imageTitle: "Деньги людей" # optional
     imageWidth: 337 # custom size
     imageHeight: 449 # custom size
-  socialIcons: # optional
-   # - name: x
-   #   url: "https://x.com/bitrakein"
-   # - name: nostr
-   #   url: "https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p"
-      
-  
-    
+
+  # socialIcons: # optional
+  #   - name: x
+  #     url: "https://x.com/bitrakein"
+  #   - name: nostr
+  #     url: "https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p"
+
   ShowBreadCrumbs: true
   ShowShareButtons: false
   ShowPostNavLinks: false
   ShowToc: true
   enableThemeToggle: true
   defaultTheme: auto
+  comments: true
 
+  lightning:
+    address: "rakein@coinos.io"
+    title: "Поддержать автора сатоши ⚡"
+    presets: [100, 1000, 5000, 21000]
+    onchain: "bc1q654gp2s7ce07la6l6mhgtmq9sk0zhu57mr7uux"
 
-
-
+  tocMenu:
+    - num: "01"
+      name: "Биткоин"
+      desc: "Основы, протокол, кошельки, Lightning и Liquid"
+      url: "/articles/"
+      section: "articles"
+      limit: 5
+    - num: "02"
+      name: "Экономика"
+      desc: "Деньги, австрийская школа, свобода и рынки"
+      url: "/economy/"
+      section: "economy"
+      limit: 4
+    - num: "03"
+      name: "Категории"
+      desc: "Полный указатель по темам и тегам"
+      url: "/categories/"
+    - num: "04"
+      name: "Новости 🗞"
+      desc: "События и важные обновления"
+      url: "/news/"
+    - num: "05"
+      name: "Поддержать ❤️"
+      desc: "Отправить сатоши через Lightning или On-chain"
+      url: "/donation/"
+    - num: "06"
+      name: "YouTube"
+      desc: "Видео, обзоры и разборы"
+      url: "https://www.youtube.com/@bitrakein"
+      external: true
 
 menu:
-  main:
-    - identifier: categories
-      name: Категории
-      url: /categories/
-      weight: 10
-    - identifier: search
-      name: 🔍
-      url: /search/
-      weight: 80
-    - identifier: articles
-      name: Биткоин
-      url: /articles/
-      weight: 20
-    - identifier: economy
-      name: Экономика
-      url: /economy/
-      weight: 40
-    - identifier: news
-      name: Новости🗞
-      url: /news/
-      weight: 50
-    - identifier: donation
-      name: ❤️
-      url: /donation/
-      weight: 60
-    - identifier: links
-      name: Youtube
-      url: "https://www.youtube.com/@bitrakein"
-      weight: 70
-
+  main: []
