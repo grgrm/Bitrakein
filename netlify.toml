@@ -1,2 +1,7 @@
 [build.environment]
   HUGO_VERSION = "0.158.0"
+  
+[[redirects]]
+  from = "/news/*"
+  to = "/weekly-mempool/:splat"
+  status = 301

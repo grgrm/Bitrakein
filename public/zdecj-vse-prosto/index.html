@@ -10,7 +10,7 @@
 <meta name="description" content="Власть убеждает тебя, что принадлежит тебе. На самом деле, это ты принадлежишь ей.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/zdecj-vse-prosto/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.22c1a44ccccc15b8d47c603b9176ee743446fcc6457dff36c6494b3222a33469.css" integrity="sha256-IsGkTMzMFbjUfGA7kXbudDRG/MZFff82xklLMiKjNGk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.413b4a4af89498ee2798a46307a03c0deba0f31a7546151d75ed131cfd540f49.css" integrity="sha256-QTtKSviUmO4nmKRjB6A8Deug8xp1RhUdde0THP1UD0k=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -105,6 +105,12 @@
             <div class="price-container price-right" data-currency="USD">
                 <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
             </div>
+            <a href="https://mempool.space" target="_blank" rel="noopener noreferrer" class="header-net-stats" id="header-net-stats" title="Данные сети Bitcoin (mempool.space)">
+                <span class="header-net-dot" aria-hidden="true"></span>
+                <span>Блок #<span id="btc-block">…</span></span>
+                <span>·</span>
+                <span><span id="btc-fee">…</span> сат/vB</span>
+            </a>
         </div>
     </div>
 
@@ -244,14 +250,14 @@
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
-      <a href="/news/" class="bitrakein-toc-chapter-link">
+      <a href="/weekly-mempool/" class="bitrakein-toc-chapter-link">
         <span class="bitrakein-toc-num">04</span>
         <span class="bitrakein-toc-body">
           <span class="bitrakein-toc-title-row">
-            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-title">Новостной дайджест</span>
             <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
           </span>
-          <span class="bitrakein-toc-desc">События и важные обновления</span>
+          <span class="bitrakein-toc-desc">События и важные обновления в одном блоке</span>
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
@@ -295,65 +301,30 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script></aside>
 
-        <main class="main">
-
-<article class="post-single">
-  <header class="post-header">
-    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+        <main class="main"><article class="post-single">
+    <header class="post-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-            <a href="/news/">Лента новостей</a>
+            <a href="/weekly-mempool/">Лента новостей</a>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
         <polyline points="9 18 15 12 9 6"></polyline>
     </svg>
-</nav>
-    <h1 class="post-title entry-hint-parent">
-      Здесь все просто
-    </h1>
-    <div class="post-description">
-      Власть убеждает тебя, что принадлежит тебе. На самом деле, это ты принадлежишь ей.
-    </div>
-    <div class="post-meta">
-
-
-
-</div>
-  </header> 
-<figure class="entry-cover">
-        <img loading="eager" src="http://localhost:1313/img/news/zdecj-vse-prosto/1kyar.jpg" alt="">
-        
-</figure><details class="toc" >
-    <summary accesskey="c" title="(Alt + C)">
-        <span class="title">Table of Contents</span>
-    </summary>
-
-    <div class="inner"><ul>
-            <li>
-                <a href="#%d0%b8%d0%bd%d1%82%d1%80%d0%be" aria-label="Интро">Интро</a></li>
-            <li>
-                <a href="#%d0%bf%d0%be%d0%bb%d0%b8%d1%82%d0%b8%d0%ba%d0%b8" aria-label="Политики">Политики</a></li>
-            <li>
-                <a href="#%d0%b8%d0%bb%d0%be%d0%bd-%d0%b8-%d0%bb%d0%b5%d1%82%d0%be-%d0%b8%d1%81%d1%82%d0%be%d1%80%d0%b8%d1%8f-doge" aria-label="Илон и Лето: история DOGE">Илон и Лето: история DOGE</a></li>
-            <li>
-                <a href="#%d0%b7%d0%b0%d0%ba%d0%be%d0%bd%d0%be%d0%b4%d0%b0%d1%82%d0%b5%d0%bb%d1%8c%d1%81%d1%82%d0%b2%d0%be" aria-label="Законодательство">Законодательство</a></li>
-            <li>
-                <a href="#%d0%b8%d1%81%d0%bf%d0%be%d0%bb%d0%bd%d0%b8%d1%82%d0%b5%d0%bb%d1%8c%d0%bd%d1%8b%d0%b5-%d0%b4%d0%b5%d0%b9%d1%81%d1%82%d0%b2%d0%b8%d1%8f" aria-label="Исполнительные действия">Исполнительные действия</a></li>
-            <li>
-                <a href="#%d0%b7%d0%b4%d0%b5%d1%81%d1%8c-%d0%b2%d1%81%d0%b5-%d0%bf%d1%80%d0%be%d1%81%d1%82%d0%be" aria-label="Здесь все просто">Здесь все просто</a>
-            </li>
-        </ul>
-    </div>
-</details>
-
-  <div class="post-content md-content"><p><em>26 ноября 2024 г.</em></p>
+</nav><h1 class="post-title">Здесь все просто</h1>
+      <div class="post-meta">
+        <span>01.01.0001</span>
+        &nbsp;·&nbsp;
+        <a href="/weekly-mempool/" class="news-back-link">← К недельному дайджесту</a>
+      </div>
+    </header>
+    <div class="post-content"><p><em>26 ноября 2024 г.</em></p>
 <hr>
 <p><em><a href="https://graymirror.substack.com/p/its-easy-from-here">Статья</a> Кертиса Ярвина, также известного под псевдонимом Мэнциус Молдбаг, переведена <a href="https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></em></p>
 <hr>
-<h3 id="интро"><!-- raw HTML omitted -->Интро<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#интро">#</a></h3>
+<h3 id="интро"><!-- raw HTML omitted -->Интро<!-- raw HTML omitted --></h3>
 <p>Просто. Слишком просто. Признавать это больно — потому что этого не случится. Этого не случится. Но всё же, это было бы слишком просто. И всё же, не случится.</p>
 <p>История полна такой боли. Ты думаешь, что хорошие парни всегда побеждают? Хорошие парни, если они вообще существуют (а это всегда спорный вопрос), всегда проигрывают. Но они никогда не проигрывают полностью. Это убеждает одних историков в существовании Бога, других — в его отсутствии. События всегда разные. Но всегда происходит одно и то же.</p>
 <p>Но почему этого не случится? Почему не в этот раз?</p>
@@ -383,7 +354,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Если бы наш «гражданин» понял, что не только нет разницы, но и не может быть разницы — он бы победил мгновенно. Если он осознает это завтра утром, к четырём часам дня Хуфу уже будет в Uber, пытаясь успеть на рейс в Дубай, пока его паспорт ещё работает. Режим всегда меньше народа и не может ему противостоять — как всадник и лошадь. (На самом деле, любая лошадь в любой момент может тебя убить.)</p>
 <p>Как? О, не знаю. Посмотрим.</p>
 <hr>
-<h3 id="политики"><!-- raw HTML omitted -->Политики<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#политики">#</a></h3>
+<h3 id="политики"><!-- raw HTML omitted -->Политики<!-- raw HTML omitted --></h3>
 <p>Но этот трюк работает не только на зрителей. Он действует и на самих игроков.</p>
 <p>Например, будучи избранным политиком в Вашингтоне, вы постоянно ощущаете свою значимость. Существует тысяча мелких ритуалов, призванных напоминать вам на глубоком, почти физиологическом уровне, что вы важны. Люди фотографируются с вами и т.д., и т.д. Вы знаете, что вы не Хуфу, но все же немного ощущаете себя Хуфу.</p>
 <p>Однако на рациональном уровне вы также понимаете, что Вашингтон функционировал бы так же хорошо, если не лучше, вообще без политиков. Последние дни администрации Байдена показывают, что Вашингтону вообще не нужен президент. А сам президент — это всего лишь малая часть Белого дома. Вашингтону нужен Белый дом, но только для разрешения межведомственных конфликтов. Но он всегда мог бы просто подкидывать монетку.</p>
@@ -401,7 +372,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </blockquote>
 <p>Таким образом, Конгресс — это своего рода волнолом против демократии. За этим барьером находится — истинный суверенитет, который по своей сути является постоянным. Если у Вашингтона и есть центр, то этот центр — Капитолийский холм. Капитолийский холм — это матадор. Белый дом — это плащ. Извините, избиратели.</p>
 <hr>
-<h3 id="илон-и-лето-история-doge"><!-- raw HTML omitted -->Илон и Лето: история DOGE<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#илон-и-лето-история-doge">#</a></h3>
+<h3 id="илон-и-лето-история-doge"><!-- raw HTML omitted -->Илон и Лето: история DOGE<!-- raw HTML omitted --></h3>
 <p>Илон Маск пронзил плащ. За ним стоит вся мощь Трампа. Что он получает взамен? Его назначают в комиссию высшего уровня. В комитет FACA:</p>
 <blockquote>
 <p><strong>Закон о федеральных консультативных комитетах (Federal Advisory Committee Act, FACA) определяет консультативный комитет как «любой комитет, совет, комиссию, советник, конференцию, панель, рабочую группу или другую подобную группу», которая предоставляет «советы или рекомендации» президенту США, и исключает органы, которые также выполняют оперативные функции.</strong></p>
@@ -412,14 +383,14 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Что именно будет предложено? Будут предложены определенные действия. Эти действия могут принимать две формы: исполнительные действия и законодательные действия.</p>
 <p>(Я думаю, что комиссия такого рода могла бы пойти по-настоящему радикальному пути и предложить <strong>судебные действия</strong> — новые трактовки закона, которые позволили бы отправить либов в кристаллы. Но пока неясно, готова ли Америка к такому уровню политической науки в стиле нью-эйдж.)</p>
 <hr>
-<h3 id="законодательство"><!-- raw HTML omitted -->Законодательство<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#законодательство">#</a></h3>
+<h3 id="законодательство"><!-- raw HTML omitted -->Законодательство<!-- raw HTML omitted --></h3>
 <p>Законодательство — это единственный способ добиться чего-то по-настоящему серьёзного в Вашингтоне. Иногда оно даже может <strong>заставить</strong> агентство сделать то, чего ему делать не хочется. По крайней мере, ему придётся сделать вид, что оно подчиняется. Возможно, небыстро, недёшево и неэффективно, но всё же что-то сделает.</p>
 <p>Кроме того, у законодательства практически неограниченный потенциал. Конгресс с лёгкостью мог бы, например, упразднить Министерство образования. Или Министерство иностранных дел. Но не сделает этого — не потому, что Америка без них не справится (хотя, возможно, и так), а потому, что никто из конгрессменов, их помощников, лоббистов или активистов не заинтересован в таких решениях.</p>
 <p>Так что, возможно, DOGE предложит какие-то законодательные инициативы. Конгресс прочтёт их доклад и скажет: &ldquo;Господи, да мы же можем сэкономить деньги налогоплательщиков! Как мы сами до этого не додумались?&rdquo; Лол.</p>
 <p>В этом DOGE идеально повторяет судьбу Комиссии Грейса, созданной ещё 40 лет назад. Именно эта комиссия придумала фразу «осушить болото». Она потратила <strong>75 миллионов долларов</strong> на создание <strong>47-томного</strong> отчёта и выявила <strong>424 миллиарда долларов</strong> потенциальной экономии. В итоге <strong>из всех её рекомендаций приняли двенадцать</strong>, что позволило сэкономить <strong>от двух до пяти миллиардов</strong>. Вроде бы, <strong>неплохая отдача от 75-миллионного доклада</strong>. Посмотрим, смогут ли Илон и Вивек повторить этот успех.</p>
 <p>Конечно, смеяться несправедливо. Ребята из DOGE все прекрасно понимают и уже объявили, что DOGE сосредоточится <strong>на исполнительных действиях</strong>.</p>
 <hr>
-<h3 id="исполнительные-действия"><!-- raw HTML omitted -->Исполнительные действия<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#исполнительные-действия">#</a></h3>
+<h3 id="исполнительные-действия"><!-- raw HTML omitted -->Исполнительные действия<!-- raw HTML omitted --></h3>
 <p>Исполнительные действия — это указы президента (EO). Они обладают <strong>юридической силой твита</strong>. За нарушение твита нельзя попасть в тюрьму, даже если его написал сам президент. То же самое с EO.</p>
 <p>В реальности указы работают, если требуют от агентства сделать то, что оно само хочет. Более того, такие указы обычно пишут сами агентства. Они точно их одобряют. Это не какие-то ночные каракули Илона Маска в три утра на салфетке из Denny’s — хотя, возможно, так было бы лучше. Если вы знаете, как устроен Вашингтон, можно ли чего-то добиться через указ? Конечно. Но смотря чего.</p>
 <p>Теперь, чтобы усилить аргументы в пользу этого плана, стоит отметить два действительно новых и значимых подхода, которые я увидел в материалах DOGE.</p>
@@ -511,7 +482,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Какой у вас будет следующий шаг?</p>
 <p>Если вы не знаете — значит, вы даже не готовы победить.</p>
 <hr>
-<h3 id="здесь-все-просто"><!-- raw HTML omitted -->Здесь все просто<!-- raw HTML omitted --><a hidden class="anchor" aria-hidden="true" href="#здесь-все-просто">#</a></h3>
+<h3 id="здесь-все-просто"><!-- raw HTML omitted -->Здесь все просто<!-- raw HTML omitted --></h3>
 <p>Решение очевидно: захватить Конгресс. Законными методами, конечно. Сделать так, чтобы выборы имели значение.</p>
 <p>Конгресс — весьма привлекательная цель. Во-первых, он действительно управляет страной. У него есть вся та власть, которую люди ошибочно приписывают президенту. Сенат даже может обойти Верховный суд, просто расширив его состав.</p>
 <p>Использует он эту власть в основном для того, чтобы расплывчато делегировать её ведомствам, смешивая общий курс с микроменеджментом — в этом кривом, мутном и не всегда приятном узле денег и влияния, из которого Конгресс и ткёт свои &ldquo;законы&rdquo;. Конгресс — это волнорез Америки, защищающий её от демократии.</p>
@@ -538,14 +509,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Я предлагаю гигантскую платиновую монету размером с пиццу Papa John’s. На одной стороне Трамп, на другой Starship. Президент считает её ценность триллионом долларов. Кто скажет, что он не прав?</p>
 <p>Если Трамп провернёт это, Конгресс ему особо не нужен. Если не провернёт — как можно создать максимальное давление на Капитолий? Конгресс — мощный волнорез, но если волна его прорвёт, мир уже не будет прежним.</p>
 <p>Да. Всё просто. Хотя&hellip; скорее всего, ничего не произойдёт. Лол.</p>
-
-
-  </div>
-
-  <footer class="post-footer">
-    <ul class="post-tags">
-    </ul>
-  </footer><div class="ln-widget " id="ln-1796583834725070000" data-ln-address="rakein@coinos.io">
+</div>
+    <footer class="post-footer"><div class="ln-widget " id="ln-1796595990504062000" data-ln-address="rakein@coinos.io">
   <div class="ln-header">
     <span class="ln-title">Поддержать автора сатоши ⚡</span>
     <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
@@ -712,8 +677,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
-</script>
-</article>
+</script></footer>
+  </article>
         </main>
     </div>
 
@@ -819,8 +784,80 @@ document.addEventListener("DOMContentLoaded", function () {
     })
 
 </script>
-<script defer src="/script.js"></script>
+<script>
+    (function () {
+        var footer = document.querySelector("footer.footer");
+        if (footer && footer.firstElementChild) {
+            footer.innerHTML = footer.firstElementChild.outerHTML;
+        }
+    })();
+    </script>
+
+    <script defer src="/script.js"></script>
     <script>
+    (function () {
+        var blockEl = document.getElementById("btc-block");
+        var feeEl = document.getElementById("btc-fee");
+        var linkEl = document.getElementById("header-net-stats");
+        if (!blockEl || !feeEl) return;
+
+        var CACHE_KEY = "bitrakein_mempool_v1";
+        var CACHE_TTL = 60000;
+
+        function renderStats(data) {
+            if (data.height) {
+                blockEl.textContent = Number(data.height).toLocaleString("ru-RU");
+            }
+            if (data.fastestFee !== undefined && data.fastestFee !== null) {
+                feeEl.textContent = data.fastestFee;
+            }
+            if (linkEl && data.halfHourFee !== undefined) {
+                linkEl.title = "mempool.space · Следующий блок: " + data.fastestFee + " сат/vB · ~30 мин: " + data.halfHourFee + " сат/vB";
+            }
+        }
+
+        function loadMempool() {
+            Promise.allSettled([
+                fetch("https://mempool.space/api/blocks/tip/height").then(function (r) {
+                    if (!r.ok) throw new Error("height");
+                    return r.text();
+                }),
+                fetch("https://mempool.space/api/v1/fees/recommended").then(function (r) {
+                    if (!r.ok) throw new Error("fees");
+                    return r.json();
+                })
+            ]).then(function (results) {
+                var data = { ts: Date.now() };
+                if (results[0].status === "fulfilled") {
+                    var h = parseInt(results[0].value, 10);
+                    if (!isNaN(h)) data.height = h;
+                }
+                if (results[1].status === "fulfilled" && results[1].value) {
+                    data.fastestFee = results[1].value.fastestFee;
+                    data.halfHourFee = results[1].value.halfHourFee;
+                }
+                if (data.height || data.fastestFee !== undefined) {
+                    renderStats(data);
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
+                    } catch (e) {}
+                }
+            });
+        }
+
+        var fresh = false;
+        try {
+            var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+            if (cached && cached.ts) {
+                renderStats(cached);
+                fresh = (Date.now() - cached.ts) < CACHE_TTL;
+            }
+        } catch (e) {}
+
+        if (!fresh) loadMempool();
+        setInterval(loadMempool, CACHE_TTL);
+    })();
+
     document.addEventListener("DOMContentLoaded", function () {
         const sidebar = document.getElementById("bitrakein-sidebar");
         const backdrop = document.getElementById("bitrakein-sidebar-backdrop");

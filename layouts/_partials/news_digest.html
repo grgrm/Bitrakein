@@ -1,0 +1,148 @@
+{{- $current := .current -}}
+{{- $digests := .digests -}}
+{{- $legacy := .legacy -}}
+{{- $total := len $digests -}}
+
+{{- $curIdx := 0 -}}
+{{- range $i, $d := $digests -}}
+  {{- if eq $d.RelPermalink $current.RelPermalink -}}
+    {{- $curIdx = $i -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $issueNum := sub $total $curIdx -}}
+{{- $hasPrev := lt (add $curIdx 1) $total -}}
+{{- $hasNext := gt $curIdx 0 -}}
+
+{{- $prevPage := cond $hasPrev (index $digests (add $curIdx 1)) nil -}}
+{{- $prevLabel := "" -}}
+{{- if $hasPrev -}}
+  {{- $prevLabel = $prevPage.Params.week -}}
+  {{- if not $prevLabel -}}
+    {{- if strings.Contains $prevPage.Title ":" -}}
+      {{- $parts := split $prevPage.Title ":" -}}
+      {{- $prevLabel = trim (delimit (after 1 $parts) ":") " " -}}
+    {{- else -}}
+      {{- $prevLabel = $prevPage.Title -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $nextIdx := sub $curIdx 1 -}}
+{{- $nextUrl := "" -}}
+{{- $nextLabel := "" -}}
+{{- if $hasNext -}}
+  {{- $nextPage := index $digests $nextIdx -}}
+  {{- $nextUrl = cond (eq $nextIdx 0) ("weekly-mempool/" | relURL) $nextPage.RelPermalink -}}
+  {{- $nextLabel = $nextPage.Params.week -}}
+  {{- if not $nextLabel -}}
+    {{- if strings.Contains $nextPage.Title ":" -}}
+      {{- $parts := split $nextPage.Title ":" -}}
+      {{- $nextLabel = trim (delimit (after 1 $parts) ":") " " -}}
+    {{- else -}}
+      {{- $nextLabel = $nextPage.Title -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+<article class="news-digest">
+  <header class="page-header news-digest-header">
+    <div class="breadcrumbs">
+      <a href="{{ "" | relURL }}">Home</a>&nbsp;»&nbsp;<a href="{{ "weekly-mempool/" | relURL }}">Новостной дайджест</a>
+    </div>
+    <h1>{{ $current.Title }}</h1>
+    <div class="news-digest-meta">
+      <span>Выпуск № {{ $issueNum }}</span>
+      <span>·</span>
+      <span>{{ $current.ReadingTime }} мин чтения</span>
+    </div>
+  </header>
+
+  <div class="post-content news-digest-body">
+    {{- $current.Content -}}
+  </div>
+
+  <nav class="news-week-nav" aria-label="Навигация по неделям">
+    <div class="news-week-slot news-week-slot--prev">
+      {{- if $hasPrev }}
+      <a href="{{ $prevPage.RelPermalink }}" class="news-week-btn">← {{ $prevLabel }}</a>
+      {{- end }}
+    </div>
+
+    <div class="news-calendar" id="news-calendar">
+      <button type="button" class="news-calendar-btn" id="news-calendar-btn" aria-expanded="false" aria-controls="news-calendar-menu">
+        🗓 Календарь <span class="news-calendar-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="news-calendar-menu" id="news-calendar-menu" hidden>
+        {{- range $i, $d := $digests }}
+        {{- $optUrl := cond (eq $i 0) ("weekly-mempool/" | relURL) $d.RelPermalink -}}
+        {{- $optLabel := $d.Params.week -}}
+        {{- if not $optLabel -}}
+          {{- if strings.Contains $d.Title ":" -}}
+            {{- $parts := split $d.Title ":" -}}
+            {{- $optLabel = trim (delimit (after 1 $parts) ":") " " -}}
+          {{- else -}}
+            {{- $optLabel = $d.Title -}}
+          {{- end -}}
+        {{- end -}}
+        <a href="{{ $optUrl }}" class="news-calendar-item{{ if eq $d.RelPermalink $current.RelPermalink }} is-current{{ end }}">
+          <span class="news-calendar-issue">#{{ sub $total $i }}</span>
+          <span class="news-calendar-date">{{ $optLabel }}</span>
+        </a>
+        {{- end }}
+      </div>
+    </div>
+
+    <div class="news-week-slot news-week-slot--next">
+      {{- if $hasNext }}
+      <a href="{{ $nextUrl }}" class="news-week-btn">{{ $nextLabel }} →</a>
+      {{- end }}
+    </div>
+  </nav>
+
+  {{- if gt (len $legacy) 0 }}
+  <details class="news-legacy-archive">
+    <summary>Архив прошлых новостей ({{ len $legacy }})</summary>
+    <ul class="news-legacy-list">
+      {{- range $legacy }}
+      <li>
+        <span class="news-legacy-date">{{ .Date.Format "02.01.2006" }}</span>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{- end }}
+    </ul>
+  </details>
+  {{- end }}
+
+  <footer class="post-footer">
+    {{- partial "comments.html" $current -}}
+  </footer>
+</article>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const wrap = document.getElementById("news-calendar");
+  const btn = document.getElementById("news-calendar-btn");
+  const menu = document.getElementById("news-calendar-menu");
+  if (!wrap || !btn || !menu) return;
+
+  function setOpen(open) {
+    menu.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    wrap.classList.toggle("is-open", open);
+  }
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setOpen(menu.hidden);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!wrap.contains(e.target)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+});
+</script>

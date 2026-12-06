@@ -1,0 +1,31 @@
+{{- define "main" }}
+{{- $allNews := where site.RegularPages "Section" "weekly-mempool" -}}
+{{- $digests := (where $allNews "Params.digest" true).ByDate.Reverse -}}
+{{- $legacy := (where $allNews "Params.digest" "ne" true).ByDate.Reverse -}}
+
+{{- if gt (len $digests) 0 -}}
+  {{- $current := index $digests 0 -}}
+  {{- partial "news_digest.html" (dict "current" $current "digests" $digests "legacy" $legacy "isSection" true) -}}
+{{- else -}}
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . -}}
+    <h1>{{ .Title }}</h1>
+  </header>
+  {{- range $allNews.ByDate.Reverse }}
+  <article class="post-entry">
+    <header class="entry-header">
+      <h2>{{ .Title }}</h2>
+    </header>
+    {{- if (ne (.Param "hideSummary") true) }}
+    <div class="entry-content">
+      <p>{{ .Summary | plainify | htmlUnescape }}</p>
+    </div>
+    {{- end }}
+    <footer class="entry-footer">
+      <span>{{ .Date.Format "02.01.2006" }}</span>
+    </footer>
+    <a class="entry-link" aria-label="post link to {{ .Title | plainify }}" href="{{ .Permalink }}"></a>
+  </article>
+  {{- end }}
+{{- end -}}
+{{- end }}

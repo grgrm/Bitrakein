@@ -13,7 +13,7 @@
 Книга Брайана Чиана «Экономический либерализм и развивающееся государство» — своевременный и интеллектуально смелый труд, который с ясностью, строгостью и ревизионистским подходом вносит вклад в давнюю дискуссию о «восточноазиатском экономическом чуде». Вместо того чтобы становиться на сторону либо неолиберальных восхвалений рыночной свободы, либо этатистских од хвалебного планирования, Чиан предлагает более вдумчивое прочтение исторических и институциональных различий между Гонконгом и Сингапуром. Его вывод ошеломляет: колониальное наследие Гонконга, сравнительно свободное от вмешательства, способствовало формированию более продуктивного, новаторского и предпринимательского общества, чем сингапурская модель развивающего государства.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/ekonomicheskij-uspeh-singapura-i-gonkonga/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.22c1a44ccccc15b8d47c603b9176ee743446fcc6457dff36c6494b3222a33469.css" integrity="sha256-IsGkTMzMFbjUfGA7kXbudDRG/MZFff82xklLMiKjNGk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.413b4a4af89498ee2798a46307a03c0deba0f31a7546151d75ed131cfd540f49.css" integrity="sha256-QTtKSviUmO4nmKRjB6A8Deug8xp1RhUdde0THP1UD0k=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -108,6 +108,12 @@
             <div class="price-container price-right" data-currency="USD">
                 <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
             </div>
+            <a href="https://mempool.space" target="_blank" rel="noopener noreferrer" class="header-net-stats" id="header-net-stats" title="Данные сети Bitcoin (mempool.space)">
+                <span class="header-net-dot" aria-hidden="true"></span>
+                <span>Блок #<span id="btc-block">…</span></span>
+                <span>·</span>
+                <span><span id="btc-fee">…</span> сат/vB</span>
+            </a>
         </div>
     </div>
 
@@ -247,14 +253,14 @@
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
-      <a href="/news/" class="bitrakein-toc-chapter-link">
+      <a href="/weekly-mempool/" class="bitrakein-toc-chapter-link">
         <span class="bitrakein-toc-num">04</span>
         <span class="bitrakein-toc-body">
           <span class="bitrakein-toc-title-row">
-            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-title">Новостной дайджест</span>
             <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
           </span>
-          <span class="bitrakein-toc-desc">События и важные обновления</span>
+          <span class="bitrakein-toc-desc">События и важные обновления в одном блоке</span>
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
@@ -364,7 +370,7 @@ document.addEventListener("DOMContentLoaded", function () {
   <footer class="post-footer">
     <ul class="post-tags">
     </ul>
-  </footer><div class="ln-widget " id="ln-1796583834722361000" data-ln-address="rakein@coinos.io">
+  </footer><div class="ln-widget " id="ln-1796595632570599000" data-ln-address="rakein@coinos.io">
   <div class="ln-header">
     <span class="ln-title">Поддержать автора сатоши ⚡</span>
     <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
@@ -638,8 +644,80 @@ document.addEventListener("DOMContentLoaded", function () {
     })
 
 </script>
-<script defer src="/script.js"></script>
+<script>
+    (function () {
+        var footer = document.querySelector("footer.footer");
+        if (footer && footer.firstElementChild) {
+            footer.innerHTML = footer.firstElementChild.outerHTML;
+        }
+    })();
+    </script>
+
+    <script defer src="/script.js"></script>
     <script>
+    (function () {
+        var blockEl = document.getElementById("btc-block");
+        var feeEl = document.getElementById("btc-fee");
+        var linkEl = document.getElementById("header-net-stats");
+        if (!blockEl || !feeEl) return;
+
+        var CACHE_KEY = "bitrakein_mempool_v1";
+        var CACHE_TTL = 60000;
+
+        function renderStats(data) {
+            if (data.height) {
+                blockEl.textContent = Number(data.height).toLocaleString("ru-RU");
+            }
+            if (data.fastestFee !== undefined && data.fastestFee !== null) {
+                feeEl.textContent = data.fastestFee;
+            }
+            if (linkEl && data.halfHourFee !== undefined) {
+                linkEl.title = "mempool.space · Следующий блок: " + data.fastestFee + " сат/vB · ~30 мин: " + data.halfHourFee + " сат/vB";
+            }
+        }
+
+        function loadMempool() {
+            Promise.allSettled([
+                fetch("https://mempool.space/api/blocks/tip/height").then(function (r) {
+                    if (!r.ok) throw new Error("height");
+                    return r.text();
+                }),
+                fetch("https://mempool.space/api/v1/fees/recommended").then(function (r) {
+                    if (!r.ok) throw new Error("fees");
+                    return r.json();
+                })
+            ]).then(function (results) {
+                var data = { ts: Date.now() };
+                if (results[0].status === "fulfilled") {
+                    var h = parseInt(results[0].value, 10);
+                    if (!isNaN(h)) data.height = h;
+                }
+                if (results[1].status === "fulfilled" && results[1].value) {
+                    data.fastestFee = results[1].value.fastestFee;
+                    data.halfHourFee = results[1].value.halfHourFee;
+                }
+                if (data.height || data.fastestFee !== undefined) {
+                    renderStats(data);
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
+                    } catch (e) {}
+                }
+            });
+        }
+
+        var fresh = false;
+        try {
+            var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+            if (cached && cached.ts) {
+                renderStats(cached);
+                fresh = (Date.now() - cached.ts) < CACHE_TTL;
+            }
+        } catch (e) {}
+
+        if (!fresh) loadMempool();
+        setInterval(loadMempool, CACHE_TTL);
+    })();
+
     document.addEventListener("DOMContentLoaded", function () {
         const sidebar = document.getElementById("bitrakein-sidebar");
         const backdrop = document.getElementById("bitrakein-sidebar-backdrop");

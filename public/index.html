@@ -10,7 +10,7 @@
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.143ea8252cdb7e19b3eef104492466c62673e4b0ff334d326954c712a270cb4c.css" integrity="sha256-FD6oJSzbfhmz7vEESSRmxiZz5LD/M00yaVTHEqJwy0w=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.413b4a4af89498ee2798a46307a03c0deba0f31a7546151d75ed131cfd540f49.css" integrity="sha256-QTtKSviUmO4nmKRjB6A8Deug8xp1RhUdde0THP1UD0k=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -108,6 +108,12 @@
             <div class="price-container price-right" data-currency="USD">
                 <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
             </div>
+            <a href="https://mempool.space" target="_blank" rel="noopener noreferrer" class="header-net-stats" id="header-net-stats" title="Данные сети Bitcoin (mempool.space)">
+                <span class="header-net-dot" aria-hidden="true"></span>
+                <span>Блок #<span id="btc-block">…</span></span>
+                <span>·</span>
+                <span><span id="btc-fee">…</span> сат/vB</span>
+            </a>
         </div>
     </div>
 
@@ -247,14 +253,14 @@
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
-      <a href="/news/" class="bitrakein-toc-chapter-link">
+      <a href="/weekly-mempool/" class="bitrakein-toc-chapter-link">
         <span class="bitrakein-toc-num">04</span>
         <span class="bitrakein-toc-body">
           <span class="bitrakein-toc-title-row">
-            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-title">Новостной дайджест</span>
             <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
           </span>
-          <span class="bitrakein-toc-desc">События и важные обновления</span>
+          <span class="bitrakein-toc-desc">События и важные обновления в одном блоке</span>
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
@@ -300,10 +306,65 @@ document.addEventListener("DOMContentLoaded", function () {
 
         <main class="main"><div class="profile">
   <div class="profile_inner">
+    <div class="bitrakein-hero-art" role="img" aria-label="Bitrakein — Деньги людей">
+      <svg viewBox="0 0 440 245" xmlns="http://www.w3.org/2000/svg" class="bitrakein-mountains-svg">
+        <defs>
+          <radialGradient id="btc-sun-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#f7931a" stop-opacity="0.28" />
+            <stop offset="60%" stop-color="#f7931a" stop-opacity="0.07" />
+            <stop offset="100%" stop-color="#f7931a" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        
+        <g class="btc-sun-group">
+          <circle cx="214" cy="40" r="34" fill="url(#btc-sun-glow)" class="btc-sun-halo" />
+          <g transform="translate(214, 40) rotate(13)">
+            <circle cx="0" cy="0" r="13.5" fill="#f7931a" />
+            <g fill="none" stroke="#18191b" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M -2.0 -8.3 V -5.7 M 1.0 -8.3 V -5.7 M -2.0 5.7 V 8.3 M 1.0 5.7 V 8.3" stroke-width="1.5" />
+              <path d="M -3.8 -5.6 V 5.6 M -5.0 -5.6 H 1.1 C 3.4 -5.6 4.7 -4.4 4.7 -2.8 C 4.7 -1.2 3.3 -0.1 1.0 -0.1 H -3.8 M -3.8 -0.1 H 1.6 C 4.1 -0.1 5.5 1.2 5.5 2.9 C 5.5 4.6 3.9 5.6 1.3 5.6 H -5.0" stroke-width="1.85" />
+            </g>
+          </g>
+        </g>
+
+        
+        <g fill="none" stroke="var(--primary)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+          
+          <path d="M 20 198 L 34 185 L 54 169 L 80 152 L 104 132 L 126 148" />
+          <path d="M 104 132 L 98 146 L 105 152 L 101 161 L 93 173" />
+          <path d="M 34 185 L 46 180 L 69 172 L 65 184 L 82 172 L 91 164 L 101 161" />
+
+          
+          <path d="M 54 212 L 82 192 L 112 169 L 126 148 L 134 139 L 154 121 L 172 129" />
+          <path d="M 154 121 L 145 138 L 136 149 L 134 156 L 137 161 L 135 170 L 115 184 L 96 196 L 68 211" />
+          <path d="M 78 217 L 108 204 L 124 187 L 148 161 L 151 157" />
+
+          
+          <path d="M 148 161 L 155 151 L 172 129 L 177 124 L 184 114 L 214 82 L 245 112 L 262 125 L 272 138 L 286 158 L 294 168" />
+          <path d="M 214 82 L 208 96 L 215 108 L 204 124 L 212 135 L 205 156" />
+          <path d="M 151 157 L 168 144 L 164 160 L 177 148 L 177 168 L 192 156 L 205 156" />
+          <path d="M 212 135 L 230 146 L 244 158 L 243 145 L 260 162 L 254 134 L 245 112" />
+          <path d="M 205 156 L 217 167 L 216 178 L 208 188 L 196 198 L 180 210 L 154 224 L 174 216 L 198 208 L 213 198 L 219 189 L 216 178" />
+
+          
+          <path d="M 273 139 L 284 130 L 307 148" />
+          <path d="M 284 130 L 288 141 L 284 150" />
+
+          
+          <path d="M 288 156 L 326 130 L 355 156 L 374 170 L 400 192 L 420 208" />
+          <path d="M 326 130 L 323 141 L 334 150 L 324 162 L 336 176 L 335 188" />
+          <path d="M 336 176 L 348 187 L 350 180 L 366 186 L 382 196 L 369 178 L 395 189" />
+
+          
+          <path d="M 235 216 L 251 198 L 257 184 L 254 169 L 266 192 L 276 180 L 299 161 L 326 180 L 348 201 L 376 222" />
+          <path d="M 235 216 L 284 210 L 283 194 L 290 190 L 298 179 L 293 170 L 299 161" />
+          <path d="M 290 190 L 318 201 L 317 193 L 326 198 L 325 194 L 348 201" />
+        </g>
+      </svg>
+    </div>
+
     
-      
-        <img draggable="false" src="/img/4.png" alt="Деньги людей" title="Деньги людей" height="449" width="337" />
-      
       <h1><!-- raw HTML omitted -->
 </h1>
       <span>Цена не имеет значения, свобода бесценна.</span>
@@ -323,6 +384,10 @@ document.addEventListener("DOMContentLoaded", function () {
   align-items: center;
   width: 100%;
   max-width: none;
+}
+
+.bitrakein-hero-art {
+  max-width: 440px;
 }
 </style>
         </main>
@@ -441,6 +506,69 @@ document.addEventListener("DOMContentLoaded", function () {
 
     <script defer src="/script.js"></script>
     <script>
+    (function () {
+        var blockEl = document.getElementById("btc-block");
+        var feeEl = document.getElementById("btc-fee");
+        var linkEl = document.getElementById("header-net-stats");
+        if (!blockEl || !feeEl) return;
+
+        var CACHE_KEY = "bitrakein_mempool_v1";
+        var CACHE_TTL = 60000;
+
+        function renderStats(data) {
+            if (data.height) {
+                blockEl.textContent = Number(data.height).toLocaleString("ru-RU");
+            }
+            if (data.fastestFee !== undefined && data.fastestFee !== null) {
+                feeEl.textContent = data.fastestFee;
+            }
+            if (linkEl && data.halfHourFee !== undefined) {
+                linkEl.title = "mempool.space · Следующий блок: " + data.fastestFee + " сат/vB · ~30 мин: " + data.halfHourFee + " сат/vB";
+            }
+        }
+
+        function loadMempool() {
+            Promise.allSettled([
+                fetch("https://mempool.space/api/blocks/tip/height").then(function (r) {
+                    if (!r.ok) throw new Error("height");
+                    return r.text();
+                }),
+                fetch("https://mempool.space/api/v1/fees/recommended").then(function (r) {
+                    if (!r.ok) throw new Error("fees");
+                    return r.json();
+                })
+            ]).then(function (results) {
+                var data = { ts: Date.now() };
+                if (results[0].status === "fulfilled") {
+                    var h = parseInt(results[0].value, 10);
+                    if (!isNaN(h)) data.height = h;
+                }
+                if (results[1].status === "fulfilled" && results[1].value) {
+                    data.fastestFee = results[1].value.fastestFee;
+                    data.halfHourFee = results[1].value.halfHourFee;
+                }
+                if (data.height || data.fastestFee !== undefined) {
+                    renderStats(data);
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
+                    } catch (e) {}
+                }
+            });
+        }
+
+        var fresh = false;
+        try {
+            var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+            if (cached && cached.ts) {
+                renderStats(cached);
+                fresh = (Date.now() - cached.ts) < CACHE_TTL;
+            }
+        } catch (e) {}
+
+        if (!fresh) loadMempool();
+        setInterval(loadMempool, CACHE_TTL);
+    })();
+
     document.addEventListener("DOMContentLoaded", function () {
         const sidebar = document.getElementById("bitrakein-sidebar");
         const backdrop = document.getElementById("bitrakein-sidebar-backdrop");

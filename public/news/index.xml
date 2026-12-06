@@ -6,7 +6,18 @@
     <description>Recent content in Лента новостей on Bitrakein</description>
     <generator>Hugo</generator>
     <language>en-us</language>
+    <lastBuildDate>Sun, 06 Dec 2026 12:00:00 +0400</lastBuildDate>
     <atom:link href="http://localhost:1313/news/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Мемпул недели: 30 ноября – 6 декабря 2026</title>
+      <link>http://localhost:1313/weekly-mempool/2026-w49/</link>
+      <pubDate>Sun, 06 Dec 2026 12:00:00 +0400</pubDate>
+      <guid>http://localhost:1313/weekly-mempool/2026-w49/</guid>
+      <description>&lt;p&gt;&lt;em&gt;Неделя прошла под знаком громких заголовков о квантовых угрозах и резкой распродажи с плечами. Но пока рынок лихорадило, сам протокол продолжал отсчитывать блоки, а разработчики, майнеры и сторонники самостоятельного хранения сосредоточились на реальной работе.&lt;/em&gt;&lt;/p&gt;
+&lt;hr&gt;
+&lt;h2 id=&#34;квантовая-паника-на-рынке-и-ответ-разработчиков-биткоина&#34;&gt;Квантовая паника на рынке и ответ разработчиков Биткоина&lt;/h2&gt;
+&lt;p&gt;После рекомендации ведомств США (NSA и CISA) ускорить переход на постквантовую криптографию — несмотря на уточнение, что немедленной угрозы нет — рынок накрыла волна паники, оттоков из ETF и принудительных ликвидаций. Биткоин за неделю просел с ~$60 500 к $41–42 тыс. и к воскресенью отскочил в район $44 тыс.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>04.04.25 - Западные правительства продолжают подталкивать африканские страны к декарбонизации</title>
       <link>http://localhost:1313/decarbonizaciaya-v-africe/</link>

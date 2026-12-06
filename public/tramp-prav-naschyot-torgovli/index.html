@@ -10,7 +10,7 @@
 <meta name="description" content="Существует обоснованный аргумент в пользу тарифов. Но президенту нужно объяснить его публике — так, чтобы это выглядело эффектно на телевидении.">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/tramp-prav-naschyot-torgovli/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.22c1a44ccccc15b8d47c603b9176ee743446fcc6457dff36c6494b3222a33469.css" integrity="sha256-IsGkTMzMFbjUfGA7kXbudDRG/MZFff82xklLMiKjNGk=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.413b4a4af89498ee2798a46307a03c0deba0f31a7546151d75ed131cfd540f49.css" integrity="sha256-QTtKSviUmO4nmKRjB6A8Deug8xp1RhUdde0THP1UD0k=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -105,6 +105,12 @@
             <div class="price-container price-right" data-currency="USD">
                 <p><span class="price-icon"></span> 1 ⚡️ = <span id="sat-price">loading...</span></p>
             </div>
+            <a href="https://mempool.space" target="_blank" rel="noopener noreferrer" class="header-net-stats" id="header-net-stats" title="Данные сети Bitcoin (mempool.space)">
+                <span class="header-net-dot" aria-hidden="true"></span>
+                <span>Блок #<span id="btc-block">…</span></span>
+                <span>·</span>
+                <span><span id="btc-fee">…</span> сат/vB</span>
+            </a>
         </div>
     </div>
 
@@ -244,14 +250,14 @@
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
-      <a href="/news/" class="bitrakein-toc-chapter-link">
+      <a href="/weekly-mempool/" class="bitrakein-toc-chapter-link">
         <span class="bitrakein-toc-num">04</span>
         <span class="bitrakein-toc-body">
           <span class="bitrakein-toc-title-row">
-            <span class="bitrakein-toc-title">Новости 🗞</span>
+            <span class="bitrakein-toc-title">Новостной дайджест</span>
             <span class="bitrakein-toc-arrow" aria-hidden="true">→</span>
           </span>
-          <span class="bitrakein-toc-desc">События и важные обновления</span>
+          <span class="bitrakein-toc-desc">События и важные обновления в одном блоке</span>
         </span>
       </a>
     </li><li class="bitrakein-toc-chapter">
@@ -295,40 +301,26 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script></aside>
 
-        <main class="main">
-
-<article class="post-single">
-  <header class="post-header">
-    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+        <main class="main"><article class="post-single">
+    <header class="post-header"><nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
                 <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-            <a href="/news/">Лента новостей</a>
+            <a href="/weekly-mempool/">Лента новостей</a>
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
         stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
         <polyline points="9 18 15 12 9 6"></polyline>
     </svg>
-</nav>
-    <h1 class="post-title entry-hint-parent">
-      17.03.25 - Трамп прав насчёт торговли. Но он проигрывает спор.
-    </h1>
-    <div class="post-description">
-      Существует обоснованный аргумент в пользу тарифов. Но президенту нужно объяснить его публике — так, чтобы это выглядело эффектно на телевидении.
-    </div>
-    <div class="post-meta">
-
-
-
-</div>
-  </header> 
-<figure class="entry-cover">
-        <img loading="eager" src="http://localhost:1313/img/news/tramp-prav-naschyot-torgovli/0tfp.png" alt="">
-        
-</figure>
-
-  <div class="post-content md-content"><hr>
+</nav><h1 class="post-title">17.03.25 - Трамп прав насчёт торговли. Но он проигрывает спор.</h1>
+      <div class="post-meta">
+        <span>01.01.0001</span>
+        &nbsp;·&nbsp;
+        <a href="/weekly-mempool/" class="news-back-link">← К недельному дайджесту</a>
+      </div>
+    </header>
+    <div class="post-content"><hr>
 <p><em>Статья Кристофера Колдуэлла для <a href="https://www.thefp.com/p/trump-has-a-point-on-trade">The Free Press</a> от 17.03.25 переведена <a href="https://yakihonne.com/users/npub1qzr3j58q0gwfhqdj33pc8wtfaj9ffn7nrdt6p7p7tvn0qrf7e0wsggv43p" title="Nostr">Grgrm</a></em></p>
 <hr>
 <p>Журналисты всегда были склонны изображать Дональда Трампа чемпионом неких Олимпийских игр глупости. Но даже для них торговая война, которую он хаотично ведёт последние две недели, поражает своей нелогичностью и произвольностью. Он вводил тарифы — и на Китай, и на ближайших соседей и союзников США. Затем отменял их. Затем вводил снова.</p>
@@ -357,14 +349,8 @@ document.addEventListener("DOMContentLoaded", function () {
 <p>Другая проблема — отсутствие внятного объяснения тарифной политики для публики. Американские СМИ сосредоточены на возмущении иностранных государств (а значит, на уязвимости Трампа), но почти не упоминают их страх (а значит, его силу). Чтобы узнать, что, например, <a href="https://www.bankofcanada.ca/2025/03/fad-press-release-2025-03-12/">центральный банк Канады снижает ставки</a> из-за опасений рецессии, зрителю приходится досидеть до конца новостного выпуска или пролистать несколько абзацев статьи.</p>
 <p>Справедливо это освещение или нет, но Трамп, как остриженный Самсон, пока не сумел прорваться сквозь него, хотя его аргументы нельзя назвать беспочвенными. Система <strong><a href="https://www.britannica.com/technology/maquiladora">maquiladora</a></strong>, которая распространилась с началом свободной торговли в 1990-х, изначально позволяла американским компаниям обходить профсоюзные зарплаты при производстве футболок и простейших комплектующих. Но сегодня Мексика превратилась в слабо регулируемую площадку для высокотехнологичных европейских и китайских компаний, вынуждая американских рабочих конкурировать с латиноамериканским трудом во всей линейке глобальных товаров, которые покупают американцы. И хотя американцы не хотят, чтобы их пенсионные фонды обесценились, они точно не желают заполонения рынка китайскими автомобилями.</p>
 <p>Проблема торговой политики в том, что её несправедливости могут быть одновременно вопиющими и утомительными для объяснения. Но Трампу придётся их объяснять — и так, чтобы это было зрелищно на экране. Если он не сможет вовлечь публику в торговую войну, которая уже стала крупнейшим провалом его второго срока, ему будет сложно продолжать. Если сможет — у него есть шанс на победу. И, возможно, даже заслуженную.</p>
-
-
-  </div>
-
-  <footer class="post-footer">
-    <ul class="post-tags">
-    </ul>
-  </footer><div class="ln-widget " id="ln-1796583834724377000" data-ln-address="rakein@coinos.io">
+</div>
+    <footer class="post-footer"><div class="ln-widget " id="ln-1796595990502674000" data-ln-address="rakein@coinos.io">
   <div class="ln-header">
     <span class="ln-title">Поддержать автора сатоши ⚡</span>
     <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
@@ -531,8 +517,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 });
-</script>
-</article>
+</script></footer>
+  </article>
         </main>
     </div>
 
@@ -638,8 +624,80 @@ document.addEventListener("DOMContentLoaded", function () {
     })
 
 </script>
-<script defer src="/script.js"></script>
+<script>
+    (function () {
+        var footer = document.querySelector("footer.footer");
+        if (footer && footer.firstElementChild) {
+            footer.innerHTML = footer.firstElementChild.outerHTML;
+        }
+    })();
+    </script>
+
+    <script defer src="/script.js"></script>
     <script>
+    (function () {
+        var blockEl = document.getElementById("btc-block");
+        var feeEl = document.getElementById("btc-fee");
+        var linkEl = document.getElementById("header-net-stats");
+        if (!blockEl || !feeEl) return;
+
+        var CACHE_KEY = "bitrakein_mempool_v1";
+        var CACHE_TTL = 60000;
+
+        function renderStats(data) {
+            if (data.height) {
+                blockEl.textContent = Number(data.height).toLocaleString("ru-RU");
+            }
+            if (data.fastestFee !== undefined && data.fastestFee !== null) {
+                feeEl.textContent = data.fastestFee;
+            }
+            if (linkEl && data.halfHourFee !== undefined) {
+                linkEl.title = "mempool.space · Следующий блок: " + data.fastestFee + " сат/vB · ~30 мин: " + data.halfHourFee + " сат/vB";
+            }
+        }
+
+        function loadMempool() {
+            Promise.allSettled([
+                fetch("https://mempool.space/api/blocks/tip/height").then(function (r) {
+                    if (!r.ok) throw new Error("height");
+                    return r.text();
+                }),
+                fetch("https://mempool.space/api/v1/fees/recommended").then(function (r) {
+                    if (!r.ok) throw new Error("fees");
+                    return r.json();
+                })
+            ]).then(function (results) {
+                var data = { ts: Date.now() };
+                if (results[0].status === "fulfilled") {
+                    var h = parseInt(results[0].value, 10);
+                    if (!isNaN(h)) data.height = h;
+                }
+                if (results[1].status === "fulfilled" && results[1].value) {
+                    data.fastestFee = results[1].value.fastestFee;
+                    data.halfHourFee = results[1].value.halfHourFee;
+                }
+                if (data.height || data.fastestFee !== undefined) {
+                    renderStats(data);
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify(data));
+                    } catch (e) {}
+                }
+            });
+        }
+
+        var fresh = false;
+        try {
+            var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+            if (cached && cached.ts) {
+                renderStats(cached);
+                fresh = (Date.now() - cached.ts) < CACHE_TTL;
+            }
+        } catch (e) {}
+
+        if (!fresh) loadMempool();
+        setInterval(loadMempool, CACHE_TTL);
+    })();
+
     document.addEventListener("DOMContentLoaded", function () {
         const sidebar = document.getElementById("bitrakein-sidebar");
         const backdrop = document.getElementById("bitrakein-sidebar-backdrop");
