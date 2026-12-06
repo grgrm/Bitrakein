@@ -77,6 +77,136 @@
   scrollbar-width: thin;
 }
 
+/* === Компактный книжный стиль списков справа (в размер оглавления) === */
+.page-header {
+  margin: 4px 0 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header .breadcrumbs {
+  font-size: 0.78rem;
+  margin-bottom: 6px;
+}
+
+.page-header h1 {
+  font-size: 1.45rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0;
+}
+
+.page-header .post-description {
+  font-size: 0.86rem;
+  margin-top: 6px;
+  color: var(--secondary);
+}
+
+.post-entry,
+.first-entry {
+  position: relative;
+  margin-bottom: 0;
+  padding: 11px 10px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+}
+
+.post-entry:active,
+.first-entry:active {
+  transform: none;
+}
+
+.post-entry:hover,
+.first-entry:hover {
+  background: var(--entry);
+}
+
+.post-entry .entry-header h2,
+.first-entry .entry-header h2 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.38;
+  transition: color 0.15s ease;
+}
+
+.post-entry:hover .entry-header h2,
+.first-entry:hover .entry-header h2 {
+  color: #f7931a;
+}
+
+.post-entry .entry-content,
+.first-entry .entry-content {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--secondary);
+}
+
+.post-entry .entry-footer,
+.first-entry .entry-footer {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--secondary);
+}
+
+.page-footer {
+  margin-top: 20px;
+}
+
+/* === Компактный стиль для Категорий (.terms-tags) === */
+.terms-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.terms-tags li {
+  display: inline-block;
+  margin: 0;
+  font-weight: 500;
+}
+
+.terms-tags a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 4px 10px;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  background: var(--entry);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--primary);
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.terms-tags a:hover {
+  border-color: #f7931a;
+  color: #f7931a;
+}
+
+.terms-tags a:active {
+  transform: none;
+  background: var(--entry);
+}
+
+.terms-tags sup {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--secondary);
+  top: -0.2em;
+}
+
+.terms-tags a:hover sup {
+  color: #f7931a;
+}
+
 /* === Оглавление в боковой панели === */
 .bitrakein-toc {
   width: 100%;
@@ -206,15 +336,14 @@
 .bitrakein-toc-arrow {
   font-size: 0.85rem;
   color: var(--secondary);
-  opacity: 0;
-  transform: translateX(-4px);
+  opacity: 0.45;
+  transform: translateX(0);
   transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease;
   flex-shrink: 0;
 }
 
 .bitrakein-toc-arrow.is-external {
   opacity: 0.6;
-  transform: none;
 }
 
 .bitrakein-toc-chapter-link:hover .bitrakein-toc-title,
@@ -232,8 +361,11 @@
 .bitrakein-toc-chapter-link:hover .bitrakein-toc-arrow,
 .bitrakein-toc-chapter-link.is-active .bitrakein-toc-arrow {
   opacity: 1;
-  transform: translateX(0);
   color: #f7931a;
+}
+
+.bitrakein-toc-chapter-link:hover .bitrakein-toc-arrow {
+  transform: translateX(2px);
 }
 
 .bitrakein-toc-chapter-link:hover .bitrakein-toc-arrow.is-external {
@@ -249,6 +381,30 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+
+.bitrakein-toc-subitem.is-extra {
+  display: none;
+}
+
+.bitrakein-toc-sublist.is-expanded .bitrakein-toc-subitem.is-extra {
+  display: list-item;
+}
+
+.bitrakein-toc-more {
+  display: inline-block;
+  margin: 4px 0 0 22px;
+  padding: 2px 7px;
+  border: none;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.bitrakein-toc-more:hover {
+  color: #f7931a;
 }
 
 .bitrakein-toc-sublink {
@@ -279,14 +435,17 @@
 }
 
 .bitrakein-toc-sublink:hover,
-.bitrakein-toc-sublink.is-active {
+.bitrakein-toc-sublink.is-active,
+.bitrakein-toc-sublink.is-branch-active {
   background: var(--entry);
 }
 
 .bitrakein-toc-sublink:hover .bitrakein-toc-subnum,
 .bitrakein-toc-sublink:hover .bitrakein-toc-subname,
 .bitrakein-toc-sublink.is-active .bitrakein-toc-subnum,
-.bitrakein-toc-sublink.is-active .bitrakein-toc-subname {
+.bitrakein-toc-sublink.is-active .bitrakein-toc-subname,
+.bitrakein-toc-sublink.is-branch-active .bitrakein-toc-subnum,
+.bitrakein-toc-sublink.is-branch-active .bitrakein-toc-subname {
   color: #f7931a;
   opacity: 1;
 }

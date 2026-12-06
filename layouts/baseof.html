@@ -67,6 +67,15 @@
 
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
 
+    <script>
+    (function () {
+        var footer = document.querySelector("footer.footer");
+        if (footer && footer.firstElementChild) {
+            footer.innerHTML = footer.firstElementChild.outerHTML;
+        }
+    })();
+    </script>
+
     <script defer src="{{ "script.js" | relURL }}"></script>
     <script>
     document.addEventListener("DOMContentLoaded", function () {

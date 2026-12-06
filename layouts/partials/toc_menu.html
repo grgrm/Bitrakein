@@ -14,16 +14,28 @@
     {{- $subitems := $item.items -}}
     {{- if and (not $subitems) $item.section -}}
       {{- with site.GetPage $item.section -}}
-        {{- $pages := .RegularPagesRecursive -}}
+        {{- $pages := .Pages -}}
         {{- if eq (len $pages) 0 -}}
-          {{- $pages = .Pages -}}
+          {{- $pages = .RegularPagesRecursive -}}
         {{- end -}}
-        {{- $limit := $item.limit | default 5 -}}
         {{- $generated := slice -}}
-        {{- range first $limit $pages -}}
+        {{- range $pages -}}
           {{- $generated = $generated | append (dict "name" .Title "url" .RelPermalink) -}}
         {{- end -}}
         {{- $subitems = $generated -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $limit := $item.limit | default 0 -}}
+    {{- $hasMore := and (gt $limit 0) (gt (len $subitems) $limit) -}}
+    {{- $autoExpand := false -}}
+    {{- if $hasMore -}}
+      {{- range $subIdx, $sub := $subitems -}}
+        {{- if ge $subIdx $limit -}}
+          {{- if or (eq $currentUrl $sub.url) (and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url)) -}}
+            {{- $autoExpand = true -}}
+          {{- end -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
 
@@ -45,21 +57,43 @@
       </a>
 
       {{- if $subitems }}
-      <ol class="bitrakein-toc-sublist">
+      <ol class="bitrakein-toc-sublist{{ if $autoExpand }} is-expanded{{ end }}">
         {{- range $subIdx, $sub := $subitems }}
         {{- $subNum := $sub.num | default (printf "%s.%d" $item.num (add $subIdx 1)) -}}
         {{- $isSubActive := eq $currentUrl $sub.url -}}
-        <li class="bitrakein-toc-subitem">
-          <a href="{{ $sub.url }}"{{ if $sub.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-sublink{{ if $isSubActive }} is-active{{ end }}">
+        {{- $isSubBranch := and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url) -}}
+        {{- $isExtra := and $hasMore (ge $subIdx $limit) -}}
+        <li class="bitrakein-toc-subitem{{ if $isExtra }} is-extra{{ end }}">
+          <a href="{{ $sub.url }}"{{ if $sub.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-sublink{{ if $isSubActive }} is-active{{ else if $isSubBranch }} is-branch-active{{ end }}">
             <span class="bitrakein-toc-subnum">{{ $subNum }}</span>
             <span class="bitrakein-toc-subname">{{ $sub.name }}</span>
           </a>
         </li>
         {{- end }}
       </ol>
+      {{- if $hasMore }}
+      <button type="button" class="bitrakein-toc-more" aria-expanded="{{ if $autoExpand }}true{{ else }}false{{ end }}">
+        {{- if $autoExpand }}Свернуть{{ else }}Развернуть{{ end -}}
+      </button>
+      {{- end }}
       {{- end }}
     </li>
     {{- end }}
   </ol>
 </nav>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".bitrakein-toc-more").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const chapter = btn.closest(".bitrakein-toc-chapter");
+      const sublist = chapter && chapter.querySelector(".bitrakein-toc-sublist");
+      if (!sublist) return;
+      const expanded = sublist.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      btn.textContent = expanded ? "Свернуть" : "Развернуть";
+    });
+  });
+});
+</script>
 {{- end }}

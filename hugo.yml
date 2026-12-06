@@ -3,6 +3,9 @@ languageCode: en-us
 title: Bitrakein
 theme: ["PaperMod"]
 
+pagination:
+  pagerSize: 1000
+
 outputs:
   home:
     - HTML
