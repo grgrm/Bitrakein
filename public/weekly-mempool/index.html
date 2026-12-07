@@ -10,7 +10,7 @@
 <meta name="description" content="">
 <meta name="author" content="">
 <link rel="canonical" href="http://localhost:1313/weekly-mempool/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.413b4a4af89498ee2798a46307a03c0deba0f31a7546151d75ed131cfd540f49.css" integrity="sha256-QTtKSviUmO4nmKRjB6A8Deug8xp1RhUdde0THP1UD0k=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.bdf8f19413aa3cbc65d8b2368e5b35991acb9f1992d15ff47f29cc86bf2633f4.css" integrity="sha256-vfjxlBOqPLxl2LI2jls1mRrLnxmS0V/0fynMhr8mM/Q=" rel="preload stylesheet" as="style">
 <link rel="icon" href="http://localhost:1313/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="http://localhost:1313/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="http://localhost:1313/favicon-32x32.png">
@@ -309,7 +309,7 @@ document.addEventListener("DOMContentLoaded", function () {
     </div>
     <h1>Мемпул недели: 30 ноября – 6 декабря 2026</h1>
     <div class="news-digest-meta">
-      <span>Выпуск № 1</span>
+      <span class="news-digest-issue">Выпуск № 1</span>
       <span>·</span>
       <span>3 мин чтения</span>
     </div>
@@ -336,11 +336,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <hr>
 <h2 id="открытая-лаборатория-биткоин-майнинга-в-найроби">Открытая лаборатория биткоин-майнинга в Найроби</h2>
 <p>Gridless, фонд Btrust, 256 Foundation и команда Proto (Block) объявили о запуске NODE Open Bitcoin Mining Lab в Кении. Цель — вскрыть «чёрный ящик» закрытых ASIC-производителей: инженеры получат рабочие места, гранты и реальные полевые полигоны на сельских гидро- и солнечных станциях Gridless для тестирования открытых плат (Ember One, Libre Board), прошивки Mujina и протокола Stratum V2.</p>
-<p><a href="https://bitcoinmagazine.com"><em>Источник: Bitcoin Magazine →</em></a></p>
+<p><a href="https://bitcoinmagazine.com/news/open-source-bitcoin-mining-lab-nairobi"><em>Источник: Bitcoin Magazine →</em></a></p>
 <hr>
 <h2 id="раскол-среди-корпоративных-держателей-twenty-one-покупает-metaplanet-допускает-продажу">Раскол среди корпоративных держателей: Twenty One покупает, Metaplanet допускает продажу</h2>
 <p>Начало недели отметилось исключением Strategy из глобальных индексов MSCI, а в пятницу разошлись пути двух крупнейших публичных держателей после Strategy. Японская Metaplanet пересмотрела политику капитала, допустив поэтапную продажу до ~15% своих резервов и сняв цель в 100 000 BTC до конца года. Американская Twenty One Capital (XXI), напротив, на просадке докупила ещё 100,98 BTC (доведя запас до ~44 035 BTC) и вышла на второе место среди публичных компаний.</p>
-<p><a href="https://bitcoinmagazine.com"><em>Источник: Bitcoin Magazine →</em></a></p>
+<p><a href="https://www.theblock.co/news/business/2026-12-04-twenty-one-capital-leapfrogs-metaplanet-second-largest-bitcoin-treasury-btc-sinks-48000-450750"><em>Источник: The Block →</em></a></p>
 </div>
 
   <nav class="news-week-nav" aria-label="Навигация по неделям">
@@ -419,7 +419,7 @@ document.addEventListener("DOMContentLoaded", function () {
     </ul>
   </details>
 
-  <footer class="post-footer"><div class="ln-widget " id="ln-1796596979998414000" data-ln-address="rakein@coinos.io">
+  <footer class="post-footer"><div class="ln-widget " id="ln-1796635483498099000" data-ln-address="rakein@coinos.io">
   <div class="ln-header">
     <span class="ln-title">Поддержать автора сатоши ⚡</span>
     <button type="button" class="ln-addr-pill" data-copy="rakein@coinos.io" title="Скопировать Lightning Address">
@@ -449,144 +449,7 @@ document.addEventListener("DOMContentLoaded", function () {
       <button type="button" class="ln-action-btn ln-copy-invoice">Скопировать инвойс</button>
     </div>
   </div>
-</div><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".ln-widget").forEach(initLnWidget);
-
-  function initLnWidget(root) {
-    const address = root.dataset.lnAddress.trim();
-    const amountInput = root.querySelector(".ln-amount");
-    const commentInput = root.querySelector(".ln-comment");
-    const payBtn = root.querySelector(".ln-pay-btn");
-    const statusEl = root.querySelector(".ln-status");
-    const invoiceBox = root.querySelector(".ln-invoice-box");
-    const qrEl = root.querySelector(".ln-qr");
-    const walletLink = root.querySelector(".ln-open-wallet");
-    const copyInvBtn = root.querySelector(".ln-copy-invoice");
-    const presetBtns = root.querySelectorAll(".ln-preset-btn");
-
-    let currentInvoice = "";
-
-    function setStatus(msg, isError) {
-      statusEl.textContent = msg;
-      statusEl.classList.toggle("ln-status--error", Boolean(isError));
-    }
-
-    function copyText(text, btn, originalText) {
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = "Скопировано ✓";
-        setTimeout(() => (btn.textContent = originalText), 1800);
-      });
-    }
-
-    root.querySelectorAll("[data-copy]").forEach((btn) => {
-      const orig = btn.textContent;
-      btn.addEventListener("click", () => copyText(btn.dataset.copy, btn, orig));
-    });
-
-    presetBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        presetBtns.forEach((b) => b.classList.remove("is-active"));
-        btn.classList.add("is-active");
-        amountInput.value = btn.dataset.sats;
-      });
-    });
-
-    copyInvBtn.addEventListener("click", () => {
-      if (currentInvoice) copyText(currentInvoice, copyInvBtn, "Скопировать инвойс");
-    });
-
-    payBtn.addEventListener("click", async () => {
-      const sats = parseInt(amountInput.value, 10);
-      if (!sats || sats < 1) {
-        setStatus("Укажите сумму в сатоши (минимум 1).", true);
-        return;
-      }
-
-      const parts = address.split("@");
-      if (parts.length !== 2) {
-        setStatus("Некорректный Lightning Address.", true);
-        return;
-      }
-
-      const [user, domain] = parts;
-      const comment = commentInput.value.trim();
-      const amountMsat = sats * 1000;
-
-      payBtn.disabled = true;
-      setStatus("Запрашиваем инвойс…", false);
-      invoiceBox.hidden = true;
-
-      try {
-        const metaRes = await fetch(`https://${domain}/.well-known/lnurlp/${encodeURIComponent(user)}`);
-        if (!metaRes.ok) throw new Error("LNURL meta error");
-        const meta = await metaRes.json();
-        if (meta.status === "ERROR") throw new Error(meta.reason || "Ошибка LNURL");
-
-        if (amountMsat < meta.minSendable || amountMsat > meta.maxSendable) {
-          const minS = Math.ceil(meta.minSendable / 1000);
-          const maxS = Math.floor(meta.maxSendable / 1000);
-          throw new Error(`Допустимая сумма: от ${minS} до ${maxS} сат.`);
-        }
-
-        const sep = meta.callback.includes("?") ? "&" : "?";
-        let cbUrl = `${meta.callback}${sep}amount=${amountMsat}`;
-        if (comment && meta.commentAllowed && meta.commentAllowed > 0) {
-          cbUrl += `&comment=${encodeURIComponent(comment.slice(0, meta.commentAllowed))}`;
-        }
-
-        const invRes = await fetch(cbUrl);
-        if (!invRes.ok) throw new Error("Callback error");
-        const invData = await invRes.json();
-        if (invData.status === "ERROR" || !invData.pr) {
-          throw new Error(invData.reason || "Не удалось получить инвойс");
-        }
-
-        currentInvoice = invData.pr;
-        walletLink.href = `lightning:${currentInvoice}`;
-
-        if (typeof window.qrcode === "function") {
-          const qr = window.qrcode(0, "M");
-          qr.addData("lightning:" + currentInvoice.toUpperCase());
-          qr.make();
-          qrEl.innerHTML = qr.createSvgTag(5, 2);
-        } else {
-          qrEl.innerHTML = "";
-        }
-
-        invoiceBox.hidden = false;
-        setStatus(`Инвойс на ${sats} сат. готов! Отсканируйте QR или откройте кошелёк.`, false);
-
-        if (window.webln) {
-          try {
-            await window.webln.enable();
-            await window.webln.sendPayment(currentInvoice);
-            setStatus(`Спасибо! Оплачено ${sats} сат. ⚡`, false);
-          } catch (weblnErr) {
-            
-          }
-        }
-      } catch (err) {
-        
-        walletLink.href = `lightning:${address}`;
-        qrEl.innerHTML = "";
-        if (typeof window.qrcode === "function") {
-          const qr = window.qrcode(0, "M");
-          qr.addData("lightning:" + address);
-          qr.make();
-          qrEl.innerHTML = qr.createSvgTag(5, 2);
-        }
-        invoiceBox.hidden = false;
-        setStatus(err.message.includes("Допустимая") ? err.message : `Откройте кошелёк по адресу ${address} или скопируйте его выше.`, err.message.includes("Допустимая"));
-      } finally {
-        payBtn.disabled = false;
-      }
-    });
-  }
-});
-</script></footer>
+</div></footer>
 </article>
 
 <script>
