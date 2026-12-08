@@ -51,6 +51,12 @@ params:
       url: "/articles/"
       section: "articles"
       limit: 5
+      featured:
+        - "Buy and Hodl | Покупаем и храним биткоин"
+        - "Economics | Экономика и биткоин"
+        - "Lightning Network | Сеть лайтнинг"
+        - "Protocol | Биткоин Протокол"
+        - "Types of hazards | Разные виды опасностей"
     - num: "02"
       name: "Экономика"
       desc: "Деньги, австрийская школа, свобода и рынки"

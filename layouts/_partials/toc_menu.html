@@ -14,15 +14,62 @@
     {{- $subitems := $item.items -}}
     {{- if and (not $subitems) $item.section -}}
       {{- with site.GetPage $item.section -}}
-        {{- $pages := .Pages -}}
+        {{- $pages := .Sections -}}
+        {{- if eq (len $pages) 0 -}}
+          {{- $pages = .Pages -}}
+        {{- end -}}
         {{- if eq (len $pages) 0 -}}
           {{- $pages = .RegularPagesRecursive -}}
         {{- end -}}
+
+        {{- if $item.featured -}}
+          {{- $ordered := slice -}}
+          {{- $used := slice -}}
+          {{- range $fav := $item.featured -}}
+            {{- range $p := $pages -}}
+              {{- if and (not (in $used $p.RelPermalink)) (eq (lower (trim $p.Title " ")) (lower (trim $fav " "))) -}}
+                {{- $ordered = $ordered | append $p -}}
+                {{- $used = $used | append $p.RelPermalink -}}
+              {{- end -}}
+            {{- end -}}
+          {{- end -}}
+          {{- range $p := $pages -}}
+            {{- if not (in $used $p.RelPermalink) -}}
+              {{- $ordered = $ordered | append $p -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $pages = $ordered -}}
+        {{- end -}}
+
         {{- $generated := slice -}}
-        {{- range $pages -}}
-          {{- $generated = $generated | append (dict "name" .Title "url" .RelPermalink) -}}
+        {{- range $p := $pages -}}
+          {{- $childPages := $p.Pages -}}
+          {{- if eq (len $childPages) 0 -}}
+            {{- $childPages = $p.RegularPagesRecursive -}}
+          {{- end -}}
+          {{- $childItems := slice -}}
+          {{- $hasActiveDescendant := false -}}
+          {{- range $cp := $childPages -}}
+            {{- $childItems = $childItems | append (dict "name" $cp.Title "url" $cp.RelPermalink) -}}
+            {{- if eq $currentUrl $cp.RelPermalink -}}
+              {{- $hasActiveDescendant = true -}}
+            {{- end -}}
+          {{- end -}}
+          {{- range $rp := $p.RegularPagesRecursive -}}
+            {{- if eq $currentUrl $rp.RelPermalink -}}
+              {{- $hasActiveDescendant = true -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $generated = $generated | append (dict "name" $p.Title "url" $p.RelPermalink "children" $childItems "active" $hasActiveDescendant) -}}
         {{- end -}}
         {{- $subitems = $generated -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $chapterHasActive := false -}}
+    {{- range $sub := $subitems -}}
+      {{- if or (eq $currentUrl $sub.url) $sub.active (and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url)) -}}
+        {{- $chapterHasActive = true -}}
       {{- end -}}
     {{- end -}}
 
@@ -32,7 +79,7 @@
     {{- if $hasMore -}}
       {{- range $subIdx, $sub := $subitems -}}
         {{- if ge $subIdx $limit -}}
-          {{- if or (eq $currentUrl $sub.url) (and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url)) -}}
+          {{- if or (eq $currentUrl $sub.url) $sub.active (and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url)) -}}
             {{- $autoExpand = true -}}
           {{- end -}}
         {{- end -}}
@@ -40,7 +87,7 @@
     {{- end -}}
 
     {{- $isChapterActive := eq $currentUrl $item.url -}}
-    {{- $isBranchActive := and (not $item.external) (ne $item.url "/") (hasPrefix $currentUrl $item.url) -}}
+    {{- $isBranchActive := or $chapterHasActive (and (not $item.external) (ne $item.url "/") (hasPrefix $currentUrl $item.url)) -}}
 
     <li class="bitrakein-toc-chapter">
       <a href="{{ $item.url }}"{{ if $item.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-chapter-link{{ if $isChapterActive }} is-active{{ else if $isBranchActive }} is-branch-active{{ end }}">
@@ -61,13 +108,32 @@
         {{- range $subIdx, $sub := $subitems }}
         {{- $subNum := $sub.num | default (printf "%s.%d" $item.num (add $subIdx 1)) -}}
         {{- $isSubActive := eq $currentUrl $sub.url -}}
-        {{- $isSubBranch := and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url) -}}
+        {{- $isSubBranch := or $sub.active (and (not $sub.external) (ne $sub.url "/") (hasPrefix $currentUrl $sub.url)) -}}
+        {{- $isSubExpanded := or $isSubActive $isSubBranch -}}
         {{- $isExtra := and $hasMore (ge $subIdx $limit) -}}
-        <li class="bitrakein-toc-subitem{{ if $isExtra }} is-extra{{ end }}">
-          <a href="{{ $sub.url }}"{{ if $sub.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-sublink{{ if $isSubActive }} is-active{{ else if $isSubBranch }} is-branch-active{{ end }}">
-            <span class="bitrakein-toc-subnum">{{ $subNum }}</span>
-            <span class="bitrakein-toc-subname">{{ $sub.name }}</span>
-          </a>
+        <li class="bitrakein-toc-subitem{{ if $isExtra }} is-extra{{ end }}{{ if $isSubExpanded }} is-open{{ end }}">
+          <div class="bitrakein-toc-subrow">
+            <a href="{{ $sub.url }}"{{ if $sub.external }} target="_blank" rel="noopener noreferrer"{{ end }} class="bitrakein-toc-sublink{{ if $isSubActive }} is-active{{ else if $isSubBranch }} is-branch-active{{ end }}">
+              <span class="bitrakein-toc-subnum">{{ $subNum }}</span>
+              <span class="bitrakein-toc-subname">{{ $sub.name }}</span>
+            </a>
+            {{- if $sub.children }}
+            <button type="button" class="bitrakein-toc-subtoggle" aria-expanded="{{ if $isSubExpanded }}true{{ else }}false{{ end }}" aria-label="Показать статьи темы">
+              <span aria-hidden="true">▾</span>
+            </button>
+            {{- end }}
+          </div>
+
+          {{- if $sub.children }}
+          <ul class="bitrakein-toc-articles">
+            {{- range $child := $sub.children }}
+            {{- $isChildActive := eq $currentUrl $child.url -}}
+            <li class="bitrakein-toc-article-item">
+              <a href="{{ $child.url }}" class="bitrakein-toc-article-link{{ if $isChildActive }} is-active{{ end }}">{{ $child.name }}</a>
+            </li>
+            {{- end }}
+          </ul>
+          {{- end }}
         </li>
         {{- end }}
       </ol>
@@ -92,6 +158,38 @@ document.addEventListener("DOMContentLoaded", function () {
       const expanded = sublist.classList.toggle("is-expanded");
       btn.setAttribute("aria-expanded", expanded ? "true" : "false");
       btn.textContent = expanded ? "Свернуть" : "Развернуть";
+    });
+  });
+
+  function setSubitemOpen(item, open) {
+    item.classList.toggle("is-open", open);
+    const toggleBtn = item.querySelector(".bitrakein-toc-subtoggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  document.querySelectorAll(".bitrakein-toc-subtoggle").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const item = btn.closest(".bitrakein-toc-subitem");
+      if (!item) return;
+      setSubitemOpen(item, !item.classList.contains("is-open"));
+    });
+  });
+
+  document.querySelectorAll(".bitrakein-toc-sublink").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      const item = link.closest(".bitrakein-toc-subitem");
+      const hasArticles = item && item.querySelector(".bitrakein-toc-articles");
+      if (!hasArticles) return;
+
+      if (item.classList.contains("is-open")) {
+        e.preventDefault();
+        setSubitemOpen(item, false);
+      } else if (link.classList.contains("is-active")) {
+        e.preventDefault();
+        setSubitemOpen(item, true);
+      }
     });
   });
 });
