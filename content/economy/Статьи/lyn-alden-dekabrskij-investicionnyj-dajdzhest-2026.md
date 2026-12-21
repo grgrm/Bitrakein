@@ -1,5 +1,6 @@
 ---
-title: Декабрьский бюллетень 2026 года: Подъем государственного капитализма
+title: "Декабрьский бюллетень 2026 года: Подъем государственного капитализма"
+date: 2026-12-21T12:00:00+04:00
 layout: Lyn Alden Dekabrskij investicionnyj dajdzhest 2026
 url: /articles-econ/lyn-alden-dekabrskij-investicionnyj-dajdzhest-2026/
 cover:
